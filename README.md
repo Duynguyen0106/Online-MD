@@ -1,6 +1,6 @@
 # Online MD
 
-Content-first MD curriculum platform (Next.js App Router, TypeScript, Tailwind, Supabase-ready, Vercel).
+Content-first MD curriculum platform (Next.js App Router, TypeScript, Tailwind, Supabase-ready, Cloudflare Workers via OpenNext).
 
 Students complete lessons and pass mastery checks before USMLE Qbank unlocks. Qbank is an assessment layer, not primary instruction.
 
@@ -58,6 +58,22 @@ Schema + RLS sketch: [`supabase/migrations/00001_init.sql`](supabase/migrations/
 4. Add `SUPABASE_SERVICE_ROLE_KEY` for invite provisioning (server-only — never `NEXT_PUBLIC_`)
 
 Demo file store (`.data/`) remains active while `DEMO_MODE=true`. Health check: `GET /api/health` reports `supabaseConfigured`, `supabaseReachable`, and `hasServiceRole`.
+
+## Deploy (Cloudflare Workers)
+
+Uses [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare) + Wrangler.
+
+```bash
+# Local preview (builds OpenNext worker bundle)
+npm run preview
+
+# Production deploy
+export CLOUDFLARE_API_TOKEN=…   # Account API token with Workers edit
+export CLOUDFLARE_ACCOUNT_ID=…  # optional if only one account
+npm run deploy
+```
+
+Config: `wrangler.jsonc`, `open-next.config.ts`. Do not commit `.dev.vars` or API tokens.
 
 
 ## Docs
