@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatProgressState } from "@/lib/copy/student";
+import {
+  formatEstimatedStudyDuration,
+  formatProgressState,
+} from "@/lib/copy/student";
 import { percent } from "@/lib/utils";
 
 export type ModuleCatalogCard = {
@@ -91,9 +94,10 @@ export function ModuleCatalog({
                         Time
                       </dt>
                       <dd>
-                        {mod.estimatedMinutes != null && mod.estimatedMinutes > 0
-                          ? `About ${mod.estimatedMinutes} min · ${mod.lessonCount} lesson${mod.lessonCount === 1 ? "" : "s"}`
-                          : `${mod.lessonCount} lesson${mod.lessonCount === 1 ? "" : "s"} · time estimate unavailable`}
+                        {formatEstimatedStudyDuration(mod.estimatedMinutes)}
+                        {" · "}
+                        {mod.lessonCount} lesson
+                        {mod.lessonCount === 1 ? "" : "s"}
                       </dd>
                     </div>
                     <div className="flex flex-wrap gap-x-2 gap-y-1">
