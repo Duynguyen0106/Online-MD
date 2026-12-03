@@ -4,6 +4,7 @@ import { AppShell } from "@/components/shared/app-shell";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { CurriculumTrustStrip } from "@/components/student/curriculum-trust-strip";
 import { ModuleLessonsSection } from "@/components/student/module-lessons-section";
+import { ModuleObjectivesPreview } from "@/components/student/module-objectives-preview";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,8 +30,6 @@ import {
   evaluateModuleMastery,
 } from "@/lib/mastery/gates";
 import { percent } from "@/lib/utils";
-
-const OBJECTIVE_PREVIEW = 8;
 
 export default async function ModulePage({
   params,
@@ -170,22 +169,12 @@ export default async function ModulePage({
       </div>
 
       {moduleObjectives.length > 0 ? (
-        <section className="mb-8 max-w-3xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <h2 className="mb-2 text-sm font-semibold text-[var(--brand-strong)]">
-            What you’ll learn in this module
-          </h2>
-          <ul className="list-disc space-y-1 pl-5 text-sm leading-6">
-            {moduleObjectives.slice(0, OBJECTIVE_PREVIEW).map((o) => (
-              <li key={o.id}>{o.statement}</li>
-            ))}
-          </ul>
-          {moduleObjectives.length > OBJECTIVE_PREVIEW ? (
-            <p className="mt-2 text-xs text-[var(--muted)]">
-              Showing {OBJECTIVE_PREVIEW} of {moduleObjectives.length}{" "}
-              objectives tagged to this module.
-            </p>
-          ) : null}
-        </section>
+        <ModuleObjectivesPreview
+          objectives={moduleObjectives.map((o) => ({
+            id: o.id,
+            statement: o.statement,
+          }))}
+        />
       ) : null}
 
       <div className="mb-8 grid gap-4 md:grid-cols-3">
