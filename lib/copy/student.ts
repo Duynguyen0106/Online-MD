@@ -5,8 +5,30 @@
 import type { ProgressState } from "@/lib/types/domain";
 
 /**
+ * Catalog study-week assumption — same value as estimateCatalogStudyHours
+ * in lib/curriculum/catalog/apply.ts (do not invent a different workload).
+ */
+const CATALOG_WEEKLY_STUDY_HOURS = 40;
+
+/** Round hours/weeks: prefer whole numbers when within 0.05, else one decimal. */
+function roundStudyUnits(value: number): number {
+  return Math.abs(value - Math.round(value)) < 0.05
+    ? Math.round(value)
+    : Math.round(value * 10) / 10;
+}
+
+function formatStudyUnitLabel(value: number, singular: string, plural: string) {
+  const rounded = roundStudyUnits(value);
+  const label = Number.isInteger(rounded)
+    ? String(rounded)
+    : rounded.toFixed(1);
+  return { rounded, text: `${label} ${rounded === 1 ? singular : plural}` };
+}
+
+/**
  * Human-readable study-time label for catalog cards.
- * Hours for ≥60 minutes; minutes only below that. Never invents a duration.
+ * <60 min → minutes; 60–600 → hours; >600 → hours + weeks at catalog weekly load.
+ * Never invents a duration.
  */
 export function formatEstimatedStudyDuration(
   minutes: number | null | undefined,
@@ -16,20 +38,21 @@ export function formatEstimatedStudyDuration(
   }
   const wholeMinutes = Math.round(minutes);
   if (wholeMinutes < 60) {
-    return `~${wholeMinutes} min`;
+    return `${wholeMinutes} min`;
   }
-  if (wholeMinutes === 60) {
-    return "~1 hour";
-  }
+
   const hours = wholeMinutes / 60;
-  const rounded =
-    Math.abs(hours - Math.round(hours)) < 0.05
-      ? Math.round(hours)
-      : Math.round(hours * 10) / 10;
-  const label = Number.isInteger(rounded)
-    ? String(rounded)
-    : rounded.toFixed(1);
-  return `~${label} ${rounded === 1 ? "hour" : "hours"}`;
+  const { text: hoursText } = formatStudyUnitLabel(hours, "hour", "hours");
+  const primary = `~${hoursText}`;
+
+  // Long modules: also express as weeks using the existing 40 hrs/week budget.
+  if (wholeMinutes > 600) {
+    const weeks = hours / CATALOG_WEEKLY_STUDY_HOURS;
+    const { text: weeksText } = formatStudyUnitLabel(weeks, "week", "weeks");
+    return `${primary} · ~${weeksText} at ${CATALOG_WEEKLY_STUDY_HOURS} hrs/week`;
+  }
+
+  return primary;
 }
 
 export function formatProgressState(state: ProgressState | string | undefined): string {

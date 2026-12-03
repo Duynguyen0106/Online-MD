@@ -11,16 +11,31 @@ describe("formatEstimatedStudyDuration", () => {
     assert.equal(formatEstimatedStudyDuration(Number.NaN), "Duration not set");
   });
 
-  it("keeps sub-hour estimates in minutes", () => {
-    assert.equal(formatEstimatedStudyDuration(45), "~45 min");
-    assert.equal(formatEstimatedStudyDuration(1), "~1 min");
-    assert.equal(formatEstimatedStudyDuration(59), "~59 min");
+  it("keeps sub-hour estimates in minutes without a tilde", () => {
+    assert.equal(formatEstimatedStudyDuration(45), "45 min");
+    assert.equal(formatEstimatedStudyDuration(1), "1 min");
+    assert.equal(formatEstimatedStudyDuration(59), "59 min");
   });
 
-  it("formats exact and multi-hour durations", () => {
+  it("formats 60–600 minutes as hours only", () => {
     assert.equal(formatEstimatedStudyDuration(60), "~1 hour");
     assert.equal(formatEstimatedStudyDuration(90), "~1.5 hours");
     assert.equal(formatEstimatedStudyDuration(120), "~2 hours");
-    assert.equal(formatEstimatedStudyDuration(12720), "~212 hours");
+    assert.equal(formatEstimatedStudyDuration(600), "~10 hours");
+  });
+
+  it("adds weeks at 40 hrs/week when over 600 minutes", () => {
+    assert.equal(
+      formatEstimatedStudyDuration(601),
+      "~10 hours · ~0.3 weeks at 40 hrs/week",
+    );
+    assert.equal(
+      formatEstimatedStudyDuration(12720),
+      "~212 hours · ~5.3 weeks at 40 hrs/week",
+    );
+    assert.equal(
+      formatEstimatedStudyDuration(2520),
+      "~42 hours · ~1.1 weeks at 40 hrs/week",
+    );
   });
 });
