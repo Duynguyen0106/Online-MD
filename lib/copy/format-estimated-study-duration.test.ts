@@ -1,6 +1,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { formatEstimatedStudyDuration } from "@/lib/copy/student";
+import {
+  formatEstimatedStudyDuration,
+  formatModuleTotalDuration,
+} from "@/lib/copy/student";
 
 describe("formatEstimatedStudyDuration", () => {
   it("shows Duration not set for missing or non-positive values", () => {
@@ -36,6 +39,28 @@ describe("formatEstimatedStudyDuration", () => {
     assert.equal(
       formatEstimatedStudyDuration(2520),
       "~42 hours · ~1.1 weeks at 40 hrs/week",
+    );
+  });
+});
+
+describe("formatModuleTotalDuration", () => {
+  it("returns Duration not set for missing totals", () => {
+    assert.equal(formatModuleTotalDuration(0), "Duration not set");
+    assert.equal(formatModuleTotalDuration(null), "Duration not set");
+  });
+
+  it("adds total (estimate) after the primary unit and keeps weeks", () => {
+    assert.equal(
+      formatModuleTotalDuration(90),
+      "~1.5 hours total (estimate)",
+    );
+    assert.equal(
+      formatModuleTotalDuration(12720),
+      "~212 hours total (estimate) · ~5.3 weeks at 40 hrs/week",
+    );
+    assert.equal(
+      formatModuleTotalDuration(2520),
+      "~42 hours total (estimate) · ~1.1 weeks at 40 hrs/week",
     );
   });
 });

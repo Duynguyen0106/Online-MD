@@ -6,6 +6,8 @@ import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   STUDENT_COPY,
+  formatEstimatedStudyDuration,
+  formatModuleTotalDuration,
   formatProgressState,
   formatQuizProgress,
   formatSectionProgress,
@@ -23,6 +25,7 @@ import {
   getObjectivesForModule,
   getPhaseForModule,
 } from "@/lib/curriculum/accessors";
+import { findLastAccessedLesson } from "@/lib/curriculum/dashboard-resume";
 import { readStudentState } from "@/lib/demo/store";
 import {
   canAccessModuleQbank,
@@ -53,9 +56,43 @@ export default async function ModulePage({
     (sum, l) => sum + (l.estimatedMinutes || 0),
     0,
   );
+  const moduleDurationLabel = formatModuleTotalDuration(estimatedMinutes);
   const nextIncomplete = mod.lessons.find(
     (l) => state.lessonProgress[l.id]?.state !== "mastered",
   );
+  const firstLesson = mod.lessons[0];
+  const progressPercentPoints = Math.round((progressPct ?? 0) * 100);
+  const lastAccessedInModule = findLastAccessedLesson(mod.lessons, state);
+  const headerCta = (() => {
+    if (!firstLesson) {
+      return null;
+    }
+    if (progressPercentPoints <= 0) {
+      return {
+        label: "Start Lesson 1",
+        href: `/lessons/${firstLesson.id}`,
+      };
+    }
+    if (progressPercentPoints >= 100) {
+      return {
+        label: "Review module",
+        href: `/lessons/${firstLesson.id}`,
+      };
+    }
+    if (lastAccessedInModule) {
+      const lessonNumber =
+        mod.lessons.findIndex((l) => l.id === lastAccessedInModule.lesson.id) +
+        1;
+      return {
+        label: `Resume Lesson ${lessonNumber}`,
+        href: `/lessons/${lastAccessedInModule.lesson.id}`,
+      };
+    }
+    return {
+      label: "Start Lesson 1",
+      href: `/lessons/${firstLesson.id}`,
+    };
+  })();
 
   const lessons = await Promise.all(
     mod.lessons.map(async (lesson, index) => {
@@ -103,12 +140,29 @@ export default async function ModulePage({
       <p className="-mt-2 mb-4 max-w-3xl text-[var(--muted)]">
         {moduleDescription(mod.id, mod.description)}
       </p>
-      <p className="mb-6 text-sm text-[var(--muted)]">
-        {mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"}
-        {estimatedMinutes > 0
-          ? ` · about ${estimatedMinutes} min total (estimate)`
-          : null}
-      </p>
+
+      <div className="mb-6 flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
+        {headerCta ? (
+          <Button asChild className="min-h-11 w-full shrink-0 px-5 sm:w-auto">
+            <Link href={headerCta.href}>{headerCta.label}</Link>
+          </Button>
+        ) : null}
+        <div className="min-w-0 flex-1">
+          <p className="text-xs text-[var(--muted)]">Module progress</p>
+          <p className="mt-1 font-[family-name:var(--font-display)] text-2xl text-[var(--foreground)]">
+            {percent(progressPct)} complete
+          </p>
+          <div className="mt-2 max-w-md">
+            <ProgressBar value={progressPct} label={`${mod.title} progress`} />
+          </div>
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            {mod.lessons.length} lesson
+            {mod.lessons.length === 1 ? "" : "s"}
+            {" · "}
+            {moduleDurationLabel}
+          </p>
+        </div>
+      </div>
 
       {moduleObjectives.length > 0 ? (
         <section className="mb-8 max-w-3xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
@@ -213,9 +267,8 @@ export default async function ModulePage({
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-[var(--muted)]">
                   Lesson {row.index}
-                  {row.lesson.estimatedMinutes
-                    ? ` · about ${row.lesson.estimatedMinutes} min`
-                    : ""}
+                  {" · "}
+                  {formatEstimatedStudyDuration(row.lesson.estimatedMinutes)}
                 </p>
                 <Link
                   href={`/lessons/${row.lesson.id}`}

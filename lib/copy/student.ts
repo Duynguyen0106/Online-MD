@@ -55,6 +55,23 @@ export function formatEstimatedStudyDuration(
   return primary;
 }
 
+/**
+ * Module header total: same rules as formatEstimatedStudyDuration, with
+ * "total (estimate)" after the primary unit. Never invents a duration.
+ */
+export function formatModuleTotalDuration(
+  minutes: number | null | undefined,
+): string {
+  const base = formatEstimatedStudyDuration(minutes);
+  if (base === "Duration not set") return base;
+  // "~212 hours · ~5.3 weeks…" → "~212 hours total (estimate) · ~5.3 weeks…"
+  // "~1.5 hours" / "45 min" → append " total (estimate)" after the primary unit.
+  return base.replace(
+    /^(\d+ min|~[\d.]+ hours?)/,
+    "$1 total (estimate)",
+  );
+}
+
 export function formatProgressState(state: ProgressState | string | undefined): string {
   switch (state) {
     case "not_started":
