@@ -59,7 +59,7 @@ export default async function HomePage() {
           }}
         />
         <div className="relative mx-auto max-w-6xl px-4 py-14 text-white sm:px-6 md:py-20">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-white/85">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.22em] text-white">
             Online MD
           </p>
           <h1

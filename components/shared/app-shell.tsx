@@ -99,7 +99,7 @@ export async function AppShell({
                     Demo
                   </summary>
                   <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm">
-                    <p className="mb-2 text-[11px] leading-4 text-[var(--muted)]">
+                    <p className="mb-2 text-xs leading-5 text-[var(--muted)]">
                       {LEGAL_COPY.demoChromeNote}
                     </p>
                     <RoleSwitcher currentUserId={user.id} />

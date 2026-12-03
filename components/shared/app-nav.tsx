@@ -49,7 +49,7 @@ export function AppNav({ links }: { links: AppNavLink[] }) {
               />
             ) : null}
             {g.name ? (
-              <span className="mr-1 hidden text-[10px] uppercase tracking-wide text-[var(--muted)] lg:inline">
+              <span className="mr-1 hidden text-xs uppercase tracking-wide text-[var(--muted)] lg:inline">
                 {g.name}
               </span>
             ) : null}
@@ -97,7 +97,7 @@ export function AppNav({ links }: { links: AppNavLink[] }) {
                 )}
               >
                 {g.name ? (
-                  <p className="px-3 pb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
+                  <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
                     {g.name}
                   </p>
                 ) : null}

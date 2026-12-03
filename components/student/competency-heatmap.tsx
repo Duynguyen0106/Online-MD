@@ -13,7 +13,7 @@ function cellClass(score: number): string {
   if (score >= 0.45) return "bg-teal-50 text-teal-900";
   if (score >= 0.2) return "bg-amber-50 text-amber-950";
   if (score > 0) return "bg-orange-50 text-orange-950";
-  return "bg-[var(--surface-2)] text-[var(--muted)]";
+  return "bg-[var(--surface-2)] text-[var(--brand-strong)]";
 }
 
 export function CompetencyHeatmap({
@@ -28,7 +28,7 @@ export function CompetencyHeatmap({
 
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-      <p className="border-b border-[var(--border)] px-3 py-2 text-[11px] text-[var(--muted)] md:hidden">
+      <p className="border-b border-[var(--border)] px-3 py-2 text-xs text-[var(--muted)] md:hidden">
         Scroll horizontally to see all competency domains.
       </p>
       <div className="overflow-x-auto">
@@ -63,7 +63,7 @@ export function CompetencyHeatmap({
                 >
                   {row.title}
                 </Link>
-                <p className="text-[10px] text-[var(--muted)]">
+                <p className="text-xs text-[var(--muted)]">
                   Overall {Math.round(row.overall * 100)}%
                 </p>
               </td>
@@ -78,7 +78,7 @@ export function CompetencyHeatmap({
                       href={href}
                       title={`${COMPETENCY_DOMAIN_LABELS[domain]}: ${Math.round(cell.score * 100)}% (${cell.masteredLessonCount}/${cell.linkedLessonCount} lessons)`}
                       className={cn(
-                        "mx-auto flex h-9 w-9 items-center justify-center rounded-md text-[11px] font-medium transition hover:ring-2 hover:ring-[var(--brand)]",
+                        "mx-auto flex h-9 w-9 items-center justify-center rounded-md text-xs font-medium transition hover:ring-2 hover:ring-[var(--brand)]",
                         cellClass(cell.score),
                       )}
                     >
