@@ -76,7 +76,7 @@ export async function AppShell({
           <div className="flex shrink-0 items-center gap-2">
             {isPreview ? (
               <>
-                <span className="hidden rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-medium uppercase tracking-wide text-[var(--brand-strong)] sm:inline">
+                <span className="hidden rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-sm font-medium uppercase tracking-wide text-[var(--brand-strong)] sm:inline">
                   {LEGAL_COPY.previewModeLabel}
                 </span>
                 <Link

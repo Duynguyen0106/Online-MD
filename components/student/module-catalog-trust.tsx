@@ -24,10 +24,10 @@ export function ModuleCatalogTrustStrip() {
       >
         About this curriculum
       </h2>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--muted)]">
+      <p className="mt-2 max-w-3xl text-base leading-7 text-[var(--muted)]">
         {LEGAL_COPY.educationDisclaimer}
       </p>
-      <dl className="mt-4 grid max-w-3xl gap-3 text-sm leading-6 sm:grid-cols-2">
+      <dl className="mt-4 grid max-w-3xl gap-3 text-base leading-7 sm:grid-cols-2">
         <div>
           <dt className="font-medium text-[var(--foreground)]">Who builds it</dt>
           <dd className="text-[var(--muted)]">{LEGAL_COPY.trustCurriculumWho}</dd>

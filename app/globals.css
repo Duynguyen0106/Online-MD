@@ -28,6 +28,11 @@
   --font-display: var(--font-display);
 }
 
+html {
+  /* Slightly larger rem base for readable student UI (was browser default 16px). */
+  font-size: 17px;
+}
+
 body {
   background:
     radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--hero-b) 18%, transparent), transparent),
@@ -35,6 +40,8 @@ body {
     linear-gradient(180deg, #eef5f6 0%, var(--background) 40%, #e7eef1 100%);
   color: var(--foreground);
   font-family: var(--font-sans), "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
   min-height: 100vh;
 }
 
