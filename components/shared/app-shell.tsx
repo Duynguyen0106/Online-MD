@@ -70,7 +70,7 @@ export async function AppShell({
               {user.fullName} · {user.role}
             </span>
             <details className="relative">
-              <summary className="cursor-pointer list-none rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)] hover:text-[var(--foreground)]">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium uppercase tracking-wide text-[var(--foreground)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]">
                 Demo
               </summary>
               <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm">
@@ -80,7 +80,7 @@ export async function AppShell({
                 <RoleSwitcher currentUserId={user.id} />
                 <Link
                   href="/login"
-                  className="mt-2 block text-xs text-[var(--muted)] underline hover:text-[var(--foreground)]"
+                  className="mt-2 inline-flex min-h-11 items-center text-sm text-[var(--foreground)] underline hover:opacity-80"
                 >
                   Switch account
                 </Link>

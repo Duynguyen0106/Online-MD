@@ -17,6 +17,9 @@ export default async function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)]">
+      <a href="#main-content" className="skip-to-content">
+        Skip to content
+      </a>
       <header className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <Link
@@ -28,11 +31,11 @@ export default async function HomePage() {
           <div className="flex items-center gap-3 text-sm">
             <Link
               href="/login"
-              className="inline-flex min-h-11 items-center text-[var(--muted)] hover:text-[var(--foreground)]"
+              className="inline-flex min-h-11 items-center text-[var(--foreground)] underline-offset-2 hover:underline"
             >
               Log in
             </Link>
-            <Button asChild size="sm" className="min-h-11">
+            <Button asChild size="sm" className="min-h-11 px-4">
               <Link href="/signup">Create account</Link>
             </Button>
           </div>
@@ -46,7 +49,8 @@ export default async function HomePage() {
         For education, not medical advice. Not an accredited degree program.
       </p>
 
-      <section className="relative overflow-hidden">
+      <main id="main-content" tabIndex={-1} className="outline-none">
+      <section className="relative overflow-hidden" aria-labelledby="landing-hero-title">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -58,7 +62,10 @@ export default async function HomePage() {
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-white/85">
             Online MD
           </p>
-          <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-tight md:text-5xl lg:text-6xl">
+          <h1
+            id="landing-hero-title"
+            className="max-w-3xl font-[family-name:var(--font-display)] text-4xl leading-tight md:text-5xl lg:text-6xl"
+          >
             A structured medical curriculum you can study at your own pace.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-white/95 md:text-lg">
@@ -99,7 +106,7 @@ export default async function HomePage() {
             <Button
               asChild
               size="lg"
-              className="min-h-11 bg-white text-[var(--hero-a)] hover:bg-white/90"
+              className="min-h-11 bg-white text-[var(--hero-a)] hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-a)]"
             >
               <Link href={previewHref}>Preview first module</Link>
             </Button>
@@ -107,7 +114,7 @@ export default async function HomePage() {
               asChild
               size="lg"
               variant="outline"
-              className="min-h-11 border-white/50 bg-transparent text-white hover:bg-white/10"
+              className="min-h-11 border-white/70 bg-transparent text-white hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-b)]"
             >
               <Link href="/signup">Create account to track progress</Link>
             </Button>
@@ -143,8 +150,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight">
+      <section
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
+        aria-labelledby="landing-organize-title"
+      >
+        <h2
+          id="landing-organize-title"
+          className="font-[family-name:var(--font-display)] text-3xl tracking-tight"
+        >
           How the program is organized
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
@@ -182,9 +195,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--border)] bg-[var(--surface)]">
+      <section
+        className="border-t border-[var(--border)] bg-[var(--surface)]"
+        aria-labelledby="landing-review-title"
+      >
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight">
+          <h2
+            id="landing-review-title"
+            className="font-[family-name:var(--font-display)] text-3xl tracking-tight"
+          >
             How content is reviewed
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
@@ -207,6 +226,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      </main>
 
       <SiteFooter />
     </div>

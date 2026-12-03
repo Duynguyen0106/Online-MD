@@ -19,7 +19,12 @@ export function FieldError({
 }) {
   if (!children) return null;
   return (
-    <p id={id} role="alert" className="text-sm text-[var(--danger)]">
+    <p
+      id={id}
+      role="alert"
+      aria-live="assertive"
+      className="text-sm text-[var(--danger)]"
+    >
       {children}
     </p>
   );

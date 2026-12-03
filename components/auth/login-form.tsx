@@ -64,7 +64,12 @@ export function LoginForm() {
         </Link>
         .
       </p>
-      <Button disabled={pending} type="submit" className="w-full">
+      <Button
+        disabled={pending}
+        type="submit"
+        className="min-h-11 w-full"
+        aria-describedby={error ? errorId : undefined}
+      >
         Continue
       </Button>
       <FieldError id={errorId}>{error}</FieldError>

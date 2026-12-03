@@ -71,7 +71,11 @@ export function LessonPlayer({
   return (
     <div className="grid min-w-0 gap-6 lg:grid-cols-[260px_1fr]">
       <aside className="h-fit min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 lg:sticky lg:top-20">
-        <h2 className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
+        <nav aria-labelledby="lesson-sections-heading">
+        <h2
+          id="lesson-sections-heading"
+          className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--muted)]"
+        >
           Lesson sections
         </h2>
         <div className="mb-3 px-1">
@@ -98,9 +102,9 @@ export function LessonPlayer({
         <ul className="max-h-[50vh] space-y-1 overflow-y-auto lg:max-h-[calc(100vh-14rem)]">
           {lesson.concepts.map((concept) => (
             <li key={concept.id}>
-              <p className="px-2 pb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
+              <h3 className="px-2 pb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
                 {concept.title}
-              </p>
+              </h3>
               <ul className="mb-2 space-y-1">
                 {concept.blocks.map((block) => (
                   <li key={block.id}>
@@ -140,6 +144,7 @@ export function LessonPlayer({
             </li>
           ))}
         </ul>
+        </nav>
         <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3">
           <p className="px-1 text-xs text-[var(--muted)]">Check your understanding</p>
           <Button asChild variant="secondary" className="min-h-11 w-full">

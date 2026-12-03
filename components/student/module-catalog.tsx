@@ -79,12 +79,12 @@ export function ModuleCatalog({
                   <p className="text-sm leading-6 text-[var(--muted)]">
                     {mod.objective}
                   </p>
-                  <dl className="mt-3 grid gap-1 text-xs text-[var(--muted)]">
+                  <dl className="mt-3 grid gap-1 text-sm text-[var(--muted)] sm:text-xs">
                     <div className="flex min-h-0 flex-wrap gap-x-2 gap-y-1">
                       <dt className="font-medium text-[var(--foreground)]">
                         Topic
                       </dt>
-                      <dd>{mod.topicArea}</dd>
+                      <dd className="min-w-0 break-words">{mod.topicArea}</dd>
                     </div>
                     <div className="flex flex-wrap gap-x-2 gap-y-1">
                       <dt className="font-medium text-[var(--foreground)]">

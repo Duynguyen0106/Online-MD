@@ -118,7 +118,12 @@ export function SignupForm() {
         </Link>
         .
       </p>
-      <Button disabled={pending} type="submit" className="min-h-11 w-full">
+      <Button
+        disabled={pending}
+        type="submit"
+        className="min-h-11 w-full"
+        aria-describedby={formError ? formErrorId : undefined}
+      >
         Create account to track progress
       </Button>
       <FieldError id={formErrorId}>{formError}</FieldError>
