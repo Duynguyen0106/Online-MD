@@ -162,7 +162,7 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
       subject: "Physiology",
       reviewStatus: "NEEDS_REVIEW",
       guidelineSensitive: false,
-      version: 2,
+      version: 3,
       versionHistory: [
         {
           version: 1,
@@ -176,6 +176,13 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
           changedBy: "curriculum-audit",
           reason:
             "Replaced imprecise 'kills preload' language with diastolic filling physiology",
+        },
+        {
+          version: 3,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason:
+            "Linked obstructive-shock case (case-cv-3) and pericardial see-also companions; still needs human confirmation of framing",
         },
       ],
       references: [
@@ -209,13 +216,20 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
       system: "Cardiovascular",
       reviewStatus: "NEEDS_REVIEW",
       guidelineSensitive: true,
-      version: 1,
+      version: 2,
       versionHistory: [
         {
           version: 1,
           date: "2026-09-28",
           changedBy: "curriculum-audit",
           reason: "HFrEF/HFpEF mechanism companion to foundational HF therapy",
+        },
+        {
+          version: 2,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason:
+            "HFmrEF phenotype label surfaced in enrichment; GDMT details remain medical-gate",
         },
       ],
       references: [
@@ -246,6 +260,338 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
       references: [
         {
           label: "ESC/ERS pulmonary hypertension guideline family",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cv-4": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      subject: "Pathophysiology",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: false,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Shock phenotype spine — second-pass CV audit metadata",
+        },
+      ],
+      references: [
+        {
+          label: "Shock classification physiology",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cv-5": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      subject: "Pathophysiology",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: true,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Tachyarrhythmia safety — guideline-adjacent ACLS framing",
+        },
+      ],
+      references: [
+        {
+          label: "Tachyarrhythmia / ACLS educational framing",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cv-6": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      subject: "Pathophysiology",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: false,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Valvular hemodynamics seed — second-pass CV audit metadata",
+        },
+      ],
+      references: [
+        {
+          label: "Valvular heart disease hemodynamics",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cv-7": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      subject: "Pathophysiology",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: false,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Atherosclerosis → plaque rupture seed — second-pass CV audit metadata",
+        },
+      ],
+      references: [
+        {
+          label: "Atherosclerosis / plaque biology (educational)",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y2-cv-acs-path": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: true,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "ACS mechanism companion — antithrombotic/reperfusion detail is medical-gate",
+        },
+      ],
+      references: [
+        {
+          label: "AHA/ACC ACS guideline family",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y2-cv-shock-micro": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: false,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Shock microcirculation companion — second-pass CV audit metadata",
+        },
+      ],
+      references: [
+        {
+          label: "Shock / microcirculation physiology",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y2-cv-syncope-phys": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: false,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Syncope physiology companion — second-pass CV audit metadata",
+        },
+      ],
+      references: [
+        {
+          label: "Syncope physiology / risk framing",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y2-cv-venous": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: true,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Venous thrombosis mechanisms — VTE pathway medical-gate companion",
+        },
+      ],
+      references: [
+        {
+          label: "Venous thrombosis pathophysiology",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y2-cv-revascular": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: true,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Revascularization physiology — PCI/CABG detail is medical-gate",
+        },
+      ],
+      references: [
+        {
+          label: "Revascularization concepts (educational)",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y2-cv-pericardium": {
+      learnerLevel: "STEP_1",
+      educationalRole: "FOUNDATIONAL",
+      system: "Cardiovascular",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: false,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Pericardial spectrum companion to les-cv-8",
+        },
+      ],
+      references: [
+        {
+          label: "Pericardial disease spectrum",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y3-im-acs-ed": {
+      learnerLevel: "CLERKSHIP",
+      educationalRole: "CLINICAL_APPLICATION",
+      system: "Cardiovascular",
+      reviewStatus: "MEDICAL_REVIEW",
+      guidelineSensitive: true,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "ED ACS pathway — reperfusion/antithrombotic detail medical-gate",
+        },
+      ],
+      references: [
+        {
+          label: "AHA/ACC ACS ED pathway guidance",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y3-im-hf-admit": {
+      learnerLevel: "CLERKSHIP",
+      educationalRole: "CLINICAL_APPLICATION",
+      system: "Cardiovascular",
+      reviewStatus: "MEDICAL_REVIEW",
+      guidelineSensitive: true,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Acute HF admission — GDMT restart / escalation medical-gate",
+        },
+      ],
+      references: [
+        {
+          label: "AHA/ACC/HFSA heart failure guideline family",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y3-im-syncope": {
+      learnerLevel: "CLERKSHIP",
+      educationalRole: "CLINICAL_APPLICATION",
+      system: "Cardiovascular",
+      reviewStatus: "NEEDS_REVIEW",
+      guidelineSensitive: false,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Syncope risk stratification — disposition framing companion",
+        },
+      ],
+      references: [
+        {
+          label: "Syncope risk stratification (educational)",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y4-im-shock-types": {
+      learnerLevel: "ADVANCED_CLINICAL",
+      educationalRole: "ADVANCED",
+      reviewStatus: "MEDICAL_REVIEW",
+      guidelineSensitive: true,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Bedside shock differentiation — pressor/fluid choices medical-gate",
+        },
+      ],
+      references: [
+        {
+          label: "Shock phenotype bedside differentiation",
+          status: "REFERENCE_REVIEW_REQUIRED",
+        },
+      ],
+    },
+    "les-cat-y4-im-septic-shock": {
+      learnerLevel: "ADVANCED_CLINICAL",
+      educationalRole: "ADVANCED",
+      reviewStatus: "MEDICAL_REVIEW",
+      guidelineSensitive: true,
+      version: 1,
+      versionHistory: [
+        {
+          version: 1,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason: "Septic shock beyond hour-1 — vasopressor detail medical-gate",
+        },
+      ],
+      references: [
+        {
+          label: "Septic shock / critical care guidance",
           status: "REFERENCE_REVIEW_REQUIRED",
         },
       ],
@@ -375,6 +721,58 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
       ],
     },
   };
+
+/** Remaining mod-cv catalog lessons without an explicit override (third-pass coverage). */
+const CV_CATALOG_META_FILL_IDS = [
+  "les-cat-y2-cv-hemodynamics",
+  "les-cat-y2-cv-cardiac-cycle",
+  "les-cat-y2-cv-ecg-intervals",
+  "les-cat-y2-cv-coronary",
+  "les-cat-y2-cv-valves-path",
+  "les-cat-y2-cv-htn-path",
+  "les-cat-y2-cv-congenital-leftouts",
+  "les-cat-y2-cv-lipids-ath",
+  "les-cat-y2-cv-vascular",
+  "les-cat-y2-path-vascular-path",
+  "les-cat-y2-path-heart-path",
+  "les-cat-y2-cv-arrhythmia-mech",
+  "les-cat-y2-cv-pregnancy",
+  "les-cat-y2-cv-aging",
+  "les-cat-y2-cv-sports",
+  "les-cat-y2-cv-devices",
+  "les-cat-y2-cv-pericarditis-path",
+  "les-cat-y2-cv-endocardium",
+] as const;
+
+const CV_GUIDELINE_SENSITIVE_FILL =
+  /acs|revascular|venous|pregnancy|htn|vascular|lipids|devices|heart-path|path-heart/i;
+
+for (const id of CV_CATALOG_META_FILL_IDS) {
+  if (LESSON_META_OVERRIDES[id]) continue;
+  const guidelineSensitive = CV_GUIDELINE_SENSITIVE_FILL.test(id);
+  LESSON_META_OVERRIDES[id] = {
+    learnerLevel: "STEP_1",
+    educationalRole: "FOUNDATIONAL",
+    system: "Cardiovascular",
+    reviewStatus: guidelineSensitive ? "MEDICAL_REVIEW" : "NEEDS_REVIEW",
+    guidelineSensitive,
+    version: 1,
+    versionHistory: [
+      {
+        version: 1,
+        date: "2026-12-03",
+        changedBy: "cv-content-audit",
+        reason: "Third-pass CV audit — catalog metadata coverage",
+      },
+    ],
+    references: [
+      {
+        label: "Cardiovascular foundations chapter",
+        status: "REFERENCE_REVIEW_REQUIRED",
+      },
+    ],
+  };
+}
 
 export const QUESTION_META_OVERRIDES: Record<
   string,

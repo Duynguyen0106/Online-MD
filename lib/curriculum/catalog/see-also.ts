@@ -176,9 +176,423 @@ const BY_TOPIC_KEY: Record<string, SeeAlsoLink[]> = {
       note: "Immunology — chronicity framing",
     },
   ],
+
+  // ——— Cardiovascular System audit (mod-cv + linked pathways) ———
+  "y2-cv-acs-path": [
+    {
+      lessonId: "les-cv-2",
+      title: "Ischemic Heart Disease & ACS",
+      note: "Cardiovascular seed — ACS foundations",
+    },
+    {
+      lessonId: "les-cat-y3-im-acs-ed",
+      title: "ACS Pathway in the ED",
+      note: "Internal Medicine — ED pathway companion",
+    },
+    {
+      lessonId: "les-cat-y4-im-acs-icu",
+      title: "Complicated ACS ICU Care",
+      note: "Advanced clinical — ICU ACS complications",
+    },
+  ],
+  "y2-cv-hf-mechanisms": [
+    {
+      lessonId: "les-cv-3",
+      title: "Heart Failure & Foundational Therapy",
+      note: "Cardiovascular seed — HF phenotype + GDMT framing",
+    },
+    {
+      lessonId: "les-cat-y3-im-hf-admit",
+      title: "Acute Heart Failure Admission Decisions",
+      note: "Internal Medicine — ward admission companion",
+    },
+  ],
+  "y2-cv-shock-micro": [
+    {
+      lessonId: "les-cv-4",
+      title: "Shock Classification by Mechanism",
+      note: "Cardiovascular seed — shock phenotype map",
+    },
+    {
+      lessonId: "les-cat-y4-im-shock-types",
+      title: "Shock Differentiation at the Bedside",
+      note: "Advanced clinical — bedside differentiation",
+    },
+    {
+      lessonId: "les-cat-y4-im-icu-shock",
+      title: "ICU Shock Teams & Monitoring",
+      note: "Advanced clinical — monitoring concepts",
+    },
+  ],
+  "y2-cv-syncope-phys": [
+    {
+      lessonId: "les-cat-y3-im-syncope",
+      title: "Syncope Risk Stratification",
+      note: "Internal Medicine — disposition framing",
+    },
+  ],
+  "y2-cv-venous": [
+    {
+      lessonId: "les-cat-y3-im-vte-ward",
+      title: "VTE Diagnosis & Treatment Principles",
+      note: "Internal Medicine — ward VTE companion",
+    },
+    {
+      lessonId: "les-cat-y3-im-pe-workup",
+      title: "Pulmonary Embolism Workup",
+      note: "Internal Medicine — PE pretest / imaging logic",
+    },
+  ],
+  "y2-cv-pericardium": [
+    {
+      lessonId: "les-cv-8",
+      title: "Cardiac Tamponade Physiology",
+      note: "Cardiovascular seed — obstructive filling failure",
+    },
+    {
+      lessonId: "les-cat-y2-cv-pericarditis-path",
+      title: "Pericarditis Etiologies & Constraints",
+      note: "Same module — pericarditis spectrum",
+    },
+  ],
+  "y2-cv-pericarditis-path": [
+    {
+      lessonId: "les-cv-8",
+      title: "Cardiac Tamponade Physiology",
+      note: "Cardiovascular seed — tamponade physiology",
+    },
+    {
+      lessonId: "les-cat-y2-cv-pericardium",
+      title: "Pericardial Disease Spectrum",
+      note: "Same module — pericardial spectrum",
+    },
+  ],
+  "y2-cv-revascular": [
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Same module — ACS mechanisms",
+    },
+    {
+      lessonId: "les-cat-y3-im-acs-ed",
+      title: "ACS Pathway in the ED",
+      note: "Internal Medicine — reperfusion pathway context",
+    },
+  ],
+  "y2-cv-excitation": [
+    {
+      lessonId: "les-cv-1",
+      title: "Cardiac Electrophysiology & Mechanics",
+      note: "Cardiovascular seed — EP foundations",
+    },
+  ],
+  "y2-cv-hemodynamics": [
+    {
+      lessonId: "les-cv-1",
+      title: "Cardiac Electrophysiology & Mechanics",
+      note: "Cardiovascular seed — mechanics companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — cycle / pressure-volume companion",
+    },
+  ],
+  "y2-cv-cardiac-cycle": [
+    {
+      lessonId: "les-cat-y2-cv-hemodynamics",
+      title: "CV Hemodynamics — Pressure, Flow, Resistance",
+      note: "Same module — pressure/flow/resistance",
+    },
+    {
+      lessonId: "les-cat-y2-cv-valves-path",
+      title: "Valvular Stenosis & Regurgitation Physics",
+      note: "Same module — valvular timing applications",
+    },
+  ],
+  "y2-cv-ecg-intervals": [
+    {
+      lessonId: "les-cv-1",
+      title: "Cardiac Electrophysiology & Mechanics",
+      note: "Cardiovascular seed — EP foundations",
+    },
+    {
+      lessonId: "les-cat-y2-cv-arrhythmia-mech",
+      title: "Arrhythmogenesis Mechanisms",
+      note: "Same module — arrhythmia mechanisms",
+    },
+  ],
+  "y2-cv-coronary": [
+    {
+      lessonId: "les-cv-2",
+      title: "Ischemic Heart Disease & ACS",
+      note: "Cardiovascular seed — ischemia clinical spine",
+    },
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Same module — ACS mechanisms",
+    },
+  ],
+  "y2-cv-valves-path": [
+    {
+      lessonId: "les-cv-6",
+      title: "Valvular Heart Disease Hemodynamics",
+      note: "Cardiovascular seed — valvular hemodynamics",
+    },
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — cycle timing companion",
+    },
+  ],
+  "y2-cv-htn-path": [
+    {
+      lessonId: "les-cat-y2-cv-hemodynamics",
+      title: "CV Hemodynamics — Pressure, Flow, Resistance",
+      note: "Same module — pressure/resistance framing",
+    },
+    {
+      lessonId: "les-cat-y2-cv-vascular",
+      title: "Aortic Aneurysm & Dissection Mechanisms",
+      note: "Same module — hypertensive vascular injury context",
+    },
+  ],
+  "y2-cv-congenital-leftouts": [
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — shunt/timing physiology context",
+    },
+  ],
+  "y2-cv-lipids-ath": [
+    {
+      lessonId: "les-cv-7",
+      title: "Atherosclerosis to Plaque Rupture",
+      note: "Cardiovascular seed — plaque natural history",
+    },
+    {
+      lessonId: "les-cat-y2-path-vascular-path",
+      title: "Blood Vessel Pathology",
+      note: "Same module — vascular pathology companion",
+    },
+  ],
+  "y2-cv-vascular": [
+    {
+      lessonId: "les-cat-y2-path-vascular-path",
+      title: "Blood Vessel Pathology",
+      note: "Same module — vessel pathology companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-htn-path",
+      title: "Hypertension Mechanisms",
+      note: "Same module — pressure injury context",
+    },
+  ],
+  "y2-cv-pulmonary-htn": [
+    {
+      lessonId: "les-cat-y2-cv-hemodynamics",
+      title: "CV Hemodynamics — Pressure, Flow, Resistance",
+      note: "Same module — pressure/flow framing",
+    },
+    {
+      lessonId: "les-cat-y2-cv-syncope-phys",
+      title: "Syncope Physiology Deep Dive",
+      note: "Same module — exertional syncope danger context",
+    },
+  ],
+  "y2-cv-arrhythmia-mech": [
+    {
+      lessonId: "les-cv-5",
+      title: "Tachyarrhythmia Safety Framework",
+      note: "Cardiovascular seed — tachyarrhythmia safety",
+    },
+    {
+      lessonId: "les-cat-y2-cv-ecg-intervals",
+      title: "ECG Intervals & Blocks",
+      note: "Same module — ECG interval companion",
+    },
+  ],
+  "y2-cv-pregnancy": [
+    {
+      lessonId: "les-cat-y2-cv-hemodynamics",
+      title: "CV Hemodynamics — Pressure, Flow, Resistance",
+      note: "Same module — CO / SVR adaptation context",
+    },
+  ],
+  "y2-cv-aging": [
+    {
+      lessonId: "les-cat-y2-cv-hf-mechanisms",
+      title: "Heart Failure Mechanisms — HFrEF, HFmrEF, and HFpEF",
+      note: "Same module — age-related HF phenotype context",
+    },
+  ],
+  "y2-cv-sports": [
+    {
+      lessonId: "les-cat-y2-cv-syncope-phys",
+      title: "Syncope Physiology Deep Dive",
+      note: "Same module — exertional syncope red flags",
+    },
+    {
+      lessonId: "les-cat-y2-cv-hf-mechanisms",
+      title: "Heart Failure Mechanisms — HFrEF, HFmrEF, and HFpEF",
+      note: "Same module — physiologic vs pathologic remodeling",
+    },
+  ],
+  "y2-cv-devices": [
+    {
+      lessonId: "les-cat-y2-cv-arrhythmia-mech",
+      title: "Arrhythmogenesis Mechanisms",
+      note: "Same module — arrhythmia mechanism companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-shock-micro",
+      title: "Shock Microcirculation & Lactate",
+      note: "Same module — support / perfusion context",
+    },
+  ],
+  "y2-cv-endocardium": [
+    {
+      lessonId: "les-cv-6",
+      title: "Valvular Heart Disease Hemodynamics",
+      note: "Cardiovascular seed — valvular hemodynamics",
+    },
+    {
+      lessonId: "les-cat-y2-cv-valves-path",
+      title: "Valvular Stenosis & Regurgitation Physics",
+      note: "Same module — valvular physics companion",
+    },
+  ],
+  "y2-path-heart-path": [
+    {
+      lessonId: "les-cv-2",
+      title: "Ischemic Heart Disease & ACS",
+      note: "Cardiovascular — clinical ACS companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Cardiovascular — ACS mechanism depth",
+    },
+  ],
+  "y2-path-vascular-path": [
+    {
+      lessonId: "les-cat-y2-cv-lipids-ath",
+      title: "Lipoprotein Metabolism & Atherogenesis",
+      note: "Cardiovascular — atherogenesis companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-vascular",
+      title: "Aortic Aneurysm & Dissection Mechanisms",
+      note: "Cardiovascular — large-vessel mechanisms",
+    },
+  ],
+  "y3-im-acs-ed": [
+    {
+      lessonId: "les-cv-2",
+      title: "Ischemic Heart Disease & ACS",
+      note: "Cardiovascular foundations — ACS seed",
+    },
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Cardiovascular — mechanism companion",
+    },
+  ],
+  "y3-im-hf-admit": [
+    {
+      lessonId: "les-cv-3",
+      title: "Heart Failure & Foundational Therapy",
+      note: "Cardiovascular foundations — HF seed",
+    },
+    {
+      lessonId: "les-cat-y2-cv-hf-mechanisms",
+      title: "Heart Failure Mechanisms — HFrEF, HFmrEF, and HFpEF",
+      note: "Cardiovascular — phenotype mechanisms",
+    },
+  ],
+  "y3-im-syncope": [
+    {
+      lessonId: "les-cat-y2-cv-syncope-phys",
+      title: "Syncope Physiology Deep Dive",
+      note: "Cardiovascular — syncope physiology",
+    },
+  ],
+  "y3-im-vte-ward": [
+    {
+      lessonId: "les-cat-y2-cv-venous",
+      title: "Venous Thrombosis Pathophysiology",
+      note: "Cardiovascular — venous thrombosis mechanisms",
+    },
+    {
+      lessonId: "les-cat-y3-im-pe-workup",
+      title: "Pulmonary Embolism Workup",
+      note: "Same module — PE workup companion",
+    },
+  ],
+  "y3-im-pe-workup": [
+    {
+      lessonId: "les-cat-y3-im-vte-ward",
+      title: "VTE Diagnosis & Treatment Principles",
+      note: "Same module — VTE ward companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-venous",
+      title: "Venous Thrombosis Pathophysiology",
+      note: "Cardiovascular — thrombosis mechanisms",
+    },
+  ],
+  "y4-im-acs-icu": [
+    {
+      lessonId: "les-cat-y3-im-acs-ed",
+      title: "ACS Pathway in the ED",
+      note: "Internal Medicine — ED ACS pathway",
+    },
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Cardiovascular — ACS mechanisms",
+    },
+  ],
+  "y4-im-icu-shock": [
+    {
+      lessonId: "les-cv-4",
+      title: "Shock Classification by Mechanism",
+      note: "Cardiovascular foundations — shock map",
+    },
+    {
+      lessonId: "les-cat-y2-cv-shock-micro",
+      title: "Shock Microcirculation & Lactate",
+      note: "Cardiovascular — microcirculation companion",
+    },
+  ],
+  "y4-im-shock-types": [
+    {
+      lessonId: "les-cv-4",
+      title: "Shock Classification by Mechanism",
+      note: "Cardiovascular foundations — shock map",
+    },
+    {
+      lessonId: "les-cat-y2-cv-shock-micro",
+      title: "Shock Microcirculation & Lactate",
+      note: "Cardiovascular — microcirculation companion",
+    },
+  ],
+  "y4-im-septic-shock": [
+    {
+      lessonId: "les-cv-4",
+      title: "Shock Classification by Mechanism",
+      note: "Cardiovascular foundations — distributive context",
+    },
+    {
+      lessonId: "les-cat-y4-im-icu-shock",
+      title: "ICU Shock Teams & Monitoring",
+      note: "Same module — ICU monitoring companion",
+    },
+  ],
 };
 
-/** Seed lessons that sit in cell-mol but continue in sister modules. */
+/** Seed lessons that continue into sister catalog chapters. */
 export const SEED_SEE_ALSO: Record<string, SeeAlsoLink[]> = {
   "les-cell-4": [
     {
@@ -202,6 +616,102 @@ export const SEED_SEE_ALSO: Record<string, SeeAlsoLink[]> = {
       lessonId: "les-cat-y1-ph-pk-advanced",
       title: "Clinical Pharmacokinetics Problem Solving",
       note: "Pharmacology module — PK problem solving",
+    },
+  ],
+  "les-cv-1": [
+    {
+      lessonId: "les-cat-y2-cv-excitation",
+      title: "Cardiac Electrophysiology Gradients — Pacemaker Currents & Antiarrhythmic Map",
+      note: "Same module — advanced EP companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — Wiggers / cycle companion",
+    },
+  ],
+  "les-cv-2": [
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Same module — ACS mechanism depth",
+    },
+    {
+      lessonId: "les-cat-y3-im-acs-ed",
+      title: "ACS Pathway in the ED",
+      note: "Internal Medicine — ED pathway",
+    },
+  ],
+  "les-cv-3": [
+    {
+      lessonId: "les-cat-y2-cv-hf-mechanisms",
+      title: "Heart Failure Mechanisms — HFrEF, HFmrEF, and HFpEF",
+      note: "Same module — phenotype mechanisms",
+    },
+    {
+      lessonId: "les-cat-y3-im-hf-admit",
+      title: "Acute Heart Failure Admission Decisions",
+      note: "Internal Medicine — admission companion",
+    },
+  ],
+  "les-cv-4": [
+    {
+      lessonId: "les-cat-y2-cv-shock-micro",
+      title: "Shock Microcirculation & Lactate",
+      note: "Same module — microcirculation companion",
+    },
+    {
+      lessonId: "les-cat-y4-im-shock-types",
+      title: "Shock Differentiation at the Bedside",
+      note: "Advanced clinical — bedside differentiation",
+    },
+  ],
+  "les-cv-8": [
+    {
+      lessonId: "les-cat-y2-cv-pericardium",
+      title: "Pericardial Disease Spectrum",
+      note: "Same module — pericardial spectrum",
+    },
+    {
+      lessonId: "les-cat-y2-cv-shock-micro",
+      title: "Shock Microcirculation & Lactate",
+      note: "Same module — obstructive shock context",
+    },
+  ],
+  "les-cv-5": [
+    {
+      lessonId: "les-cat-y2-cv-arrhythmia-mech",
+      title: "Arrhythmogenesis Mechanisms",
+      note: "Same module — arrhythmia mechanisms",
+    },
+    {
+      lessonId: "les-cat-y2-cv-ecg-intervals",
+      title: "ECG Intervals & Blocks",
+      note: "Same module — ECG interval companion",
+    },
+  ],
+  "les-cv-6": [
+    {
+      lessonId: "les-cat-y2-cv-valves-path",
+      title: "Valvular Stenosis & Regurgitation Physics",
+      note: "Same module — valvular physics",
+    },
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — cycle timing companion",
+    },
+  ],
+  "les-cv-7": [
+    {
+      lessonId: "les-cat-y2-cv-lipids-ath",
+      title: "Lipoprotein Metabolism & Atherogenesis",
+      note: "Same module — atherogenesis companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Same module — plaque rupture → ACS",
     },
   ],
 };

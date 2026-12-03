@@ -4,7 +4,7 @@
     "title": "Cells, Molecules & Mechanisms of Disease",
     "phase": "Years 1–2 · Preclinical medicine",
     "phaseKind": "foundations",
-    "lessonCount": 48,
+    "lessonCount": 38,
     "coreClerkship": false,
     "lessons": [
       {
@@ -59,241 +59,181 @@
         "id": "les-cat-y1-cell-dna-rep",
         "title": "DNA Replication Fidelity & Repair",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-transcribe",
         "title": "Transcription & RNA Processing",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-translate",
         "title": "Translation & Targeting",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-collagen",
         "title": "Collagen Synthesis & Scurvy/OI",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-ecm",
         "title": "ECM, Integrins & Metastasis",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-apoptosis",
         "title": "Apoptosis Pathways",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-cellcycle",
         "title": "Cell Cycle Checkpoints",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-oncogenes",
         "title": "Oncogenes vs Tumor Suppressors",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-signaling",
         "title": "GPCR, RTK & Nuclear Receptor Signaling",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-lysosome",
         "title": "Lysosomes, Autophagy & Storage Diseases",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-mito",
         "title": "Mitochondrial Genetics & Disease",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-stem",
         "title": "Stem Cells & Differentiation",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-path-hemodynamic",
         "title": "Edema, Congestion, Shock Pathology",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-path-thrombosis-path",
         "title": "Thrombosis, Embolism & Infarction Pathology",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-path-inflammation-path",
         "title": "Acute & Chronic Inflammation Pathology",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-path-neoplasia-path",
         "title": "Neoplasia Pathology Expanded",
         "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y2-path-environment-path",
-        "title": "Environmental Pathology",
-        "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-path-genetic-path",
         "title": "Genetic Disorders Pathology Patterns",
         "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y2-path-immuno-path",
-        "title": "Immunopathology Tissue Patterns",
-        "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y2-path-infectious-path",
-        "title": "Infectious Disease Pathology Patterns",
-        "level": "STEP_1",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y2-path-vascular-path",
-        "title": "Blood Vessel Pathology",
-        "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y2-path-heart-path",
-        "title": "Cardiac Pathology High-Yield",
-        "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y2-path-lung-path",
-        "title": "Pulmonary Pathology High-Yield",
-        "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y2-path-gi-path",
-        "title": "GI Pathology High-Yield",
-        "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-wound",
         "title": "Wound Healing Pathology Timeline",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-calcify",
         "title": "Pathologic Calcification",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-aging",
         "title": "Cellular Aging Mechanisms",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-pigments",
         "title": "Pathologic Pigments & Storage",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-edema-micro",
         "title": "Microscopic Correlates of Hemodynamic Injury",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-epigenetics",
         "title": "Epigenetics in Medicine",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-chromosomes",
         "title": "Cytogenetics Clinical Patterns",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-apoptosis-disease",
         "title": "Disorders of Cell Death",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-dna-repair2",
         "title": "DNA Repair Syndrome Clinics",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-oncogenes2",
         "title": "Oncogene Addiction Concepts",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-tsg2",
         "title": "Tumor Suppressor Networks",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-metastasis2",
         "title": "Metastatic Cascade Details",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-cell-inflam2",
         "title": "Chronic Inflammation & Cancer Link",
         "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y1-cell-hemostasis-path",
-        "title": "Hemostasis Pathology Overview",
-        "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y1-cell-immunopath2",
-        "title": "Hypersensitivity Tissue Examples",
-        "level": "PRECLINICAL",
-        "minutes": 300
-      },
-      {
-        "id": "les-cat-y1-cell-environ2",
-        "title": "Chemical & Physical Injury Pathology",
-        "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       }
     ]
   },
@@ -302,7 +242,7 @@
     "title": "Cardiovascular System",
     "phase": "Years 1–2 · Preclinical medicine",
     "phaseKind": "foundations",
-    "lessonCount": 33,
+    "lessonCount": 35,
     "coreClerkship": false,
     "lessons": [
       {
@@ -357,151 +297,163 @@
         "id": "les-cat-y2-cv-hemodynamics",
         "title": "CV Hemodynamics — Pressure, Flow, Resistance",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-cardiac-cycle",
         "title": "Cardiac Cycle Wiggers Correlation",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-excitation",
         "title": "Cardiac Electrophysiology Gradients — Pacemaker Currents & Antiarrhythmic Map",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-ecg-intervals",
         "title": "ECG Intervals & Blocks",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-coronary",
         "title": "Coronary Anatomy & Ischemia Territories",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-acs-path",
         "title": "ACS Pathophysiology Deep Dive",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-hf-mechanisms",
         "title": "Heart Failure Mechanisms — HFrEF, HFmrEF, and HFpEF",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-valves-path",
         "title": "Valvular Stenosis & Regurgitation Physics",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-shock-micro",
         "title": "Shock Microcirculation & Lactate",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-htn-path",
         "title": "Hypertension Mechanisms",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-pericardium",
         "title": "Pericardial Disease Spectrum",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-congenital-leftouts",
         "title": "Adult Congenital Lesions Overview",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-lipids-ath",
         "title": "Lipoprotein Metabolism & Atherogenesis",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-vascular",
         "title": "Aortic Aneurysm & Dissection Mechanisms",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-venous",
         "title": "Venous Thrombosis Pathophysiology",
         "level": "STEP_1",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-pulmonary-htn",
         "title": "Pulmonary Hypertension Groups",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
+      },
+      {
+        "id": "les-cat-y2-path-vascular-path",
+        "title": "Blood Vessel Pathology",
+        "level": "PRECLINICAL",
+        "minutes": 60
+      },
+      {
+        "id": "les-cat-y2-path-heart-path",
+        "title": "Cardiac Pathology High-Yield",
+        "level": "PRECLINICAL",
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-arrhythmia-mech",
         "title": "Arrhythmogenesis Mechanisms",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-syncope-phys",
         "title": "Syncope Physiology Deep Dive",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-pregnancy",
         "title": "Cardiovascular Adaptations in Pregnancy",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-aging",
         "title": "Cardiovascular Aging",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-sports",
         "title": "Athlete’s Heart vs Pathology",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-devices",
         "title": "CIEDs & Hemodynamic Support Concepts",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-pericarditis-path",
         "title": "Pericarditis Etiologies & Constraints",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-endocardium",
         "title": "Endocardial & Valvular Infection Pathology",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-cv-revascular",
         "title": "Revascularization Physiology PCI vs CABG",
         "level": "PRECLINICAL",
-        "minutes": 300
+        "minutes": 60
       }
     ]
   },
@@ -510,7 +462,7 @@
     "title": "Respiratory System",
     "phase": "Years 1–2 · Preclinical medicine",
     "phaseKind": "foundations",
-    "lessonCount": 32,
+    "lessonCount": 33,
     "coreClerkship": false,
     "lessons": [
       {
@@ -650,6 +602,12 @@
         "title": "Advanced Acid–Base with Mixed Disorders",
         "level": "ADVANCED_CLINICAL",
         "minutes": 300
+      },
+      {
+        "id": "les-cat-y2-path-lung-path",
+        "title": "Pulmonary Pathology High-Yield",
+        "level": "PRECLINICAL",
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-pulm-alt",
@@ -920,7 +878,7 @@
     "title": "Gastrointestinal & Hepatology",
     "phase": "Years 1–2 · Preclinical medicine",
     "phaseKind": "foundations",
-    "lessonCount": 31,
+    "lessonCount": 32,
     "coreClerkship": false,
     "lessons": [
       {
@@ -1054,6 +1012,12 @@
         "title": "Spleen Immunology & Hyposplenism Risk",
         "level": "PRECLINICAL",
         "minutes": 300
+      },
+      {
+        "id": "les-cat-y2-path-gi-path",
+        "title": "GI Pathology High-Yield",
+        "level": "PRECLINICAL",
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-gi-swallow-phys",
@@ -1312,7 +1276,7 @@
     "title": "Hematology & Oncology Foundations",
     "phase": "Years 1–2 · Preclinical medicine",
     "phaseKind": "foundations",
-    "lessonCount": 32,
+    "lessonCount": 33,
     "coreClerkship": false,
     "lessons": [
       {
@@ -1494,6 +1458,12 @@
         "title": "Hypereosinophilic Clinical Frameworks",
         "level": "STEP_1",
         "minutes": 300
+      },
+      {
+        "id": "les-cat-y1-cell-hemostasis-path",
+        "title": "Hemostasis Pathology Overview",
+        "level": "PRECLINICAL",
+        "minutes": 60
       },
       {
         "id": "les-cat-y2-heme-transfusion2",
@@ -1918,7 +1888,7 @@
     "title": "Host Defense, Microbiology & Infectious Disease",
     "phase": "Years 1–2 · Preclinical medicine",
     "phaseKind": "foundations",
-    "lessonCount": 54,
+    "lessonCount": 57,
     "coreClerkship": false,
     "lessons": [
       {
@@ -2126,6 +2096,18 @@
         "minutes": 300
       },
       {
+        "id": "les-cat-y2-path-environment-path",
+        "title": "Environmental Pathology",
+        "level": "PRECLINICAL",
+        "minutes": 60
+      },
+      {
+        "id": "les-cat-y2-path-infectious-path",
+        "title": "Infectious Disease Pathology Patterns",
+        "level": "STEP_1",
+        "minutes": 60
+      },
+      {
         "id": "les-cat-y2-id-biofilm",
         "title": "Biofilm Infections",
         "level": "PRECLINICAL",
@@ -2172,6 +2154,12 @@
         "title": "Emerging Infections Framework",
         "level": "PRECLINICAL",
         "minutes": 300
+      },
+      {
+        "id": "les-cat-y1-cell-environ2",
+        "title": "Chemical & Physical Injury Pathology",
+        "level": "PRECLINICAL",
+        "minutes": 60
       },
       {
         "id": "les-cat-y1-id-staph2",
@@ -2800,7 +2788,7 @@
     "title": "Immunology",
     "phase": "Years 1–2 · Preclinical medicine",
     "phaseKind": "foundations",
-    "lessonCount": 32,
+    "lessonCount": 34,
     "coreClerkship": false,
     "lessons": [
       {
@@ -2924,6 +2912,12 @@
         "minutes": 300
       },
       {
+        "id": "les-cat-y2-path-immuno-path",
+        "title": "Immunopathology Tissue Patterns",
+        "level": "PRECLINICAL",
+        "minutes": 60
+      },
+      {
         "id": "les-cat-y1-imm-inflam-cells",
         "title": "Leukocyte Migration Molecular Steps",
         "level": "PRECLINICAL",
@@ -2994,6 +2988,12 @@
         "title": "Flow Cytometry Clinical Uses",
         "level": "STEP_1",
         "minutes": 300
+      },
+      {
+        "id": "les-cat-y1-cell-immunopath2",
+        "title": "Hypersensitivity Tissue Examples",
+        "level": "PRECLINICAL",
+        "minutes": 60
       }
     ]
   },

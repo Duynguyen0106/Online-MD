@@ -130,8 +130,16 @@ Glucose is phosphorylated by **hexokinase** (most tissues; low Km; inhibited by 
     prose: `**TB granulomas.** Cell-mediated immunity walls off mycobacteria in caseating granulomas. Primary vs post-primary patterns differ radiographically. Latent infection lacks symptoms but can reactivate with TNF inhibitors or immunodeficiency—screen before biologics.`,
   },
   {
-    test: /heart failure|hfref|hfpef|congestion|pulmonary edema|bnp/i,
-    prose: `**Heart failure.** HFrEF is systolic pump failure; HFpEF is often stiff diastolic filling with comorbidity drivers. Congestion (rales, edema, elevated filling pressures) dominates many admissions. BNP supports diagnosis; treatment pairs decongestion with disease-modifying therapy when indicated.`,
+    test: /heart failure|hfref|hfpef|hfmr|congestion|pulmonary edema|bnp/i,
+    prose: `**Heart failure.** HFrEF is systolic pump failure; HFmrEF sits in the mid-range EF band as a phenotype label; HFpEF is often stiff diastolic filling with comorbidity drivers. Congestion (rales, edema, elevated filling pressures) dominates many admissions. BNP supports diagnosis; treatment pairs decongestion with disease-modifying therapy when indicated — confirm GDMT details with current guidance.`,
+  },
+  {
+    test: /syncope|orthostatic|vasovagal|reflex syncope/i,
+    prose: `**Syncope physiology.** Separate reflex (vasovagal/situational), orthostatic, and cardiac categories before testing cascades. Cardiac red flags (exertional or supine events, abnormal ECG, known structural disease, family sudden death) force a monitored cardiac-first path. Orthostatic vitals and a careful prodrome history often finish the workup for clear reflex or orthostatic patterns.`,
+  },
+  {
+    test: /\bvte\b|wells|perc|provoked.*anticoag|unprovoked|venous thrombo/i,
+    prose: `**VTE reasoning.** Estimate pretest probability before treating Wells/PERC as yes/no machines. Provoked vs unprovoked framing affects duration concepts; cancer-associated VTE and bleeding risk modify choices. PE workup pairs clinical probability with D-dimer or imaging pathways — rules are adjuncts, not substitutes for clinical judgment.`,
   },
   {
     test: /arrhythmia|atrial fibril|\bsvt\b|v-?tach|ventricular tachy|torsades|bradyarrhythmia|bradycardia/i,

@@ -7,7 +7,7 @@
       "STEP_1",
       "ADVANCED_CLINICAL"
     ],
-    "lessonCount": 32
+    "lessonCount": 33
   },
   {
     "id": "mod-immuno",
@@ -17,6 +17,6 @@
       "STEP_1",
       "ADVANCED_CLINICAL"
     ],
-    "lessonCount": 32
+    "lessonCount": 34
   }
 ]

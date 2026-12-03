@@ -556,6 +556,48 @@ export const depthClinicalCases: ClinicalCase[] = [
     status: "published",
   },
   {
+    // Mirrors les-cv-8 tamponade framing — diastolic filling failure / obstructive shock; no new thresholds.
+    id: "case-cv-3",
+    moduleId: IDS.modCvb,
+    title: "Hypotension After Malignant Effusion Signs",
+    presentationMd:
+      "58-year-old with known malignant pericardial effusion becomes hypotensive with elevated JVP, muffled heart sounds, and clear lungs. Pulsus paradoxus is present; ECG shows low voltage without acute STE.",
+    stages: [
+      {
+        id: "cv3a",
+        prompt:
+          "Name the shock category and the diastolic filling mechanism that explains hypotension.",
+        expectedFocus:
+          "Obstructive shock — rising intrapericardial pressure impairs diastolic ventricular filling, stroke volume, and cardiac output (les-cv-8 framing)",
+      },
+      {
+        id: "cv3b",
+        prompt:
+          "Which competing shock categories still belong on the short differential in a hypotensive oncology patient?",
+        expectedFocus:
+          "Cardiogenic (malignant/chemo cardiomyopathy), distributive (sepsis), hypovolemic — classify before fluids or pressors",
+      },
+      {
+        id: "cv3c",
+        prompt:
+          "List bedside clues that support tamponade physiology over primary pump failure (educational signs, not a protocol).",
+        expectedFocus:
+          "Beck triad teaching (hypotension, elevated JVP, muffled sounds), pulsus paradoxus, clear lungs, low-voltage ECG — obstructive filling, not wet pulmonary edema",
+      },
+      {
+        id: "cv3d",
+        prompt:
+          "State the management concept once tamponade physiology is the leading model (no technique or dosing detail).",
+        expectedFocus:
+          "Urgent drainage concept (pericardiocentesis or surgical window) — exact technique/setting is clinical and guideline-sensitive",
+      },
+    ],
+    teachingPoints:
+      "Tamponade is obstructive diastolic filling failure; drainage is the physiology fix, not empiric fluid stacking.",
+    objectiveIds: ["obj-cv-9"],
+    status: "published",
+  },
+  {
     // Mirrors existing syncope lesson framing (les-im-3 / syncope physiology) — no new thresholds.
     id: "case-im-2",
     moduleId: IDS.modIm,
