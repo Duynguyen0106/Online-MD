@@ -2,10 +2,12 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { FOUR_YEAR_TOPICS } from "@/lib/curriculum/catalog/topics-generated";
 import {
+  ABSURD_DISTRACTOR_RE,
   CELL_MOL_REHOME_KEYS,
   CV_AUDIT_PATHWAY_KEYS,
   remediateCatalogTopics,
   remediateQuizChoices,
+  remediateVignette,
 } from "@/lib/curriculum/catalog/remediate-topics";
 import {
   buildChapterCore,
@@ -15,8 +17,7 @@ import { figuresForTopic } from "@/lib/curriculum/catalog/chapter-figures";
 import { catalogFlashcards } from "@/lib/curriculum/catalog/apply";
 import { getPhases } from "@/lib/curriculum/accessors";
 
-const ABSURD =
-  /no clinical correlation exists|regulation never occurs|only surgical therapy is relevant|it occurs only extracellularly|it has no regulatory inputs|it is irrelevant to neoplasia/i;
+const ABSURD = ABSURD_DISTRACTOR_RE;
 const TEMPLATE =
   /primarily explained only by:|occurs independently of |contradicts the control-point taught/i;
 
@@ -136,6 +137,9 @@ describe("cardiovascular catalog remediation", () => {
   it("clears absurd distractors on CV foundations and pathway companions", () => {
     const remediated = remediateCatalogTopics(FOUR_YEAR_TOPICS);
     const keys = [
+      "y2-cv-hemodynamics",
+      "y2-cv-cardiac-cycle",
+      "y2-cv-coronary",
       "y2-cv-revascular",
       "y3-im-vte-ward",
       "y4-im-icu-shock",
@@ -148,19 +152,42 @@ describe("cardiovascular catalog remediation", () => {
       assert.equal(
         wrong.filter((c) => ABSURD.test(c)).length,
         0,
-        `absurd remains on ${key}`,
+        `absurd remains on ${key}: ${wrong.join(" | ")}`,
       );
     }
+    // All native y2-cv topics should be clear after second-pass pattern expansion.
+    const cv = remediated.filter((t) => t.key.startsWith("y2-cv-"));
+    assert.ok(
+      cv.every((t) =>
+        t.quizChoices
+          .filter((_, i) => i !== t.quizCorrect)
+          .every((c) => !ABSURD.test(c)),
+      ),
+    );
+  });
+
+  it("rewrites generic pathway vignettes from topic points", () => {
+    const raw = FOUR_YEAR_TOPICS.find((t) => t.key === "y3-im-acs-ed");
+    assert.ok(raw);
+    assert.match(raw.vignette, /care hinges on/i);
+    const fixed = remediateVignette(raw);
+    assert.doesNotMatch(fixed.vignette, /care hinges on/i);
+    assert.match(fixed.vignette, /ECG within 10 min/);
   });
 
   it("surfaces see-also links across ACS / HF / shock / syncope / VTE pathways", () => {
     const remediated = remediateCatalogTopics(FOUR_YEAR_TOPICS);
     for (const key of [
+      "y2-cv-hemodynamics",
+      "y2-cv-cardiac-cycle",
       "y2-cv-acs-path",
       "y2-cv-hf-mechanisms",
       "y2-cv-shock-micro",
       "y2-cv-syncope-phys",
       "y2-cv-venous",
+      "y2-cv-valves-path",
+      "y2-cv-arrhythmia-mech",
+      "y2-cv-endocardium",
       "y3-im-acs-ed",
       "y3-im-hf-admit",
       "y3-im-syncope",

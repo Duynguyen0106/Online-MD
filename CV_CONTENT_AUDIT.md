@@ -1,6 +1,6 @@
 # Cardiovascular System Content Audit
 
-**Date:** 2026-12-03 (Europe/London)  
+**Date:** 2026-12-03 (Europe/London) · **Second pass:** same day  
 **Scope:** `mod-cv` (seed `les-cv-1…8` + `y2-cv-*` catalog + remapped heart/vascular pathology) **plus** linked IM/presentation pathways (ACS ED/ICU, HF admit, shock, syncope, VTE/PE).  
 **Method:** `npm run audit:medical` inventory + targeted CV pathway review.  
 **Status:** Structural / educational remediation. **Not medical approval.**
@@ -34,6 +34,16 @@
 | Thin HF phenotype naming (HFmrEF) | Surface HFmrEF label in enrichment (already in topic points); GDMT details stay medical-gate |
 | No dedicated tamponade reasoning case | Add `case-cv-3` from `les-cv-8` framing only; wire into `/presentations/shock` |
 | Syncope / VTE enrichment gaps | Add physiology/pretest framing blocks grounded in existing lesson points |
+
+### P0 — second pass (2026-12-03)
+
+| Finding | Action |
+| --- | --- |
+| Most `y2-cv-*` quizzes still used **alternate boilerplate** distractors (`Feedback regulation never applies`, `Only surgical removal…`, `findings are unrelated…`) that the first absurd regex missed | Expand `ABSURD_DISTRACTOR` and rebuild distractors for all CV-scope topics |
+| 16 native CV chapters still lacked see-also | Complete intra-module see-also graph (hemodynamics ↔ cycle ↔ valves ↔ EP ↔ arrhythmia ↔ lipids/vascular ↔ PH ↔ devices/sports/aging/pregnancy/endocardium) |
+| Seed `les-cv-5/6/7` lacked see-also | Link arrhythmia / valves / atherosclerosis seeds to catalog companions |
+| Generic “care hinges on {title}” vignettes on pathway topics | Rewrite from the topic’s own teaching-point anchors (`remediateVignette`) |
+| Missing review metadata on seed spine + pathway companions | Add `NEEDS_REVIEW` / `MEDICAL_REVIEW` overrides for `les-cv-4…7` and ACS/HF/shock/syncope/VTE companions |
 
 ### P1 — medical gate (flag only)
 

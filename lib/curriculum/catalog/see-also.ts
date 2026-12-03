@@ -286,6 +286,183 @@ const BY_TOPIC_KEY: Record<string, SeeAlsoLink[]> = {
       note: "Cardiovascular seed — EP foundations",
     },
   ],
+  "y2-cv-hemodynamics": [
+    {
+      lessonId: "les-cv-1",
+      title: "Cardiac Electrophysiology & Mechanics",
+      note: "Cardiovascular seed — mechanics companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — cycle / pressure-volume companion",
+    },
+  ],
+  "y2-cv-cardiac-cycle": [
+    {
+      lessonId: "les-cat-y2-cv-hemodynamics",
+      title: "CV Hemodynamics — Pressure, Flow, Resistance",
+      note: "Same module — pressure/flow/resistance",
+    },
+    {
+      lessonId: "les-cat-y2-cv-valves-path",
+      title: "Valvular Stenosis & Regurgitation Physics",
+      note: "Same module — valvular timing applications",
+    },
+  ],
+  "y2-cv-ecg-intervals": [
+    {
+      lessonId: "les-cv-1",
+      title: "Cardiac Electrophysiology & Mechanics",
+      note: "Cardiovascular seed — EP foundations",
+    },
+    {
+      lessonId: "les-cat-y2-cv-arrhythmia-mech",
+      title: "Arrhythmogenesis Mechanisms",
+      note: "Same module — arrhythmia mechanisms",
+    },
+  ],
+  "y2-cv-coronary": [
+    {
+      lessonId: "les-cv-2",
+      title: "Ischemic Heart Disease & ACS",
+      note: "Cardiovascular seed — ischemia clinical spine",
+    },
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Same module — ACS mechanisms",
+    },
+  ],
+  "y2-cv-valves-path": [
+    {
+      lessonId: "les-cv-6",
+      title: "Valvular Heart Disease Hemodynamics",
+      note: "Cardiovascular seed — valvular hemodynamics",
+    },
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — cycle timing companion",
+    },
+  ],
+  "y2-cv-htn-path": [
+    {
+      lessonId: "les-cat-y2-cv-hemodynamics",
+      title: "CV Hemodynamics — Pressure, Flow, Resistance",
+      note: "Same module — pressure/resistance framing",
+    },
+    {
+      lessonId: "les-cat-y2-cv-vascular",
+      title: "Aortic Aneurysm & Dissection Mechanisms",
+      note: "Same module — hypertensive vascular injury context",
+    },
+  ],
+  "y2-cv-congenital-leftouts": [
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — shunt/timing physiology context",
+    },
+  ],
+  "y2-cv-lipids-ath": [
+    {
+      lessonId: "les-cv-7",
+      title: "Atherosclerosis to Plaque Rupture",
+      note: "Cardiovascular seed — plaque natural history",
+    },
+    {
+      lessonId: "les-cat-y2-path-vascular-path",
+      title: "Blood Vessel Pathology",
+      note: "Same module — vascular pathology companion",
+    },
+  ],
+  "y2-cv-vascular": [
+    {
+      lessonId: "les-cat-y2-path-vascular-path",
+      title: "Blood Vessel Pathology",
+      note: "Same module — vessel pathology companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-htn-path",
+      title: "Hypertension Mechanisms",
+      note: "Same module — pressure injury context",
+    },
+  ],
+  "y2-cv-pulmonary-htn": [
+    {
+      lessonId: "les-cat-y2-cv-hemodynamics",
+      title: "CV Hemodynamics — Pressure, Flow, Resistance",
+      note: "Same module — pressure/flow framing",
+    },
+    {
+      lessonId: "les-cat-y2-cv-syncope-phys",
+      title: "Syncope Physiology Deep Dive",
+      note: "Same module — exertional syncope danger context",
+    },
+  ],
+  "y2-cv-arrhythmia-mech": [
+    {
+      lessonId: "les-cv-5",
+      title: "Tachyarrhythmia Safety Framework",
+      note: "Cardiovascular seed — tachyarrhythmia safety",
+    },
+    {
+      lessonId: "les-cat-y2-cv-ecg-intervals",
+      title: "ECG Intervals & Blocks",
+      note: "Same module — ECG interval companion",
+    },
+  ],
+  "y2-cv-pregnancy": [
+    {
+      lessonId: "les-cat-y2-cv-hemodynamics",
+      title: "CV Hemodynamics — Pressure, Flow, Resistance",
+      note: "Same module — CO / SVR adaptation context",
+    },
+  ],
+  "y2-cv-aging": [
+    {
+      lessonId: "les-cat-y2-cv-hf-mechanisms",
+      title: "Heart Failure Mechanisms — HFrEF, HFmrEF, and HFpEF",
+      note: "Same module — age-related HF phenotype context",
+    },
+  ],
+  "y2-cv-sports": [
+    {
+      lessonId: "les-cat-y2-cv-syncope-phys",
+      title: "Syncope Physiology Deep Dive",
+      note: "Same module — exertional syncope red flags",
+    },
+    {
+      lessonId: "les-cat-y2-cv-hf-mechanisms",
+      title: "Heart Failure Mechanisms — HFrEF, HFmrEF, and HFpEF",
+      note: "Same module — physiologic vs pathologic remodeling",
+    },
+  ],
+  "y2-cv-devices": [
+    {
+      lessonId: "les-cat-y2-cv-arrhythmia-mech",
+      title: "Arrhythmogenesis Mechanisms",
+      note: "Same module — arrhythmia mechanism companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-shock-micro",
+      title: "Shock Microcirculation & Lactate",
+      note: "Same module — support / perfusion context",
+    },
+  ],
+  "y2-cv-endocardium": [
+    {
+      lessonId: "les-cv-6",
+      title: "Valvular Heart Disease Hemodynamics",
+      note: "Cardiovascular seed — valvular hemodynamics",
+    },
+    {
+      lessonId: "les-cat-y2-cv-valves-path",
+      title: "Valvular Stenosis & Regurgitation Physics",
+      note: "Same module — valvular physics companion",
+    },
+  ],
   "y2-path-heart-path": [
     {
       lessonId: "les-cv-2",
@@ -499,6 +676,42 @@ export const SEED_SEE_ALSO: Record<string, SeeAlsoLink[]> = {
       lessonId: "les-cat-y2-cv-shock-micro",
       title: "Shock Microcirculation & Lactate",
       note: "Same module — obstructive shock context",
+    },
+  ],
+  "les-cv-5": [
+    {
+      lessonId: "les-cat-y2-cv-arrhythmia-mech",
+      title: "Arrhythmogenesis Mechanisms",
+      note: "Same module — arrhythmia mechanisms",
+    },
+    {
+      lessonId: "les-cat-y2-cv-ecg-intervals",
+      title: "ECG Intervals & Blocks",
+      note: "Same module — ECG interval companion",
+    },
+  ],
+  "les-cv-6": [
+    {
+      lessonId: "les-cat-y2-cv-valves-path",
+      title: "Valvular Stenosis & Regurgitation Physics",
+      note: "Same module — valvular physics",
+    },
+    {
+      lessonId: "les-cat-y2-cv-cardiac-cycle",
+      title: "Cardiac Cycle Wiggers Correlation",
+      note: "Same module — cycle timing companion",
+    },
+  ],
+  "les-cv-7": [
+    {
+      lessonId: "les-cat-y2-cv-lipids-ath",
+      title: "Lipoprotein Metabolism & Atherogenesis",
+      note: "Same module — atherogenesis companion",
+    },
+    {
+      lessonId: "les-cat-y2-cv-acs-path",
+      title: "ACS Pathophysiology Deep Dive",
+      note: "Same module — plaque rupture → ACS",
     },
   ],
 };

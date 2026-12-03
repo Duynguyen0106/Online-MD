@@ -7,8 +7,9 @@ import type { CatalogTopic } from "@/lib/curriculum/catalog/types";
  * rotates correct-answer index for catalog quizzes.
  */
 
+/** Catalog boilerplate distractors — not board-quality near-misses. */
 const ABSURD_DISTRACTOR =
-  /no clinical correlation exists|regulation never occurs|only surgical therapy is relevant|it occurs only (in vitro|extracellularly)|it has no (physiologic )?regulation|it is irrelevant to neoplasia|it occurs only extracellularly without cells|it has no regulatory inputs/i;
+  /no clinical correlation exists|regulation never occurs|only surgical therapy is relevant|only surgical removal is ever relevant|it occurs only (in vitro|extracellularly)|it has no (physiologic )?regulation|it is irrelevant to neoplasia|it occurs only extracellularly without cells|it has no regulatory inputs|it is clinically irrelevant|feedback loops never participate|feedback regulation never applies|the findings are unrelated to the stated mechanism|findings are unrelated to the stated mechanism/i;
 
 /** Prior remediation templates — still not board-quality near-misses. */
 const TEMPLATE_DISTRACTOR =
@@ -207,6 +208,29 @@ export function enrichFlashcardText(topic: CatalogTopic): CatalogTopic {
   return { ...topic, cardFront: front, cardBack: back };
 }
 
+const GENERIC_VIGNETTE =
+  /presentation hinges on|care hinges on|clerkship student presents a patient whose care hinges on/i;
+
+/**
+ * Replace generic template vignettes with anchors from the topic's own points.
+ * No new medical claims — only reorders existing teaching labels into a prompt.
+ */
+export function remediateVignette(topic: CatalogTopic): CatalogTopic {
+  const vignette = (topic.vignette || "").trim();
+  if (!GENERIC_VIGNETTE.test(vignette)) return topic;
+  const anchors = topic.points
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .slice(0, 3)
+    .join("; ");
+  if (!anchors) return topic;
+  const next =
+    topic.year >= 3
+      ? `A clerkship case on ${topic.title}. Using these anchors (${anchors}), state the first actions, the critical diagnosis not to miss, and one common pitfall.`
+      : `On rounds, reason through ${topic.title} using these anchors: ${anchors}. State the mechanism, expected findings, and first stabilizing priority if urgent.`;
+  return { ...topic, vignette: next };
+}
+
 export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
   let next: CatalogTopic = { ...topic };
   const wasCellMol = topic.moduleId === "mod-cell-mol";
@@ -227,10 +251,14 @@ export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
     next = { ...next, quizChoices: remediateQuizChoices(next) };
     next = rotateQuizCorrect(next);
     next = enrichFlashcardText(next);
+    next = remediateVignette(next);
   }
 
   return next;
 }
+
+/** Exported for CV audit regression tests. */
+export const ABSURD_DISTRACTOR_RE = ABSURD_DISTRACTOR;
 
 /** Keys included in the Cardiovascular content-audit remediation pass. */
 export const CV_AUDIT_PATHWAY_KEYS = [...CV_PATHWAY_KEYS];
