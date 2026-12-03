@@ -6,14 +6,13 @@ import type {
   DemoUser,
   Invite,
   Lesson,
+  Program,
   UnlockRule,
 } from "@/lib/types/domain";
 import { DEMO_USERS } from "@/lib/demo/users";
-import { program as seedProgram } from "@/lib/curriculum/seed";
-import { applyCurriculumExpansions } from "@/lib/curriculum/expansions";
+import { getExpandedBaseProgram } from "@/lib/curriculum/program-cache";
 import { newId } from "@/lib/demo/ids";
 import { ensureDemoDataDir } from "@/lib/demo/data-dir";
-import { enhanceProgramSeedLessons } from "@/lib/curriculum/seed-chapter-enhance";
 
 async function dataFiles() {
   const dir = await ensureDemoDataDir();
@@ -223,6 +222,7 @@ export async function saveLessonOverride(override: LessonOverride) {
   current.lessons[override.lessonId] = override;
   const files = await dataFiles();
   await writeJson(files.overrides, current);
+  invalidateResolvedProgramCache();
   return override;
 }
 
@@ -246,6 +246,7 @@ export async function upsertFacultyFlashcard(
   current.flashcards = cards;
   const files = await dataFiles();
   await writeJson(files.overrides, current);
+  invalidateResolvedProgramCache();
   return next;
 }
 
@@ -254,6 +255,7 @@ export async function deleteFacultyFlashcard(id: string) {
   current.flashcards = (current.flashcards ?? []).filter((c) => c.id !== id);
   const files = await dataFiles();
   await writeJson(files.overrides, current);
+  invalidateResolvedProgramCache();
 }
 
 export async function listFacultyQuestions(): Promise<FacultyQuestion[]> {
@@ -276,6 +278,7 @@ export async function upsertFacultyQuestion(
   current.questions = questions;
   const files = await dataFiles();
   await writeJson(files.overrides, current);
+  invalidateResolvedProgramCache();
   return next;
 }
 
@@ -284,14 +287,50 @@ export async function deleteFacultyQuestion(id: string) {
   current.questions = (current.questions ?? []).filter((q) => q.id !== id);
   const files = await dataFiles();
   await writeJson(files.overrides, current);
+  invalidateResolvedProgramCache();
+}
+
+/**
+ * Isolate-level cache of override-resolved curriculum.
+ * Base expansion lives in program-cache (shared with accessors) so cold start
+ * does not pay structuredClone+expand twice under the Workers 128MB ceiling.
+ */
+let cachedResolved: Program | null = null;
+let cachedOverridesKey = "";
+
+function curriculumOverridesKey(overrides: CurriculumOverrides): string {
+  return JSON.stringify({
+    lessons: Object.keys(overrides.lessons)
+      .sort()
+      .map((id) => [id, overrides.lessons[id]?.updatedAt]),
+    flashcards: (overrides.flashcards ?? []).map((f) => [f.id, f.updatedAt]),
+    questions: (overrides.questions ?? []).map((q) => [q.id, q.updatedAt]),
+  });
+}
+
+export function invalidateResolvedProgramCache() {
+  cachedResolved = null;
+  cachedOverridesKey = "";
 }
 
 /** Resolve live curriculum with expansions + faculty overrides applied. */
-export async function getResolvedProgram() {
+export async function getResolvedProgram(): Promise<Program> {
   const overrides = await getCurriculumOverrides();
-  const cloned = enhanceProgramSeedLessons(
-    applyCurriculumExpansions(structuredClone(seedProgram)),
-  );
+  const key = curriculumOverridesKey(overrides);
+  if (cachedResolved && cachedOverridesKey === key) {
+    return cachedResolved;
+  }
+
+  const base = getExpandedBaseProgram();
+  const lessonOverrideIds = Object.keys(overrides.lessons);
+  if (lessonOverrideIds.length === 0) {
+    cachedResolved = base;
+    cachedOverridesKey = key;
+    return cachedResolved;
+  }
+
+  // Clone only when lesson bodies are overridden so we do not mutate the base cache.
+  const cloned = structuredClone(base) as Program;
   for (const phase of cloned.phases) {
     for (const mod of phase.modules) {
       mod.lessons = mod.lessons.map((lesson) => {
@@ -307,7 +346,9 @@ export async function getResolvedProgram() {
       });
     }
   }
-  return cloned;
+  cachedResolved = cloned;
+  cachedOverridesKey = key;
+  return cachedResolved;
 }
 
 export function assertContentBlocks(blocks: ContentBlock[]) {

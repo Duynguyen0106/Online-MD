@@ -4,6 +4,9 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-02",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // NOTE: Free plan Workers are capped at ~10ms CPU/request. Heavy SSR routes
+  // (curriculum catalog) can return Cloudflare error 1102 until the account is
+  // on Workers Paid. `limits.cpu_ms` is paid-only — do not set it on Free.
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

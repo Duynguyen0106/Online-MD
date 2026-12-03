@@ -5,10 +5,8 @@ import {
   objectives as baseObjectives,
   qbankQuestions as baseQbank,
   quizQuestions as baseQuiz,
-  program as seedProgram,
 } from "@/lib/curriculum/seed";
 import {
-  applyCurriculumExpansions,
   depthClinicalCases,
   depthFlashcards,
   depthObjectives,
@@ -51,6 +49,7 @@ import {
 import { ensureQuizBankTeaching } from "@/lib/curriculum/ensure-quiz-explanations";
 import { supplementalObjectivesForProgram } from "@/lib/curriculum/ensure-objective-coverage";
 import { authoredClinicalCases } from "@/lib/curriculum/cases";
+import { getExpandedBaseProgram } from "@/lib/curriculum/program-cache";
 import type {
   Lesson,
   Module,
@@ -81,15 +80,21 @@ const baseObjectiveBank = [
   ...wave7Objectives,
   ...catalogObjectives,
 ];
-const objectives = [
-  ...baseObjectiveBank,
-  ...supplementalObjectivesForProgram(
-    applyCurriculumExpansions(
-      structuredClone(seedProgram) as Program,
-    ).phases,
-    baseObjectiveBank,
-  ),
-];
+let objectivesCache: ReturnType<typeof supplementalObjectivesForProgram> | null =
+  null;
+function objectivesBank() {
+  if (!objectivesCache) {
+    objectivesCache = [
+      ...baseObjectiveBank,
+      ...supplementalObjectivesForProgram(
+        getExpandedBaseProgram().phases,
+        baseObjectiveBank,
+      ),
+    ];
+  }
+  return objectivesCache;
+}
+
 const flashcards = [
   ...baseFlashcards,
   ...extraFlashcards,
@@ -134,6 +139,33 @@ export async function getProgram(): Promise<Program> {
 export async function getPhases(): Promise<Phase[]> {
   const program = await getProgram();
   return program.phases;
+}
+
+/** Lightweight curriculum tree (no concept/block bodies) for list UIs. */
+export async function getCurriculumOutline() {
+  const phases = await getPhases();
+  return phases.map((phase) => ({
+    id: phase.id,
+    name: phase.name,
+    phaseKind: phase.phaseKind,
+    modules: phase.modules.map((mod) => ({
+      id: mod.id,
+      title: mod.title,
+      status: mod.status,
+      isCoreClerkship: mod.isCoreClerkship,
+      lessons: mod.lessons.map((lesson) => ({
+        id: lesson.id,
+        title: lesson.title,
+        sequence: lesson.sequence,
+        status: lesson.status,
+        conceptCount: lesson.concepts.length,
+        blockCount: lesson.concepts.reduce(
+          (n, c) => n + c.blocks.length,
+          0,
+        ),
+      })),
+    })),
+  }));
 }
 
 export async function getAllModules(): Promise<Module[]> {
@@ -229,11 +261,11 @@ export async function getMergedQuestionMap() {
 }
 
 export function getObjectives() {
-  return objectives;
+  return objectivesBank();
 }
 
 export function getObjectivesForLesson(lessonId: string) {
-  return objectives.filter((o) => o.lessonIds.includes(lessonId));
+  return objectivesBank().filter((o) => o.lessonIds.includes(lessonId));
 }
 
 export function getFlashcards(lessonId?: string) {

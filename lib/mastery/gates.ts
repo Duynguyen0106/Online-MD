@@ -128,6 +128,17 @@ export async function canAccessModuleQbank(
   moduleId: string,
 ): Promise<QbankUnlock> {
   const rules = await listUnlockRules();
+  const mod = await getModule(moduleId);
+  return moduleQbankGate(userState, moduleId, mod, rules);
+}
+
+/** Sync gate using an already-loaded module (avoids N× getModule on /qbank). */
+export function moduleQbankGate(
+  userState: StudentState,
+  moduleId: string,
+  mod: Awaited<ReturnType<typeof getModule>> | undefined,
+  rules: Awaited<ReturnType<typeof listUnlockRules>>,
+): QbankUnlock {
   const rule = rules.find((r) => r.scope === "module_qbank");
   if (rule && !rule.isActive) {
     return {
@@ -136,16 +147,28 @@ export async function canAccessModuleQbank(
       reason: "Module question bank access is currently turned off.",
     };
   }
-  const evaluation = await evaluateModuleMastery(moduleId, userState);
-  if (evaluation.mastered) {
+  if (!mod) {
+    return {
+      unlocked: false,
+      scope: `module:${moduleId}`,
+      reason: "Module not found",
+    };
+  }
+  const lessonsMastered = mod.lessons.every(
+    (l) => userState.lessonProgress[l.id]?.state === "mastered",
+  );
+  const examAttempts = userState.examAttempts.filter(
+    (a) => a.moduleId === moduleId && a.status === "submitted",
+  );
+  const examPassed = examAttempts.some((a) => a.passed);
+  if (lessonsMastered && examPassed) {
     return { unlocked: true, scope: `module:${moduleId}` };
   }
-  const mod = await getModule(moduleId);
-  const thresholdPct = Math.round((mod?.examPassThreshold ?? 0.7) * 100);
+  const thresholdPct = Math.round((mod.examPassThreshold ?? 0.7) * 100);
   return {
     unlocked: false,
     scope: `module:${moduleId}`,
-    reason: !evaluation.lessonsMastered
+    reason: !lessonsMastered
       ? "Complete the module lessons before these questions become available."
       : `Pass the module assessment (≥${thresholdPct}%) before these questions become available.`,
   };

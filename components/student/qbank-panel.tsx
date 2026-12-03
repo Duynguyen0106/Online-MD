@@ -4,38 +4,63 @@ import { useMemo, useState, useTransition } from "react";
 import { startQbankAttempt, submitQbankAttempt } from "@/actions/learning";
 import { Button } from "@/components/ui/button";
 import { STUDENT_COPY } from "@/lib/copy/student";
-import type { QbankQuestion } from "@/lib/types/domain";
 import { cn, percent } from "@/lib/utils";
+
+type PreviewQuestion = {
+  id: string;
+  stem: string;
+  choices: { id: string; text: string }[];
+};
 
 export function QbankPanel({
   modules,
   moduleGates,
   step1Reason,
   step2Reason,
-  questionsPreview,
 }: {
   modules: { id: string; title: string }[];
   moduleGates: Record<string, string | undefined>;
   step1Reason?: string;
   step2Reason?: string;
-  questionsPreview: QbankQuestion[];
 }) {
   const unlockedModules = useMemo(
     () => modules.filter((m) => !moduleGates[m.id]),
     [modules, moduleGates],
   );
-  const [moduleId, setModuleId] = useState(unlockedModules[0]?.id ?? modules[0]?.id ?? "");
+  const [moduleId, setModuleId] = useState(
+    unlockedModules[0]?.id ?? modules[0]?.id ?? "",
+  );
   const [attemptId, setAttemptId] = useState<string | null>(null);
-  const [questionIds, setQuestionIds] = useState<string[]>([]);
+  const [activeQuestions, setActiveQuestions] = useState<PreviewQuestion[]>([]);
   const [responses, setResponses] = useState<Record<string, string>>({});
   const [score, setScore] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const activeQuestions = questionsPreview.filter((q) =>
-    questionIds.length ? questionIds.includes(q.id) : false,
-  );
   const selectedLocked = Boolean(moduleGates[moduleId]);
+
+  function beginAttempt(
+    input:
+      | { moduleId: string; mode: "tutor" }
+      | { usmleStep: "step1" | "step2ck"; mode: "tutor" },
+  ) {
+    startTransition(async () => {
+      setError(null);
+      try {
+        const res = await startQbankAttempt(input);
+        setAttemptId(res.attemptId);
+        setActiveQuestions(res.questions);
+        setScore(null);
+        setResponses({});
+      } catch (e) {
+        setError(
+          e instanceof Error
+            ? e.message
+            : "These questions aren’t available yet.",
+        );
+      }
+    });
+  }
 
   return (
     <div className="space-y-6">
@@ -67,81 +92,21 @@ export function QbankPanel({
           title="Module question bank"
           reason={selectedLocked ? moduleGates[moduleId] : undefined}
           unlocked={!selectedLocked}
-          onStart={() =>
-            startTransition(async () => {
-              setError(null);
-              try {
-                const res = await startQbankAttempt({
-                  moduleId,
-                  mode: "tutor",
-                });
-                setAttemptId(res.attemptId);
-                setQuestionIds(res.questionIds);
-                setScore(null);
-                setResponses({});
-              } catch (e) {
-                setError(
-                  e instanceof Error
-                    ? e.message
-                    : "These questions aren’t available yet.",
-                );
-              }
-            })
-          }
+          onStart={() => beginAttempt({ moduleId, mode: "tutor" })}
           pending={pending}
         />
         <GateCard
           title="Step 1 question bank"
           reason={step1Reason}
           unlocked={!step1Reason}
-          onStart={() =>
-            startTransition(async () => {
-              setError(null);
-              try {
-                const res = await startQbankAttempt({
-                  usmleStep: "step1",
-                  mode: "tutor",
-                });
-                setAttemptId(res.attemptId);
-                setQuestionIds(res.questionIds);
-                setScore(null);
-                setResponses({});
-              } catch (e) {
-                setError(
-                  e instanceof Error
-                    ? e.message
-                    : "These questions aren’t available yet.",
-                );
-              }
-            })
-          }
+          onStart={() => beginAttempt({ usmleStep: "step1", mode: "tutor" })}
           pending={pending}
         />
         <GateCard
           title="Step 2 CK question bank"
           reason={step2Reason}
           unlocked={!step2Reason}
-          onStart={() =>
-            startTransition(async () => {
-              setError(null);
-              try {
-                const res = await startQbankAttempt({
-                  usmleStep: "step2ck",
-                  mode: "tutor",
-                });
-                setAttemptId(res.attemptId);
-                setQuestionIds(res.questionIds);
-                setScore(null);
-                setResponses({});
-              } catch (e) {
-                setError(
-                  e instanceof Error
-                    ? e.message
-                    : "These questions aren’t available yet.",
-                );
-              }
-            })
-          }
+          onStart={() => beginAttempt({ usmleStep: "step2ck", mode: "tutor" })}
           pending={pending}
         />
       </div>
@@ -162,7 +127,9 @@ export function QbankPanel({
               key={q.id}
               className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
             >
-              <legend className="text-sm text-[var(--muted)]">Question {i + 1}</legend>
+              <legend className="text-sm text-[var(--muted)]">
+                Question {i + 1}
+              </legend>
               <p className="mb-3 text-sm leading-7">{q.stem}</p>
               <div className="space-y-2">
                 {q.choices.map((c) => (
@@ -204,8 +171,8 @@ export function QbankPanel({
         </div>
       ) : (
         <p className="text-sm text-[var(--muted)]">
-          Complete the related lessons and assessments first. The question bank is for practice
-          after you’ve learned the material.
+          Complete the related lessons and assessments first. The question bank
+          is for practice after you’ve learned the material.
         </p>
       )}
     </div>
@@ -231,7 +198,8 @@ function GateCard({
       <p className="mt-2 min-h-16 text-xs leading-5 text-[var(--muted)]">
         {unlocked
           ? "Ready when you are."
-          : reason ?? "Complete the module before starting the question bank."}
+          : (reason ??
+            "Complete the module before starting the question bank.")}
       </p>
       <Button
         className="mt-3"
