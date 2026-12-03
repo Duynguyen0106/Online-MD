@@ -40,6 +40,8 @@ export const LEGAL_COPY = {
   trustLastReviewed: "Last reviewed: TBD",
   // TODO: Replace with a real author / medical editor name when ready to publish.
   trustAuthor: "Author: TBD",
+  // TODO: Replace with a real medical reviewer name when medical review publish metadata exists.
+  trustMedicalReviewer: "Medical reviewer: TBD",
   // TODO: Replace with a real organization / publisher name when ready to publish.
   trustOrganization: "Organization: TBD",
   // TODO: Replace with the real operating organization or product owner name.

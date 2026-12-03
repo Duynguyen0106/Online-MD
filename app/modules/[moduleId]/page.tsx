@@ -2,20 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/shared/app-shell";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { CurriculumTrustStrip } from "@/components/student/curriculum-trust-strip";
+import { ModuleLessonsSection } from "@/components/student/module-lessons-section";
+import { ModuleObjectivesPreview } from "@/components/student/module-objectives-preview";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   STUDENT_COPY,
+  formatModuleTotalDuration,
   formatProgressState,
-  formatQuizProgress,
-  formatSectionProgress,
-  lessonActionLabel,
+  learnerFacingLessonSummary,
   moduleDescription,
 } from "@/lib/copy/student";
-import {
-  buildLessonMeta,
-  formatLearnerLevel,
-} from "@/lib/curriculum/content-metadata";
+import { buildLessonMeta } from "@/lib/curriculum/content-metadata";
 import {
   getClinicalCases,
   getLessonBlocks,
@@ -23,6 +22,7 @@ import {
   getObjectivesForModule,
   getPhaseForModule,
 } from "@/lib/curriculum/accessors";
+import { findLastAccessedLesson } from "@/lib/curriculum/dashboard-resume";
 import { readStudentState } from "@/lib/demo/store";
 import {
   canAccessModuleQbank,
@@ -30,8 +30,6 @@ import {
   evaluateModuleMastery,
 } from "@/lib/mastery/gates";
 import { percent } from "@/lib/utils";
-
-const OBJECTIVE_PREVIEW = 8;
 
 export default async function ModulePage({
   params,
@@ -53,9 +51,43 @@ export default async function ModulePage({
     (sum, l) => sum + (l.estimatedMinutes || 0),
     0,
   );
+  const moduleDurationLabel = formatModuleTotalDuration(estimatedMinutes);
   const nextIncomplete = mod.lessons.find(
     (l) => state.lessonProgress[l.id]?.state !== "mastered",
   );
+  const firstLesson = mod.lessons[0];
+  const progressPercentPoints = Math.round((progressPct ?? 0) * 100);
+  const lastAccessedInModule = findLastAccessedLesson(mod.lessons, state);
+  const headerCta = (() => {
+    if (!firstLesson) {
+      return null;
+    }
+    if (progressPercentPoints <= 0) {
+      return {
+        label: "Start Lesson 1",
+        href: `/lessons/${firstLesson.id}`,
+      };
+    }
+    if (progressPercentPoints >= 100) {
+      return {
+        label: "Review module",
+        href: `/lessons/${firstLesson.id}`,
+      };
+    }
+    if (lastAccessedInModule) {
+      const lessonNumber =
+        mod.lessons.findIndex((l) => l.id === lastAccessedInModule.lesson.id) +
+        1;
+      return {
+        label: `Resume Lesson ${lessonNumber}`,
+        href: `/lessons/${lastAccessedInModule.lesson.id}`,
+      };
+    }
+    return {
+      label: "Start Lesson 1",
+      href: `/lessons/${firstLesson.id}`,
+    };
+  })();
 
   const lessons = await Promise.all(
     mod.lessons.map(async (lesson, index) => {
@@ -70,22 +102,31 @@ export default async function ModulePage({
         phaseKind: phase?.phaseKind,
         isCoreClerkship: mod.isCoreClerkship,
       });
+      // TODO: Author full-sentence Concept.summary for catalog lessons that currently
+      // store slash-tag fragments — see PR notes listing lesson # + fragment. Hide only.
+      const description = learnerFacingLessonSummary(
+        lesson.concepts[0]?.summary,
+      );
       return {
+        id: lesson.id,
         index: index + 1,
-        lesson,
-        lp,
+        title: lesson.title,
+        description,
+        estimatedMinutes: lesson.estimatedMinutes,
+        progressState: lp?.state,
         blocksTotal: blocks.length,
         blocksViewed: blocks.filter((b) => viewed.has(b.id)).length,
         quizScore: lp?.lastFormativeScore,
-        mastery: evalLesson,
+        quizPass: evalLesson.quizPass,
+        allBlocksViewed: evalLesson.allBlocksViewed,
+        viewedBlockIds: lp?.viewedBlockIds,
         learnerLevel: meta.learnerLevel,
         educationalRole: meta.educationalRole,
-        summary:
-          lesson.concepts[0]?.summary ??
-          "Core concepts, clinical connections, and a short check of your understanding.",
       };
     }),
   );
+  const highlightLessonId =
+    lastAccessedInModule?.lesson.id ?? nextIncomplete?.id ?? null;
 
   return (
     <AppShell title={mod.title}>
@@ -103,30 +144,37 @@ export default async function ModulePage({
       <p className="-mt-2 mb-4 max-w-3xl text-[var(--muted)]">
         {moduleDescription(mod.id, mod.description)}
       </p>
-      <p className="mb-6 text-sm text-[var(--muted)]">
-        {mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"}
-        {estimatedMinutes > 0
-          ? ` · about ${estimatedMinutes} min total (estimate)`
-          : null}
-      </p>
+
+      <div className="mb-6 flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
+        {headerCta ? (
+          <Button asChild className="min-h-11 w-full shrink-0 px-5 sm:w-auto">
+            <Link href={headerCta.href}>{headerCta.label}</Link>
+          </Button>
+        ) : null}
+        <div className="min-w-0 flex-1">
+          <p className="text-xs text-[var(--muted)]">Module progress</p>
+          <p className="mt-1 font-[family-name:var(--font-display)] text-2xl text-[var(--foreground)]">
+            {percent(progressPct)} complete
+          </p>
+          <div className="mt-2 max-w-md">
+            <ProgressBar value={progressPct} label={`${mod.title} progress`} />
+          </div>
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            {mod.lessons.length} lesson
+            {mod.lessons.length === 1 ? "" : "s"}
+            {" · "}
+            {moduleDurationLabel}
+          </p>
+        </div>
+      </div>
 
       {moduleObjectives.length > 0 ? (
-        <section className="mb-8 max-w-3xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <h2 className="mb-2 text-sm font-semibold text-[var(--brand-strong)]">
-            What you’ll learn in this module
-          </h2>
-          <ul className="list-disc space-y-1 pl-5 text-sm leading-6">
-            {moduleObjectives.slice(0, OBJECTIVE_PREVIEW).map((o) => (
-              <li key={o.id}>{o.statement}</li>
-            ))}
-          </ul>
-          {moduleObjectives.length > OBJECTIVE_PREVIEW ? (
-            <p className="mt-2 text-xs text-[var(--muted)]">
-              Showing {OBJECTIVE_PREVIEW} of {moduleObjectives.length}{" "}
-              objectives tagged to this module.
-            </p>
-          ) : null}
-        </section>
+        <ModuleObjectivesPreview
+          objectives={moduleObjectives.map((o) => ({
+            id: o.id,
+            statement: o.statement,
+          }))}
+        />
       ) : null}
 
       <div className="mb-8 grid gap-4 md:grid-cols-3">
@@ -198,75 +246,10 @@ export default async function ModulePage({
         </div>
       </div>
 
-      <h2 className="mb-1 font-[family-name:var(--font-display)] text-xl">Lessons</h2>
-      <p className="mb-4 max-w-3xl text-sm text-[var(--muted)]">
-        Work through the lessons in order. Each lesson covers the core concepts, clinical
-        connections, and a short check of your understanding.
-      </p>
-      <div className="space-y-3">
-        {lessons.map((row) => (
-          <div
-            key={row.lesson.id}
-            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="text-xs text-[var(--muted)]">
-                  Lesson {row.index}
-                  {row.lesson.estimatedMinutes
-                    ? ` · about ${row.lesson.estimatedMinutes} min`
-                    : ""}
-                </p>
-                <Link
-                  href={`/lessons/${row.lesson.id}`}
-                  className="font-medium text-[var(--brand-strong)] hover:underline"
-                >
-                  {row.lesson.title}
-                </Link>
-                <p className="mt-1 text-sm text-[var(--muted)]">{row.summary}</p>
-                <ul className="mt-2 space-y-1 text-xs text-[var(--muted)]">
-                  <li>
-                    {row.mastery.allBlocksViewed ? "✓" : "○"}{" "}
-                    {formatSectionProgress(row.blocksViewed, row.blocksTotal)}
-                  </li>
-                  <li>
-                    {row.mastery.quizPass ? "✓" : "○"}{" "}
-                    {formatQuizProgress(row.quizScore, row.mastery.quizPass)}
-                  </li>
-                </ul>
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                <Badge>{formatProgressState(row.lp?.state)}</Badge>
-                <Badge className="border-[var(--border)] bg-transparent">
-                  {formatLearnerLevel(row.learnerLevel)}
-                </Badge>
-                {row.educationalRole === "ADVANCED" ? (
-                  <Badge className="border-amber-300 bg-amber-50 text-amber-900">
-                    Advanced
-                  </Badge>
-                ) : null}
-                <Button asChild size="sm">
-                  <Link href={`/lessons/${row.lesson.id}`}>
-                    {lessonActionLabel(row.lp?.state, {
-                      viewedBlockIds: row.lp?.viewedBlockIds,
-                      percentComplete:
-                        row.blocksTotal > 0
-                          ? row.blocksViewed / row.blocksTotal
-                          : 0,
-                    })}
-                  </Link>
-                </Button>
-                <Link
-                  className="text-xs underline text-[var(--muted)]"
-                  href={`/lessons/${row.lesson.id}/quiz`}
-                >
-                  Take the quiz
-                </Link>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <ModuleLessonsSection
+        lessons={lessons}
+        highlightLessonId={highlightLessonId}
+      />
 
       {relatedCases.length > 0 ? (
         <section className="mt-8">
@@ -308,6 +291,11 @@ export default async function ModulePage({
             : STUDENT_COPY.moduleProgressHint}
         </p>
       </div>
+
+      <CurriculumTrustStrip
+        variant="module"
+        headingId="module-trust-heading"
+      />
     </AppShell>
   );
 }

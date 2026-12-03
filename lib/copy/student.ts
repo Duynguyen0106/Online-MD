@@ -55,6 +55,53 @@ export function formatEstimatedStudyDuration(
   return primary;
 }
 
+/**
+ * Module header total: same rules as formatEstimatedStudyDuration, with
+ * "total (estimate)" after the primary unit. Never invents a duration.
+ */
+export function formatModuleTotalDuration(
+  minutes: number | null | undefined,
+): string {
+  const base = formatEstimatedStudyDuration(minutes);
+  if (base === "Duration not set") return base;
+  // "~212 hours · ~5.3 weeks…" → "~212 hours total (estimate) · ~5.3 weeks…"
+  // "~1.5 hours" / "45 min" → append " total (estimate)" after the primary unit.
+  return base.replace(
+    /^(\d+ min|~[\d.]+ hours?)/,
+    "$1 total (estimate)",
+  );
+}
+
+/**
+ * True when a concept summary reads like an internal tag, not learner-facing copy.
+ * Used to hide fragments on module lesson cards — do not invent replacement prose.
+ */
+export function isCrypticLessonSummary(
+  summary: string | null | undefined,
+): boolean {
+  if (summary == null) return true;
+  const text = summary.trim();
+  if (!text) return true;
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length < 6) return true;
+  // Slash-heavy tags ("Promoters/enhancers", "G1/S cyclinD-CDK4/6")
+  if ((text.match(/\//g) ?? []).length >= 1 && words.length <= 8) return true;
+  // No sentence-ending punctuation and no clause verb-ish length → fragment
+  if (!/[.!?…]/.test(text) && words.length < 10) return true;
+  return false;
+}
+
+/**
+ * Learner-facing lesson blurb for module cards: full sentences only.
+ * Cryptic fragments are omitted (not rewritten).
+ */
+export function learnerFacingLessonSummary(
+  summary: string | null | undefined,
+): string | null {
+  if (isCrypticLessonSummary(summary)) return null;
+  return summary!.trim();
+}
+
 export function formatProgressState(state: ProgressState | string | undefined): string {
   switch (state) {
     case "not_started":
@@ -174,6 +221,41 @@ export function formatQuizProgress(score: number | undefined, passed: boolean): 
   if (passed) return "Quiz complete";
   if (score != null) return `${Math.round(score * 100)}% · Keep reviewing`;
   return "Check your understanding";
+}
+
+/**
+ * Lesson card duration line: human hours/minutes plus real section count.
+ * Does not invent per-section times — ContentBlock.durationSeconds is sparse.
+ * TODO: When section durationSeconds are populated, show expandable section times.
+ */
+export function formatLessonDurationWithSections(
+  minutes: number | null | undefined,
+  sectionCount: number,
+): string {
+  const duration = formatEstimatedStudyDuration(minutes);
+  const sections =
+    sectionCount === 1 ? "1 section" : `${Math.max(0, sectionCount)} sections`;
+  return `${duration} · ${sections}`;
+}
+
+/**
+ * Function label for the per-lesson formative quiz on module detail cards.
+ * Required for lesson mastery in code; does not hard-block next-lesson URLs.
+ */
+export const LESSON_QUIZ_FUNCTION_LABEL =
+  "Required quiz — needed for lesson mastery" as const;
+
+/**
+ * Tracked quiz state for module lesson cards — only from real score/pass data.
+ * Omit calling this when you only want the function label.
+ */
+export function formatLessonQuizTrackedState(
+  score: number | undefined,
+  passed: boolean,
+): "Not started" | "Passed" | "Review needed" {
+  if (passed) return "Passed";
+  if (score != null) return "Review needed";
+  return "Not started";
 }
 
 export function formatBlockType(blockType: string): string {
