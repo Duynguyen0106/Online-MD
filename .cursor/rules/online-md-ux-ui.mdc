@@ -1,0 +1,11 @@
+---
+description: UX/UI rules for Online MD
+globs: ["**/*.tsx", "**/*.jsx", "**/*.ts", "**/*.css"]
+---
+- Never invent credentials, reviewers, accreditation, testimonials, trust badges, or "last updated" dates.
+- Missing data → remove the field or use an honest labeled placeholder + TODO.
+- Durations must be human-readable (hours/weeks), never raw minutes as primary.
+- Every module card needs a clear primary action (Start / Resume / Review).
+- Interactive elements: visible focus, ≥44px tap targets, accessible labels.
+- Preserve existing design tokens and component patterns; minimal diffs.
+- Medical content disclaimers stay visible where they already exist.
