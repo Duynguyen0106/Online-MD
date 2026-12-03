@@ -269,19 +269,25 @@ export function expandCrypticPoints(topic: CatalogTopic): CatalogTopic {
 }
 
 /**
- * Ensure short quiz explains carry Correct/Why framing from existing text only.
+ * Ensure quiz explains carry Correct/Why framing from existing text only.
+ * Idempotent — appends a distractor footer when missing, without new claims.
  */
 export function enrichShortQuizExplain(topic: CatalogTopic): CatalogTopic {
-  const explain = (topic.quizExplain || "").trim();
+  let explain = (topic.quizExplain || "").trim();
   const correct = (topic.quizChoices[topic.quizCorrect] || explain).trim();
   if (!explain && !correct) return topic;
-  if (explain.length >= 60 && /why|correct/i.test(explain)) return topic;
-  const body = explain || correct;
-  const anchor = topic.points[0] ? ` Teaching anchor: ${topic.points[0]}.` : "";
-  return {
-    ...topic,
-    quizExplain: `Correct: ${correct}. Why: ${body}.${anchor} Why not the others: they conflict with the mechanism taught in this chapter.`,
-  };
+  const footer =
+    " Why not the others: they conflict with the mechanism taught in this chapter.";
+  if (explain.length < 60 || !/why|correct/i.test(explain)) {
+    const body = explain || correct;
+    const anchor = topic.points[0] ? ` Teaching anchor: ${topic.points[0]}.` : "";
+    explain = `Correct: ${correct}. Why: ${body}.${anchor}${footer}`;
+  } else if (!explain.includes("Why not the others:")) {
+    explain = `${explain}${footer}`;
+  } else {
+    return topic;
+  }
+  return { ...topic, quizExplain: explain };
 }
 
 /**
