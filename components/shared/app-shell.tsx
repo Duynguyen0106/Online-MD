@@ -28,6 +28,7 @@ const studentLinks: AppNavLink[] = [
   { href: "/modules", label: "Modules", group: "Learn" },
   { href: "/competency", label: "Competency", group: "Learn" },
   { href: "/presentations", label: "Presentations", group: "Learn" },
+  { href: "/library", label: "Open textbooks", group: "Learn" },
   { href: "/flashcards", label: "Flashcards", group: "Practice" },
   { href: "/qbank", label: "Question bank", group: "Practice" },
   { href: "/tutor", label: "Ask a question", group: "Practice" },
