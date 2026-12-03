@@ -58,7 +58,7 @@ export function AppNav({ links }: { links: AppNavLink[] }) {
                 key={l.href}
                 href={l.href}
                 className={cn(
-                  "rounded-md px-2 py-1 hover:text-[var(--foreground)]",
+                  "inline-flex min-h-11 items-center rounded-md px-2 hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
                   isActive(pathname, l.href) &&
                     "bg-[var(--brand-soft)] font-medium text-[var(--brand-strong)]",
                 )}
@@ -74,9 +74,10 @@ export function AppNav({ links }: { links: AppNavLink[] }) {
         <button
           ref={buttonRef}
           type="button"
-          className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--foreground)]"
+          className="inline-flex min-h-11 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
           aria-expanded={open}
           aria-controls={menuId}
+          aria-haspopup="true"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Close" : "Menu"}
@@ -106,7 +107,7 @@ export function AppNav({ links }: { links: AppNavLink[] }) {
                     href={l.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "block rounded-lg px-3 py-2 text-sm text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]",
+                      "flex min-h-11 items-center rounded-lg px-3 text-sm text-[var(--foreground)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
                       isActive(pathname, l.href) &&
                         "bg-[var(--brand-soft)] font-medium text-[var(--brand-strong)]",
                     )}

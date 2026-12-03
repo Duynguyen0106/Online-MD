@@ -11,6 +11,9 @@ export function LegalPage({
 }) {
   return (
     <div className="flex min-h-screen flex-col">
+      <a href="#main-content" className="skip-to-content">
+        Skip to content
+      </a>
       <header className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
           <Link
@@ -21,13 +24,17 @@ export function LegalPage({
           </Link>
           <Link
             href="/dashboard"
-            className="text-sm text-[var(--muted)] underline hover:text-[var(--foreground)]"
+            className="inline-flex min-h-11 items-center text-sm text-[var(--foreground)] underline hover:opacity-80"
           >
             Back to app
           </Link>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 outline-none"
+      >
         <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950">
           {LEGAL_COPY.placeholderBanner}
         </p>

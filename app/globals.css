@@ -133,6 +133,21 @@ body {
   animation: drift 4s ease-in-out infinite alternate;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-drift {
+    animation: none !important;
+  }
+
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+}
+
 /* Accessible focus — keep visible for keyboard users */
 :focus-visible {
   outline: 2px solid var(--ring);
@@ -147,11 +162,15 @@ body {
   transform: translateY(-120%);
   border-radius: 0.5rem;
   background: var(--surface);
+  color: var(--foreground);
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
-.skip-to-content:focus {
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
   transform: translateY(0);
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
