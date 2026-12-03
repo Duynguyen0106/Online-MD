@@ -24,7 +24,7 @@ export const LEGAL_COPY = {
   educationDisclaimer:
     "For education, not medical advice. Not a medical device and not an accredited degree program.",
   /**
-   * Catalog trust strip — only statements backed by repo copy.
+   * Catalog / dashboard trust strip — only statements backed by repo copy.
    * Placeholders must stay labeled until real values are supplied.
    */
   trustCurriculumWho:
@@ -33,8 +33,12 @@ export const LEGAL_COPY = {
     "Faculty tools include a medical content review queue; many lessons still await human approval. Automated audits are not medical sign-off.",
   // TODO: Replace with a real catalog-wide last-updated date when publish metadata exists.
   trustLastUpdated: "Last updated: TBD",
+  // TODO: Replace with a real last-reviewed date when medical review publish metadata exists.
+  trustLastReviewed: "Last reviewed: TBD",
   // TODO: Replace with a real author / medical editor name when ready to publish.
   trustAuthor: "Author: TBD",
   // TODO: Replace with a real organization / publisher name when ready to publish.
   trustOrganization: "Organization: TBD",
+  // TODO: Replace with the real operating organization or product owner name.
+  trustOperator: "Operator: TBD",
 } as const;

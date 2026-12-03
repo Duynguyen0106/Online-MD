@@ -3,6 +3,7 @@ import { AppShell } from "@/components/shared/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CurriculumOutline } from "@/components/student/curriculum-outline";
+import { CurriculumTrustStrip } from "@/components/student/curriculum-trust-strip";
 import { ResetProgressButton } from "@/components/student/reset-progress-button";
 import { STUDENT_COPY } from "@/lib/copy/student";
 import {
@@ -283,6 +284,11 @@ export default async function DashboardPage() {
       <div className="mt-8 flex justify-end">
         <ResetProgressButton />
       </div>
+
+      <CurriculumTrustStrip
+        variant="compact"
+        headingId="dashboard-trust-heading"
+      />
     </AppShell>
   );
 }
