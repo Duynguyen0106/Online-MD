@@ -1,5 +1,9 @@
 import type { ContentBlock, Lesson, Module } from "@/lib/types/domain";
 import { factualEnrichmentForTopic } from "@/lib/curriculum/catalog/factual-enrichment";
+import {
+  SEED_SEE_ALSO,
+  seeAlsoMarkdown,
+} from "@/lib/curriculum/catalog/see-also";
 import { STUDENT_SOURCES_FOOTER } from "@/lib/copy/sanitize-student-content";
 
 const MIN_READING_CHARS = 4000;
@@ -284,6 +288,7 @@ ${(points.length ? points : [lesson.title]).map((p, i) => `| ${i + 1} | ${p} | P
 ${(points.length ? points : [lesson.title]).map((p, i) => `- [ ] ${i + 1}. I can teach: *${p}*`).join("\n")}
 - [ ] I can state one clinical consequence and one common misconception.
 
+${seeAlsoMarkdown(SEED_SEE_ALSO[lesson.id] ?? [])}
 Then check your understanding with the quiz (≥80%), and review the flashcards later.
 ${SOURCES_FOOTER}
 `,

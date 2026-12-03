@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" role="img" aria-label="Receptor signaling classes">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#2f6f5e"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#f7faf8"/>
+  <rect x="1" y="1" width="638" height="258" fill="none" stroke="#c5d4cb" stroke-width="1"/>
+  
+      <text x="24" y="28" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1a3a2f">Receptor classes — three languages</text>
+      <rect x="20" y="75" width="180" height="70" rx="6" fill="#e3eee8" stroke="#2f6f5e" stroke-width="1.5"/>
+  <text x="110" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">GPCR</text>
+<text x="110" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">G protein</text>
+<text x="110" y="124" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">cAMP / IP3 / Ca</text>
+      <rect x="230" y="75" width="180" height="70" rx="6" fill="#f3e8df" stroke="#2f6f5e" stroke-width="1.5"/>
+  <text x="320" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">RTK</text>
+<text x="320" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">Dimerize</text>
+<text x="320" y="124" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">Autophosphorylate</text>
+      <rect x="440" y="75" width="180" height="70" rx="6" fill="#e3eee8" stroke="#2f6f5e" stroke-width="1.5"/>
+  <text x="530" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">Nuclear</text>
+<text x="530" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">receptor</text>
+<text x="530" y="124" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">Transcription</text>
+      <text x="20" y="190" font-family="Georgia, serif" font-size="12" fill="#5c7268">Termination: phosphodiesterases / phosphatases turn the signal off</text>
+    
+</svg>

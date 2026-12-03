@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="250" viewBox="0 0 640 250" role="img" aria-label="Metastatic cascade">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#2f6f5e"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#f7faf8"/>
+  <rect x="1" y="1" width="638" height="248" fill="none" stroke="#c5d4cb" stroke-width="1"/>
+  
+      <text x="24" y="28" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1a3a2f">Metastasis — cascade order</text>
+      <rect x="15" y="85" width="100" height="50" rx="6" fill="#f3e8df" stroke="#2f6f5e" stroke-width="1.5"/>
+  <text x="65" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">EMT</text>
+      <line x1="115" y1="110" x2="140" y2="110" stroke="#2f6f5e" stroke-width="2" marker-end="url(#ah)"/>
+  
+      <rect x="140" y="85" width="110" height="50" rx="6" fill="#e3eee8" stroke="#2f6f5e" stroke-width="1.5"/>
+  <text x="195" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">Intravasation</text>
+      <line x1="250" y1="110" x2="275" y2="110" stroke="#2f6f5e" stroke-width="2" marker-end="url(#ah)"/>
+  
+      <rect x="275" y="85" width="120" height="50" rx="6" fill="#e3eee8" stroke="#2f6f5e" stroke-width="1.5"/>
+  <text x="335" y="103" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">Survive in</text>
+<text x="335" y="117" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">circulation</text>
+      <line x1="395" y1="110" x2="420" y2="110" stroke="#2f6f5e" stroke-width="2" marker-end="url(#ah)"/>
+  
+      <rect x="420" y="85" width="100" height="50" rx="6" fill="#e3eee8" stroke="#2f6f5e" stroke-width="1.5"/>
+  <text x="470" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">Extravasate</text>
+      <line x1="520" y1="110" x2="545" y2="110" stroke="#2f6f5e" stroke-width="2" marker-end="url(#ah)"/>
+  
+      <rect x="545" y="85" width="80" height="50" rx="6" fill="#f3e8df" stroke="#2f6f5e" stroke-width="1.5"/>
+  <text x="585" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1a3a2f">Niche</text>
+      <text x="15" y="185" font-family="Georgia, serif" font-size="12" fill="#5c7268">EMT programs facilitate the invasion step that starts the cascade</text>
+    
+</svg>

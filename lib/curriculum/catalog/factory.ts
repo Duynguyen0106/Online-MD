@@ -104,12 +104,22 @@ export function buildCatalogBundle(topics: CatalogTopic[]): CatalogBundle {
       });
     });
 
+    // Primary summary card + one card per teaching point (topic text only).
     flashcards.push({
       id: fcId,
       lessonId,
       front: topic.cardFront,
       back: topic.cardBack,
       objectiveId: objId,
+    });
+    topic.points.slice(0, 4).forEach((point, i) => {
+      flashcards.push({
+        id: `${fcId}-p${i + 1}`,
+        lessonId,
+        front: `${topic.title} — ${point}`,
+        back: point,
+        objectiveId: objId,
+      });
     });
 
     const clinical = topic.year >= 3;

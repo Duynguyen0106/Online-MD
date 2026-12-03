@@ -1,9 +1,13 @@
 import type { CatalogTopic } from "@/lib/curriculum/catalog/types";
 import {
-  factualEnrichment,
+  factualEnrichmentAligned,
   factualEnrichmentForTopic,
 } from "@/lib/curriculum/catalog/factual-enrichment";
 import { figuresMarkdownForTopic } from "@/lib/curriculum/catalog/chapter-figures";
+import {
+  seeAlsoForTopic,
+  seeAlsoMarkdown,
+} from "@/lib/curriculum/catalog/see-also";
 
 function yearLabel(year: 1 | 2 | 3 | 4): string {
   if (year === 1) return "Year 1 — Mechanisms & Foundations";
@@ -31,7 +35,7 @@ function proseForPoint(
   const organ = topic.organSystem;
   const cat = topic.contentCategory;
   const clinical = isClinical(topic.year);
-  const localFacts = factualEnrichment(`${point} ${title}`);
+  const localFacts = factualEnrichmentAligned(`${point} ${title}`, topic, 1);
   const factsBlock = localFacts
     ? `${localFacts}\n\n`
     : `**${point}** is a primary teaching node in **${title}**. State what increases or decreases its activity, what fails when it is lost, and what bedside or laboratory finding follows.\n\n`;
@@ -109,7 +113,10 @@ Section 2 is the main teaching content. Section 3 connects the science to patien
 
 export function buildChapterCore(topic: CatalogTopic): string {
   const clinical = isClinical(topic.year);
-  const bank = factualEnrichmentForTopic(topic);
+  const bank = factualEnrichmentForTopic(topic, {
+    keywordFirst: true,
+    maxHits: 2,
+  });
   const figures = figuresMarkdownForTopic(topic);
   const figuresBlock = figures ? `\n${figures}\n` : "";
   const sections = topic.points
@@ -117,15 +124,14 @@ export function buildChapterCore(topic: CatalogTopic): string {
     .join("\n");
 
   if (clinical) {
+    const relatedClinical = bank
+      ? `\n### Related pathways (keyword-matched only)\n\n${bank}\n`
+      : "";
     return `## ${topic.title} — clinical approach
 
 ### Opening physiologic frame
 
 Patients do not arrive labeled **${topic.title}**. They arrive with symptoms, vital-sign trajectories, and risk factors. Begin by naming the dominant physiologic problem inside the **${topic.organSystem}** domain of ${topic.contentCategory}. Acuity decides whether you stabilize in parallel with diagnosis or can gather data first.
-
-### Key points
-
-${bank || `Use the chapter sections below to rebuild the full pathway for **${topic.title}** from first principles.`}
 ${figuresBlock}
 ### Decision spine
 
@@ -138,27 +144,27 @@ ${figuresBlock}
 ### Chapter sections
 
 ${sections}
-
+${relatedClinical}
 ### Integrating the teaching point
 
 ${topic.quizExplain}
 `;
   }
 
+  const related = bank
+    ? `\n### Related pathways (keyword-matched only)\n\n${bank}\n`
+    : "";
+
   return `## ${topic.title} — core mechanisms
 
 ### Scientific frame
 
 A regulated process in **${topic.organSystem}** ${topic.contentCategory.toLowerCase()} maintains homeostasis; disease appears when the process is deficient, excessive, mistimed, or mislocalized. **${topic.title}** develops that arc in chapter form. Each heading below is a major control point.
-
-### Key points
-
-${bank || `Rebuild **${topic.title}** from the control-point sections below, tying each node to regulation and phenotype.`}
 ${figuresBlock}
 ### Chapter sections
 
 ${sections}
-
+${related}
 ### Synthesis line
 
 ${topic.quizExplain}
@@ -242,6 +248,7 @@ export function buildChapterSynthesis(topic: CatalogTopic): string {
   const checklist = topic.points
     .map((p, i) => `- [ ] ${i + 1}. I can teach: *${p}*`)
     .join("\n");
+  const seeAlso = seeAlsoMarkdown(seeAlsoForTopic(topic));
 
   return `## Put it together
 
@@ -268,6 +275,7 @@ ${checklist}
 - [ ] I can name one can’t-miss alternative.  
 - [ ] I can state the first action I would take if this appeared tonight.
 
+${seeAlso}
 ### Ready for quiz
 
 Pass threshold ≥80%. Afterward, add the flashcard (**${topic.cardFront}** → ${topic.cardBack}) to spaced repetition so the chapter does not collapse back into a summary.
