@@ -29,7 +29,7 @@
 
 | Metric | Value |
 | --- | --- |
-| Lessons / objectives / blocks | 884 / 3422 / 4337 |
+| Lessons / objectives / blocks | 884 / 3422 / 4331 |
 | Formative quizzes / qbank / cases / flashcards | **890** / 24 / **25** / 846 |
 | Missing objectives · vague verbs · missing Sources · concept flags · quiz structural gaps | **0** |
 | Guideline-sensitive lessons · guideline quiz rows | **809** · **85** |
