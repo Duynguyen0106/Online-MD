@@ -87,13 +87,13 @@ export function ModuleCatalogBrowser({ cards }: { cards: ModuleCatalogCard[] }) 
               id={yearId}
               value={year}
               onChange={(e) => setYear(e.target.value as YearFilter)}
-              className="min-h-11 w-full min-w-0 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              className="min-h-11 w-full min-w-0 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-base text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               <option value="all">All years</option>
               <option value="1-2">Years 1–2</option>
               <option value="3-4">Years 3–4</option>
             </select>
-            <p className="mt-1 text-xs text-[var(--muted)]">
+            <p className="mt-1 text-sm text-[var(--muted)]">
               Mapped from curriculum phase (foundations vs clerkship).
             </p>
           </div>
@@ -103,7 +103,7 @@ export function ModuleCatalogBrowser({ cards }: { cards: ModuleCatalogCard[] }) 
               id={topicId}
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="min-h-11 w-full min-w-0 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              className="min-h-11 w-full min-w-0 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-base text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               <option value="all">All topics</option>
               {topicOptions.map((name) => (
@@ -146,7 +146,7 @@ export function ModuleCatalogBrowser({ cards }: { cards: ModuleCatalogCard[] }) 
         </nav>
       ) : null}
 
-      <p className="text-sm text-[var(--muted)]" aria-live="polite">
+      <p className="text-base text-[var(--muted)]" aria-live="polite">
         {filtered.length} module{filtered.length === 1 ? "" : "s"}
         {filtersActive ? " match your filters" : " in the catalog"}
       </p>

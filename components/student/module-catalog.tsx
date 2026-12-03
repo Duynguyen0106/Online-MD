@@ -79,7 +79,7 @@ export function ModuleCatalog({
     <div className="space-y-10">
       <p
         id={legendId}
-        className="max-w-3xl text-sm leading-6 text-[var(--muted)]"
+        className="max-w-3xl text-base leading-7 text-[var(--muted)]"
         role="note"
       >
         {BOARD_RELEVANCE_LEGEND}
@@ -122,7 +122,7 @@ export function ModuleCatalog({
                       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
                         <h3
                           id={titleId}
-                          className="min-w-0 break-words text-base font-medium leading-snug"
+                          className="min-w-0 break-words text-lg font-medium leading-snug"
                         >
                           {mod.title}
                         </h3>
@@ -137,10 +137,10 @@ export function ModuleCatalog({
                           </Badge>
                         </div>
                       </div>
-                      <p className="text-sm leading-6 text-[var(--muted)]">
+                      <p className="text-base leading-7 text-[var(--muted)]">
                         {mod.objective}
                       </p>
-                      <dl className="mt-3 grid gap-1 text-sm text-[var(--muted)] sm:text-xs">
+                      <dl className="mt-3 grid gap-1.5 text-sm leading-6 text-[var(--muted)]">
                         <div className="flex min-h-0 flex-wrap gap-x-2 gap-y-1">
                           <dt className="font-medium text-[var(--foreground)]">
                             Topic
@@ -200,7 +200,7 @@ export function ModuleCatalog({
                               value={mod.percentComplete}
                               label={`${mod.title} module progress`}
                             />
-                            <p className="mt-2 text-xs text-[var(--muted)]">
+                            <p className="mt-2 text-sm text-[var(--muted)]">
                               {percent(mod.percentComplete)} complete
                               {mod.isCoreClerkship
                                 ? " · clinical rotation"
@@ -208,7 +208,7 @@ export function ModuleCatalog({
                             </p>
                           </>
                         ) : (
-                          <p className="text-xs text-[var(--muted)]">
+                          <p className="text-sm text-[var(--muted)]">
                             Not started
                             {mod.isCoreClerkship
                               ? " · clinical rotation"
@@ -219,7 +219,7 @@ export function ModuleCatalog({
                       <div className="mt-4 pt-1">
                         <span
                           aria-hidden
-                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md bg-[var(--brand)] px-4 text-sm font-medium text-white"
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md bg-[var(--brand)] px-4 text-base font-medium text-white"
                         >
                           {action}
                         </span>

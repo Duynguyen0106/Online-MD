@@ -14,16 +14,16 @@ export function PreviewModeBanner() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand-strong)]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--brand-strong)]">
             {LEGAL_COPY.previewModeLabel}
           </p>
           <h2
             id="preview-mode-heading"
-            className="mt-1 font-[family-name:var(--font-display)] text-lg tracking-tight text-[var(--foreground)]"
+            className="mt-1 font-[family-name:var(--font-display)] text-xl tracking-tight text-[var(--foreground)]"
           >
             {LEGAL_COPY.previewModeTitle}
           </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+          <p className="mt-1 max-w-2xl text-base leading-7 text-[var(--muted)]">
             {LEGAL_COPY.previewModeBody}
           </p>
         </div>
