@@ -1,6 +1,6 @@
 # Cardiovascular System Content Audit
 
-**Date:** 2026-12-03 (Europe/London) · **Second pass:** same day  
+**Date:** 2026-12-03 (Europe/London) · **Second / third pass:** same day  
 **Scope:** `mod-cv` (seed `les-cv-1…8` + `y2-cv-*` catalog + remapped heart/vascular pathology) **plus** linked IM/presentation pathways (ACS ED/ICU, HF admit, shock, syncope, VTE/PE).  
 **Method:** `npm run audit:medical` inventory + targeted CV pathway review.  
 **Status:** Structural / educational remediation. **Not medical approval.**
@@ -44,6 +44,15 @@
 | Seed `les-cv-5/6/7` lacked see-also | Link arrhythmia / valves / atherosclerosis seeds to catalog companions |
 | Generic “care hinges on {title}” vignettes on pathway topics | Rewrite from the topic’s own teaching-point anchors (`remediateVignette`) |
 | Missing review metadata on seed spine + pathway companions | Add `NEEDS_REVIEW` / `MEDICAL_REVIEW` overrides for `les-cv-4…7` and ACS/HF/shock/syncope/VTE companions |
+
+### P0 — third pass (2026-12-03)
+
+| Finding | Action |
+| --- | --- |
+| Cryptic one-word teaching points (`RAAS`, `Gallops`, `↑CO`, `Goals`, …) | Expand to readable noun phrases via `expandCrypticPoints` (labels only) |
+| Ultra-short pathway quiz explains (`Phenotype-first resuscitation.`) | Wrap with Correct/Why framing from existing correct choice + point anchors |
+| 18 remaining `y2-cv-*` / remapped path lessons lacked explicit metadata | Fill `NEEDS_REVIEW` / `MEDICAL_REVIEW` catalog overrides |
+| Soft Jaccard title overlaps (pathology High-Yield pairs, ACS stacks) | Keep complementary; do not mass-delete (P2) |
 
 ### P1 — medical gate (flag only)
 

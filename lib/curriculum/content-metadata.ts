@@ -722,6 +722,58 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
     },
   };
 
+/** Remaining mod-cv catalog lessons without an explicit override (third-pass coverage). */
+const CV_CATALOG_META_FILL_IDS = [
+  "les-cat-y2-cv-hemodynamics",
+  "les-cat-y2-cv-cardiac-cycle",
+  "les-cat-y2-cv-ecg-intervals",
+  "les-cat-y2-cv-coronary",
+  "les-cat-y2-cv-valves-path",
+  "les-cat-y2-cv-htn-path",
+  "les-cat-y2-cv-congenital-leftouts",
+  "les-cat-y2-cv-lipids-ath",
+  "les-cat-y2-cv-vascular",
+  "les-cat-y2-path-vascular-path",
+  "les-cat-y2-path-heart-path",
+  "les-cat-y2-cv-arrhythmia-mech",
+  "les-cat-y2-cv-pregnancy",
+  "les-cat-y2-cv-aging",
+  "les-cat-y2-cv-sports",
+  "les-cat-y2-cv-devices",
+  "les-cat-y2-cv-pericarditis-path",
+  "les-cat-y2-cv-endocardium",
+] as const;
+
+const CV_GUIDELINE_SENSITIVE_FILL =
+  /acs|revascular|venous|pregnancy|htn|vascular|lipids|devices|heart-path|path-heart/i;
+
+for (const id of CV_CATALOG_META_FILL_IDS) {
+  if (LESSON_META_OVERRIDES[id]) continue;
+  const guidelineSensitive = CV_GUIDELINE_SENSITIVE_FILL.test(id);
+  LESSON_META_OVERRIDES[id] = {
+    learnerLevel: "STEP_1",
+    educationalRole: "FOUNDATIONAL",
+    system: "Cardiovascular",
+    reviewStatus: guidelineSensitive ? "MEDICAL_REVIEW" : "NEEDS_REVIEW",
+    guidelineSensitive,
+    version: 1,
+    versionHistory: [
+      {
+        version: 1,
+        date: "2026-12-03",
+        changedBy: "cv-content-audit",
+        reason: "Third-pass CV audit — catalog metadata coverage",
+      },
+    ],
+    references: [
+      {
+        label: "Cardiovascular foundations chapter",
+        status: "REFERENCE_REVIEW_REQUIRED",
+      },
+    ],
+  };
+}
+
 export const QUESTION_META_OVERRIDES: Record<
   string,
   Partial<QuestionContentMeta>

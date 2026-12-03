@@ -6,6 +6,8 @@ import {
   CELL_MOL_REHOME_KEYS,
   CV_AUDIT_PATHWAY_KEYS,
   remediateCatalogTopics,
+  expandCrypticPoints,
+  enrichShortQuizExplain,
   remediateQuizChoices,
   remediateVignette,
 } from "@/lib/curriculum/catalog/remediate-topics";
@@ -219,5 +221,27 @@ describe("cardiovascular catalog remediation", () => {
     const longCatalog = cv.lessons.filter((l) => l.id.startsWith("les-cat-y2-cv-"));
     assert.ok(longCatalog.length >= 20);
     assert.ok(longCatalog.every((l) => (l.estimatedMinutes ?? 0) <= 60));
+  });
+
+  it("expands cryptic CV teaching-point labels without inventing mechanisms", () => {
+    const raw = FOUR_YEAR_TOPICS.find((t) => t.key === "y2-cv-htn-path");
+    assert.ok(raw);
+    assert.ok(raw.points.includes("RAAS"));
+    const fixed = expandCrypticPoints(raw);
+    assert.ok(fixed.points.some((p) => /RAAS activation/i.test(p)));
+    assert.equal(
+      fixed.points.includes("RAAS"),
+      false,
+    );
+  });
+
+  it("enriches ultra-short pathway quiz explains from existing correct text", () => {
+    const raw = FOUR_YEAR_TOPICS.find((t) => t.key === "y4-im-shock-types");
+    assert.ok(raw);
+    assert.ok((raw.quizExplain || "").length < 40);
+    const fixed = enrichShortQuizExplain(raw);
+    assert.match(fixed.quizExplain, /Correct:/);
+    assert.match(fixed.quizExplain, /Why not the others/);
+    assert.ok(fixed.quizExplain.length >= 60);
   });
 });

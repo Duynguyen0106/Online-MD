@@ -212,6 +212,79 @@ const GENERIC_VIGNETTE =
   /presentation hinges on|care hinges on|clerkship student presents a patient whose care hinges on/i;
 
 /**
+ * Expand cryptic slash-tags / one-word teaching points into readable noun phrases.
+ * Labels only — no new mechanisms, doses, or guideline claims.
+ */
+const POINT_LABEL_EXPAND: Record<string, string> = {
+  compliance: "Vascular and ventricular compliance",
+  gallops: "S3/S4 gallops timing",
+  "pr/qrs/qt": "PR, QRS, and QT interval patterns",
+  raas: "RAAS activation axis",
+  goals: "Perfusion and lactate goal reassessment",
+  reentry: "Reentry circuit mechanisms",
+  "↑co": "Increased cardiac output in pregnancy",
+  "↓svr": "Decreased SVR in pregnancy",
+  uremic: "Uremic pericarditis etiology",
+  "fibrin clot": "Fibrin clot formation on ruptured plaque",
+  "do2 vs vo2": "DO₂ versus VO₂ oxygen-delivery mismatch",
+  effusion: "Pericardial effusion spectrum",
+  eisenmenger: "Eisenmenger physiology",
+  coarctation: "Aortic coarctation patterns",
+  "foam cells": "Foam-cell formation in atherogenesis",
+  "rv strain": "Right-ventricular strain signs",
+  "cancer vte": "Cancer-associated VTE concepts",
+  orthostasis: "Orthostatic syncope physiology",
+  arrhythmic: "Arrhythmic syncope physiology",
+  aortocaval: "Aortocaval compression in pregnancy",
+  "sick sinus": "Sick-sinus aging changes",
+  "ecmo idea": "ECMO support concept",
+  malignant: "Malignant pericarditis etiology",
+  "jet lesions": "Endocardial jet-lesion injury",
+  "ctpa vs v/q": "CTPA versus V/Q imaging pathway",
+  "ecg always": "ECG in every syncope evaluation",
+  "map goals": "MAP perfusion goal concepts",
+  aneurysms: "Aneurysm pathology patterns",
+  dissection: "Arterial dissection pathology",
+  "wall stress laplace": "Wall stress (Laplace relationship)",
+  "afterload vs preload definitions": "Afterload versus preload definitions",
+};
+
+export function expandCrypticPoints(topic: CatalogTopic): CatalogTopic {
+  let changed = false;
+  const points = topic.points.map((p) => {
+    const key = p.trim().toLowerCase();
+    const expanded = POINT_LABEL_EXPAND[key];
+    if (expanded && expanded !== p) {
+      changed = true;
+      return expanded;
+    }
+    // Ultra-short leftovers: prefix with topic title context, still no new claims.
+    if (p.trim().length > 0 && p.trim().length < 8) {
+      changed = true;
+      return `${p.trim()} (${topic.title} anchor)`;
+    }
+    return p;
+  });
+  return changed ? { ...topic, points } : topic;
+}
+
+/**
+ * Ensure short quiz explains carry Correct/Why framing from existing text only.
+ */
+export function enrichShortQuizExplain(topic: CatalogTopic): CatalogTopic {
+  const explain = (topic.quizExplain || "").trim();
+  const correct = (topic.quizChoices[topic.quizCorrect] || explain).trim();
+  if (!explain && !correct) return topic;
+  if (explain.length >= 60 && /why|correct/i.test(explain)) return topic;
+  const body = explain || correct;
+  const anchor = topic.points[0] ? ` Teaching anchor: ${topic.points[0]}.` : "";
+  return {
+    ...topic,
+    quizExplain: `Correct: ${correct}. Why: ${body}.${anchor} Why not the others: they conflict with the mechanism taught in this chapter.`,
+  };
+}
+
+/**
  * Replace generic template vignettes with anchors from the topic's own points.
  * No new medical claims — only reorders existing teaching labels into a prompt.
  */
@@ -248,9 +321,11 @@ export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
   }
 
   if (wasCellMol || cvScope) {
+    next = expandCrypticPoints(next);
     next = { ...next, quizChoices: remediateQuizChoices(next) };
     next = rotateQuizCorrect(next);
     next = enrichFlashcardText(next);
+    next = enrichShortQuizExplain(next);
     next = remediateVignette(next);
   }
 
