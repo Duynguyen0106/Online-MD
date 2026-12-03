@@ -60,6 +60,34 @@ export function lessonActionLabel(state: ProgressState | string | undefined): st
   }
 }
 
+/** Primary catalog CTA for a module card. */
+export function moduleActionLabel(state: ProgressState | string | undefined): string {
+  switch (state) {
+    case "in_progress":
+      return "Resume";
+    case "completed":
+    case "mastered":
+      return "Review";
+    default:
+      return "Start module";
+  }
+}
+
+/**
+ * Map an existing 1–5 internal difficulty tag to a student-facing band.
+ * Returns null when no real rating is present — callers should omit the field.
+ */
+export function formatDifficultyBand(
+  rating: number | null | undefined,
+): "Introductory" | "Intermediate" | "Advanced" | null {
+  if (rating == null || !Number.isFinite(rating)) return null;
+  const n = Math.round(rating);
+  if (n < 1 || n > 5) return null;
+  if (n <= 2) return "Introductory";
+  if (n === 3) return "Intermediate";
+  return "Advanced";
+}
+
 /** Section progress line for lesson cards (never exposes “content blocks”). */
 export function formatSectionProgress(viewed: number, total: number): string {
   if (total <= 0) return "No sections yet";
