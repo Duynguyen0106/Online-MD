@@ -4,7 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CurriculumTrustStrip } from "@/components/student/curriculum-trust-strip";
 import { DashboardCurriculum } from "@/components/student/dashboard-curriculum";
+import { PreviewModeBanner } from "@/components/student/preview-mode-banner";
 import { ResetProgressButton } from "@/components/student/reset-progress-button";
+import { LEGAL_COPY } from "@/lib/copy/legal";
 import { STUDENT_COPY } from "@/lib/copy/student";
 import {
   buildCompetencyMatrix,
@@ -77,10 +79,8 @@ export default async function DashboardPage() {
         : STUDENT_COPY.curriculumComplete;
 
   return (
-    <AppShell title="Your learning dashboard">
-      <p className="-mt-4 mb-6 text-[var(--muted)]">
-        Keep going from where you left off.
-      </p>
+    <AppShell title="Your learning dashboard" framing="preview">
+      <PreviewModeBanner />
 
       {/* Above the fold: exactly one primary CTA */}
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -102,6 +102,12 @@ export default async function DashboardPage() {
               {primarySecondary}
             </p>
           ) : null}
+          <p
+            role="note"
+            className="mt-3 max-w-xl text-sm leading-6 text-[var(--muted)]"
+          >
+            {LEGAL_COPY.previewResumeNote}
+          </p>
           <Button asChild className="mt-5 min-h-11">
             <Link href={primaryHref}>{primaryLabel}</Link>
           </Button>
@@ -116,6 +122,10 @@ export default async function DashboardPage() {
           >
             Your progress
           </h2>
+          <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+            Counts below reflect activity in this preview environment only —
+            not a durable saved account.
+          </p>
           {progress.hasProgress ? (
             <dl className="mt-3 grid gap-3 text-sm">
               <div>
@@ -150,7 +160,7 @@ export default async function DashboardPage() {
               role="status"
               className="mt-3 text-sm leading-6 text-[var(--muted)]"
             >
-              No progress yet — start a lesson to begin tracking.
+              No preview activity yet — start a lesson to begin tracking here.
             </p>
           )}
           <div className="mt-4 flex flex-wrap gap-2">

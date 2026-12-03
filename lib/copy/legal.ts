@@ -17,9 +17,12 @@ export const LEGAL_COPY = {
     "Demo controls let you preview student, faculty, and admin views. They are for product exploration only.",
   /** Public-preview framing for learner catalog surfaces. */
   previewModeLabel: "Preview mode",
-  previewModeTitle: "You are browsing without a full account session",
+  previewModeTitle: "Preview mode — progress is not saved",
   previewModeBody:
-    "Explore the curriculum modules freely. Create an account to save progress across devices. Role-switcher demo controls are not part of this preview.",
+    "Explore the curriculum without a durable account. Activity here may be held temporarily in this environment (disk, /tmp, or memory) and can reset without notice. Create an account for a practice profile in this environment—not a production medical record. Role-switcher demo controls are not part of this preview.",
+  /** Shown next to resume/start CTAs on preview surfaces. */
+  previewResumeNote:
+    "You can keep exploring from this point. Preview progress may reset and is not a saved account.",
   previewModeCta: "Create an account",
   educationDisclaimer:
     "For education, not medical advice. Not a medical device and not an accredited degree program.",
