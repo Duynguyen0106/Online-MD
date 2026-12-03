@@ -37,9 +37,6 @@ yarn-error.log*
 # local demo persistence
 .data/
 
-# vercel
-.vercel
-
 # cloudflare / OpenNext
 .open-next
 .wrangler

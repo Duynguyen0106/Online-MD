@@ -53,7 +53,7 @@ flowchart TB
 **Stack**
 
 - Next.js 15 App Router, TypeScript, Tailwind CSS, shadcn/ui
-- Supabase (Auth, Postgres, RLS); hosted on Vercel
+- Supabase (Auth, Postgres, RLS); hosted on Cloudflare Workers (OpenNext)
 - Server Actions for all mutations; Zod for forms + AI I/O
 - OpenAI-compatible API (env-configured) for student tutor and case feedback
 
@@ -850,7 +850,7 @@ All inputs: Zod parse → auth/role check → mastery gate (if needed) → DB wr
 2. Admin users + analytics dashboards
 3. Audit logs optional (`admin_audit_events`)
 4. E2E happy path (Playwright): signup → master module → unlock qbank
-5. Vercel deploy + Supabase production checklist
+5. Cloudflare Workers deploy + Supabase production checklist
 
 **Exit:** production-ready MVP with all three roles.
 
@@ -883,7 +883,7 @@ AI_ENABLED=false
 NEXT_PUBLIC_APP_URL=
 ```
 
-**Vercel:** preview per PR; production env linked to Supabase project. Migrations applied via Supabase CLI in CI or manual promote.
+**Cloudflare Workers:** deploy via `npm run deploy` (OpenNext + Wrangler); production env linked to Supabase project. Migrations applied via Supabase CLI in CI or manual promote.
 
 ---
 
