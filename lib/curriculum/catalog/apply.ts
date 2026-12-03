@@ -3,6 +3,7 @@ import { MODULE_DESCRIPTIONS } from "@/lib/copy/student";
 import { IDS } from "@/lib/curriculum/seed";
 import { buildCatalogBundle } from "@/lib/curriculum/catalog/factory";
 import { FOUR_YEAR_TOPICS } from "@/lib/curriculum/catalog/topics-generated";
+import { remediateCatalogTopics } from "@/lib/curriculum/catalog/remediate-topics";
 
 /** Extended module IDs for full 4-year MD map (foundational + existing). */
 export const CATALOG_MODULE_IDS = {
@@ -15,7 +16,10 @@ export const CATALOG_MODULE_IDS = {
   modEthics: "mod-ethics",
 } as const;
 
-export const catalogBundle = buildCatalogBundle(FOUR_YEAR_TOPICS);
+/** Remediated topic list (module rehome, quiz distractors, honest minutes). */
+export const REMEDIATED_FOUR_YEAR_TOPICS = remediateCatalogTopics(FOUR_YEAR_TOPICS);
+
+export const catalogBundle = buildCatalogBundle(REMEDIATED_FOUR_YEAR_TOPICS);
 
 export const catalogObjectives = catalogBundle.objectives;
 export const catalogQuizQuestions = catalogBundle.quizQuestions;
@@ -167,11 +171,11 @@ export function applyFourYearCatalog(program: Program): Program {
 
 /** Hour budget helper for docs/CI. */
 export function estimateCatalogStudyHours() {
-  const firstPassMin = FOUR_YEAR_TOPICS.reduce(
+  const firstPassMin = REMEDIATED_FOUR_YEAR_TOPICS.reduce(
     (s, t) => s + t.estimatedMinutes,
     0,
   );
-  const preMin = FOUR_YEAR_TOPICS.filter((t) => t.year <= 2).reduce(
+  const preMin = REMEDIATED_FOUR_YEAR_TOPICS.filter((t) => t.year <= 2).reduce(
     (s, t) => s + t.estimatedMinutes,
     0,
   );

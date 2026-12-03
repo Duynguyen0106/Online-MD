@@ -543,30 +543,63 @@ function matchFallback(
   }
 }
 
-/** Collect unique enrichments for an entire topic (keywords + always-on category/organ depth). */
-export function factualEnrichmentForTopic(topic: TopicLike): string {
-  const blob = [
-    topic.title,
-    topic.quizExplain,
-    topic.cardBack,
-    topic.contentCategory ?? "",
-    topic.organSystem ?? "",
-    ...topic.points,
-  ].join(" \n ");
+export type EnrichmentOptions = {
+  /**
+   * Prefer title/points keyword hits; only backfill category/organ when thin.
+   * Skips Multisystem organ dumps (they caused off-title ETC/ADME blobs).
+   * Catalog chapters should pass true; seed expansion should leave false for density.
+   */
+  keywordFirst?: boolean;
+  /** Cap related-pathway dumps for catalog chapters. Omit for seed expansion. */
+  maxHits?: number;
+};
 
-  const hits: string[] = [];
-  for (const snip of [...SNIPPETS, ...DEEP_SNIPPETS]) {
-    if (snip.test.test(blob)) pushUnique(hits, snip.prose);
-  }
-
+/**
+ * Collect enrichments for a topic.
+ * Catalog: keyword-first + short cap so chapters stay on-mechanism.
+ * Seed: denser category/organ layering for textbook-length readings.
+ */
+export function factualEnrichmentForTopic(
+  topic: TopicLike,
+  options: EnrichmentOptions = {},
+): string {
+  const keywordFirst = options.keywordFirst === true;
   const cat = topic.contentCategory ?? "";
   const organ = topic.organSystem ?? "";
 
-  // Always layer category + organ depth (base + deep) so chapters stay textbook-dense.
-  matchFallback(hits, cat, CATEGORY_FALLBACK);
-  matchFallback(hits, cat, DEEP_CATEGORY);
-  matchFallback(hits, organ, ORGAN_FALLBACK);
-  matchFallback(hits, organ, DEEP_ORGAN);
+  const titleBlob = [
+    topic.title,
+    topic.quizExplain,
+    topic.cardBack,
+    ...topic.points,
+  ].join(" \n ");
+  const fullBlob = [titleBlob, cat, organ].join(" \n ");
 
-  return hits.join("\n\n");
+  const hits: string[] = [];
+  for (const snip of [...SNIPPETS, ...DEEP_SNIPPETS]) {
+    if (snip.test.test(keywordFirst ? titleBlob : fullBlob)) {
+      pushUnique(hits, snip.prose);
+    }
+  }
+
+  if (keywordFirst) {
+    if (hits.length < 2) {
+      matchFallback(hits, cat, CATEGORY_FALLBACK);
+      matchFallback(hits, cat, DEEP_CATEGORY);
+    }
+    if (hits.length < 2 && organ && !/^multisystem$/i.test(organ)) {
+      matchFallback(hits, organ, ORGAN_FALLBACK);
+      matchFallback(hits, organ, DEEP_ORGAN);
+    }
+  } else {
+    // Seed path: always layer category + organ depth for textbook density.
+    matchFallback(hits, cat, CATEGORY_FALLBACK);
+    matchFallback(hits, cat, DEEP_CATEGORY);
+    matchFallback(hits, organ, ORGAN_FALLBACK);
+    matchFallback(hits, organ, DEEP_ORGAN);
+  }
+
+  const selected =
+    typeof options.maxHits === "number" ? hits.slice(0, options.maxHits) : hits;
+  return selected.join("\n\n");
 }

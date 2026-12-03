@@ -109,7 +109,10 @@ Section 2 is the main teaching content. Section 3 connects the science to patien
 
 export function buildChapterCore(topic: CatalogTopic): string {
   const clinical = isClinical(topic.year);
-  const bank = factualEnrichmentForTopic(topic);
+  const bank = factualEnrichmentForTopic(topic, {
+    keywordFirst: true,
+    maxHits: 2,
+  });
   const figures = figuresMarkdownForTopic(topic);
   const figuresBlock = figures ? `\n${figures}\n` : "";
   const sections = topic.points
@@ -117,15 +120,14 @@ export function buildChapterCore(topic: CatalogTopic): string {
     .join("\n");
 
   if (clinical) {
+    const relatedClinical = bank
+      ? `\n### Related pathways (keyword-matched only)\n\n${bank}\n`
+      : "";
     return `## ${topic.title} — clinical approach
 
 ### Opening physiologic frame
 
 Patients do not arrive labeled **${topic.title}**. They arrive with symptoms, vital-sign trajectories, and risk factors. Begin by naming the dominant physiologic problem inside the **${topic.organSystem}** domain of ${topic.contentCategory}. Acuity decides whether you stabilize in parallel with diagnosis or can gather data first.
-
-### Key points
-
-${bank || `Use the chapter sections below to rebuild the full pathway for **${topic.title}** from first principles.`}
 ${figuresBlock}
 ### Decision spine
 
@@ -138,27 +140,27 @@ ${figuresBlock}
 ### Chapter sections
 
 ${sections}
-
+${relatedClinical}
 ### Integrating the teaching point
 
 ${topic.quizExplain}
 `;
   }
 
+  const related = bank
+    ? `\n### Related pathways (keyword-matched only)\n\n${bank}\n`
+    : "";
+
   return `## ${topic.title} — core mechanisms
 
 ### Scientific frame
 
 A regulated process in **${topic.organSystem}** ${topic.contentCategory.toLowerCase()} maintains homeostasis; disease appears when the process is deficient, excessive, mistimed, or mislocalized. **${topic.title}** develops that arc in chapter form. Each heading below is a major control point.
-
-### Key points
-
-${bank || `Rebuild **${topic.title}** from the control-point sections below, tying each node to regulation and phenotype.`}
 ${figuresBlock}
 ### Chapter sections
 
 ${sections}
-
+${related}
 ### Synthesis line
 
 ${topic.quizExplain}
