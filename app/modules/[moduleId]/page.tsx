@@ -2,22 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/shared/app-shell";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ModuleLessonsSection } from "@/components/student/module-lessons-section";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   STUDENT_COPY,
-  formatEstimatedStudyDuration,
   formatModuleTotalDuration,
   formatProgressState,
-  formatQuizProgress,
-  formatSectionProgress,
-  lessonActionLabel,
   moduleDescription,
 } from "@/lib/copy/student";
-import {
-  buildLessonMeta,
-  formatLearnerLevel,
-} from "@/lib/curriculum/content-metadata";
+import { buildLessonMeta } from "@/lib/curriculum/content-metadata";
 import {
   getClinicalCases,
   getLessonBlocks,
@@ -107,22 +101,27 @@ export default async function ModulePage({
         phaseKind: phase?.phaseKind,
         isCoreClerkship: mod.isCoreClerkship,
       });
+      const summary = lesson.concepts[0]?.summary?.trim() || null;
       return {
+        id: lesson.id,
         index: index + 1,
-        lesson,
-        lp,
+        title: lesson.title,
+        description: summary,
+        estimatedMinutes: lesson.estimatedMinutes,
+        progressState: lp?.state,
         blocksTotal: blocks.length,
         blocksViewed: blocks.filter((b) => viewed.has(b.id)).length,
         quizScore: lp?.lastFormativeScore,
-        mastery: evalLesson,
+        quizPass: evalLesson.quizPass,
+        allBlocksViewed: evalLesson.allBlocksViewed,
+        viewedBlockIds: lp?.viewedBlockIds,
         learnerLevel: meta.learnerLevel,
         educationalRole: meta.educationalRole,
-        summary:
-          lesson.concepts[0]?.summary ??
-          "Core concepts, clinical connections, and a short check of your understanding.",
       };
     }),
   );
+  const highlightLessonId =
+    lastAccessedInModule?.lesson.id ?? nextIncomplete?.id ?? null;
 
   return (
     <AppShell title={mod.title}>
@@ -252,74 +251,10 @@ export default async function ModulePage({
         </div>
       </div>
 
-      <h2 className="mb-1 font-[family-name:var(--font-display)] text-xl">Lessons</h2>
-      <p className="mb-4 max-w-3xl text-sm text-[var(--muted)]">
-        Work through the lessons in order. Each lesson covers the core concepts, clinical
-        connections, and a short check of your understanding.
-      </p>
-      <div className="space-y-3">
-        {lessons.map((row) => (
-          <div
-            key={row.lesson.id}
-            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="text-xs text-[var(--muted)]">
-                  Lesson {row.index}
-                  {" · "}
-                  {formatEstimatedStudyDuration(row.lesson.estimatedMinutes)}
-                </p>
-                <Link
-                  href={`/lessons/${row.lesson.id}`}
-                  className="font-medium text-[var(--brand-strong)] hover:underline"
-                >
-                  {row.lesson.title}
-                </Link>
-                <p className="mt-1 text-sm text-[var(--muted)]">{row.summary}</p>
-                <ul className="mt-2 space-y-1 text-xs text-[var(--muted)]">
-                  <li>
-                    {row.mastery.allBlocksViewed ? "✓" : "○"}{" "}
-                    {formatSectionProgress(row.blocksViewed, row.blocksTotal)}
-                  </li>
-                  <li>
-                    {row.mastery.quizPass ? "✓" : "○"}{" "}
-                    {formatQuizProgress(row.quizScore, row.mastery.quizPass)}
-                  </li>
-                </ul>
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                <Badge>{formatProgressState(row.lp?.state)}</Badge>
-                <Badge className="border-[var(--border)] bg-transparent">
-                  {formatLearnerLevel(row.learnerLevel)}
-                </Badge>
-                {row.educationalRole === "ADVANCED" ? (
-                  <Badge className="border-amber-300 bg-amber-50 text-amber-900">
-                    Advanced
-                  </Badge>
-                ) : null}
-                <Button asChild size="sm">
-                  <Link href={`/lessons/${row.lesson.id}`}>
-                    {lessonActionLabel(row.lp?.state, {
-                      viewedBlockIds: row.lp?.viewedBlockIds,
-                      percentComplete:
-                        row.blocksTotal > 0
-                          ? row.blocksViewed / row.blocksTotal
-                          : 0,
-                    })}
-                  </Link>
-                </Button>
-                <Link
-                  className="text-xs underline text-[var(--muted)]"
-                  href={`/lessons/${row.lesson.id}/quiz`}
-                >
-                  Take the quiz
-                </Link>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <ModuleLessonsSection
+        lessons={lessons}
+        highlightLessonId={highlightLessonId}
+      />
 
       {relatedCases.length > 0 ? (
         <section className="mt-8">
