@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AppShell } from "@/components/shared/app-shell";
-import { Badge, ProgressBar } from "@/components/ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CurriculumOutline } from "@/components/student/curriculum-outline";
 import { ResetProgressButton } from "@/components/student/reset-progress-button";
@@ -16,6 +16,7 @@ import {
   formatLastAccessedDate,
   lessonActivityIso,
 } from "@/lib/curriculum/dashboard-resume";
+import { buildDashboardProgressStats } from "@/lib/curriculum/dashboard-progress";
 import {
   getAllLessons,
   getAllModules,
@@ -26,16 +27,13 @@ import {
   canAccessStep1Qbank,
   canAccessStep2CkQbank,
 } from "@/lib/mastery/gates";
-import { percent } from "@/lib/utils";
 
 export default async function DashboardPage() {
   const state = await readStudentState();
   const lessons = await getAllLessons();
   const phases = await getPhases();
   const modules = await getAllModules();
-  const completedModules = modules.filter(
-    (m) => state.moduleProgress[m.id]?.state === "mastered",
-  ).length;
+  const progress = buildDashboardProgressStats(state, modules);
   const step1 = await canAccessStep1Qbank(state);
   const step2 = await canAccessStep2CkQbank(state);
   const resume = resolveDashboardResumeTarget(lessons, modules, phases, state);
@@ -97,21 +95,53 @@ export default async function DashboardPage() {
             <Link href={primaryHref}>{primaryLabel}</Link>
           </Button>
         </section>
-        <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-          <p className="text-sm text-[var(--muted)]">Your progress</p>
-          <p className="mt-2 text-3xl font-[family-name:var(--font-display)]">
-            {completedModules} of {modules.length}
-          </p>
-          <p className="text-sm text-[var(--muted)]">modules completed</p>
-          <div className="mt-4">
-            <ProgressBar
-              value={modules.length ? completedModules / modules.length : 0}
-            />
-          </div>
-          <p className="mt-2 text-xs text-[var(--muted)]">
-            {percent(modules.length ? completedModules / modules.length : 0)}{" "}
-            complete
-          </p>
+        <section
+          aria-labelledby="your-progress-heading"
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
+        >
+          <h2
+            id="your-progress-heading"
+            className="text-sm font-medium text-[var(--muted)]"
+          >
+            Your progress
+          </h2>
+          {progress.hasProgress ? (
+            <dl className="mt-3 grid gap-3 text-sm">
+              <div>
+                <dt className="text-[var(--muted)]">Lessons completed</dt>
+                <dd className="font-[family-name:var(--font-display)] text-2xl text-[var(--foreground)]">
+                  {progress.lessonsCompleted} of {progress.lessonsTotal}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[var(--muted)]">Modules completed</dt>
+                <dd className="font-[family-name:var(--font-display)] text-2xl text-[var(--foreground)]">
+                  {progress.modulesCompleted} of {progress.modulesTotal}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[var(--muted)]">Assessments passed</dt>
+                <dd className="font-[family-name:var(--font-display)] text-2xl text-[var(--foreground)]">
+                  {progress.assessmentsPassed} of {progress.assessmentsTotal}
+                </dd>
+              </div>
+              {progress.nextMilestone ? (
+                <div>
+                  <dt className="text-[var(--muted)]">Next milestone</dt>
+                  <dd className="mt-0.5 text-base text-[var(--foreground)]">
+                    {progress.nextMilestone}
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : (
+            <p
+              role="status"
+              className="mt-3 text-sm leading-6 text-[var(--muted)]"
+            >
+              No progress yet — start a lesson to begin tracking.
+            </p>
+          )}
           <div className="mt-4 flex flex-wrap gap-2">
             <Badge
               className={step1.unlocked ? "bg-emerald-50 text-emerald-800" : ""}
@@ -126,6 +156,12 @@ export default async function DashboardPage() {
               {step2.unlocked ? " · Available" : ""}
             </Badge>
           </div>
+          <aside
+            aria-label="Study evidence disclaimer"
+            className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs leading-5 text-[var(--muted)]"
+          >
+            {STUDENT_COPY.competencyDisclaimer}
+          </aside>
         </section>
       </div>
 
@@ -162,9 +198,6 @@ export default async function DashboardPage() {
             {STUDENT_COPY.competencyViewMap}
           </Link>
         </div>
-        <p className="mb-3 text-xs text-[var(--muted)]">
-          {STUDENT_COPY.competencyDisclaimer}
-        </p>
         {gaps.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">
             Complete a few lessons to see suggested focus areas.
