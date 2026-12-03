@@ -12,6 +12,29 @@ export const LEGAL_COPY = {
   aboutTitle: "About Online MD",
   signupDisclosure:
     "By creating an account you agree to our Terms and acknowledge the Privacy notice. In demo mode, progress may be stored locally or in-memory on the server for this environment—not as a production medical record system.",
+  /** Internal product-exploration chrome (role switcher). Not for public learners. */
   demoChromeNote:
     "Demo controls let you preview student, faculty, and admin views. They are for product exploration only.",
+  /** Public-preview framing for learner catalog surfaces. */
+  previewModeLabel: "Preview mode",
+  previewModeTitle: "You are browsing without a full account session",
+  previewModeBody:
+    "Explore the curriculum modules freely. Create an account to save progress across devices. Role-switcher demo controls are not part of this preview.",
+  previewModeCta: "Create an account",
+  educationDisclaimer:
+    "For education, not medical advice. Not a medical device and not an accredited degree program.",
+  /**
+   * Catalog trust strip — only statements backed by repo copy.
+   * Placeholders must stay labeled until real values are supplied.
+   */
+  trustCurriculumWho:
+    "Built as an independent educational curriculum product (organization and author names not published yet).",
+  trustReviewHow:
+    "Faculty tools include a medical content review queue; many lessons still await human approval. Automated audits are not medical sign-off.",
+  // TODO: Replace with a real catalog-wide last-updated date when publish metadata exists.
+  trustLastUpdated: "Last updated: TBD",
+  // TODO: Replace with a real author / medical editor name when ready to publish.
+  trustAuthor: "Author: TBD",
+  // TODO: Replace with a real organization / publisher name when ready to publish.
+  trustOrganization: "Organization: TBD",
 } as const;

@@ -3,6 +3,7 @@ import { getSessionUser } from "@/lib/demo/store";
 import { AppNav, type AppNavLink } from "@/components/shared/app-nav";
 import { RoleSwitcher } from "@/components/shared/role-switcher";
 import { SiteFooter } from "@/components/shared/site-footer";
+import { Button } from "@/components/ui/button";
 import { LEGAL_COPY } from "@/lib/copy/legal";
 
 const adminLinks: AppNavLink[] = [
@@ -37,9 +38,15 @@ const studentLinks: AppNavLink[] = [
 export async function AppShell({
   children,
   title,
+  /**
+   * `preview` — public learner preview: hide role-switcher demo chrome.
+   * `demo` (default) — internal product exploration with Demo controls.
+   */
+  framing = "demo",
 }: {
   children: React.ReactNode;
   title?: string;
+  framing?: "demo" | "preview";
 }) {
   const user = await getSessionUser();
   const links =
@@ -48,6 +55,7 @@ export async function AppShell({
       : user.role === "faculty"
         ? facultyLinks
         : studentLinks;
+  const isPreview = framing === "preview";
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -66,26 +74,45 @@ export async function AppShell({
             <AppNav links={links} />
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className="hidden text-xs text-[var(--muted)] sm:inline">
-              {user.fullName} · {user.role}
-            </span>
-            <details className="relative">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium uppercase tracking-wide text-[var(--foreground)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]">
-                Demo
-              </summary>
-              <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm">
-                <p className="mb-2 text-[11px] leading-4 text-[var(--muted)]">
-                  {LEGAL_COPY.demoChromeNote}
-                </p>
-                <RoleSwitcher currentUserId={user.id} />
+            {isPreview ? (
+              <>
+                <span className="hidden rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-medium uppercase tracking-wide text-[var(--brand-strong)] sm:inline">
+                  {LEGAL_COPY.previewModeLabel}
+                </span>
                 <Link
                   href="/login"
-                  className="mt-2 inline-flex min-h-11 items-center text-sm text-[var(--foreground)] underline hover:opacity-80"
+                  className="inline-flex min-h-11 items-center px-2 text-sm text-[var(--foreground)] underline-offset-2 hover:underline"
                 >
-                  Switch account
+                  Log in
                 </Link>
-              </div>
-            </details>
+                <Button asChild size="sm" className="min-h-11 px-4">
+                  <Link href="/signup">{LEGAL_COPY.previewModeCta}</Link>
+                </Button>
+              </>
+            ) : (
+              <>
+                <span className="hidden text-xs text-[var(--muted)] sm:inline">
+                  {user.fullName} · {user.role}
+                </span>
+                <details className="relative">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium uppercase tracking-wide text-[var(--foreground)] hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]">
+                    Demo
+                  </summary>
+                  <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm">
+                    <p className="mb-2 text-[11px] leading-4 text-[var(--muted)]">
+                      {LEGAL_COPY.demoChromeNote}
+                    </p>
+                    <RoleSwitcher currentUserId={user.id} />
+                    <Link
+                      href="/login"
+                      className="mt-2 inline-flex min-h-11 items-center text-sm text-[var(--foreground)] underline hover:opacity-80"
+                    >
+                      Switch account
+                    </Link>
+                  </div>
+                </details>
+              </>
+            )}
           </div>
         </div>
       </header>
