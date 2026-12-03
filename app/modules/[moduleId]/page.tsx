@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/shared/app-shell";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { CurriculumTrustStrip } from "@/components/student/curriculum-trust-strip";
 import { ModuleLessonsSection } from "@/components/student/module-lessons-section";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -296,6 +297,11 @@ export default async function ModulePage({
             : STUDENT_COPY.moduleProgressHint}
         </p>
       </div>
+
+      <CurriculumTrustStrip
+        variant="module"
+        headingId="module-trust-heading"
+      />
     </AppShell>
   );
 }
