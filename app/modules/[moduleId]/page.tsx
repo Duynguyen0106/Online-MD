@@ -10,6 +10,7 @@ import {
   STUDENT_COPY,
   formatModuleTotalDuration,
   formatProgressState,
+  learnerFacingLessonSummary,
   moduleDescription,
 } from "@/lib/copy/student";
 import { buildLessonMeta } from "@/lib/curriculum/content-metadata";
@@ -102,12 +103,16 @@ export default async function ModulePage({
         phaseKind: phase?.phaseKind,
         isCoreClerkship: mod.isCoreClerkship,
       });
-      const summary = lesson.concepts[0]?.summary?.trim() || null;
+      // TODO: Author full-sentence Concept.summary for catalog lessons that currently
+      // store slash-tag fragments — see PR notes listing lesson # + fragment. Hide only.
+      const description = learnerFacingLessonSummary(
+        lesson.concepts[0]?.summary,
+      );
       return {
         id: lesson.id,
         index: index + 1,
         title: lesson.title,
-        description: summary,
+        description,
         estimatedMinutes: lesson.estimatedMinutes,
         progressState: lp?.state,
         blocksTotal: blocks.length,

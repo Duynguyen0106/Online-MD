@@ -72,6 +72,36 @@ export function formatModuleTotalDuration(
   );
 }
 
+/**
+ * True when a concept summary reads like an internal tag, not learner-facing copy.
+ * Used to hide fragments on module lesson cards — do not invent replacement prose.
+ */
+export function isCrypticLessonSummary(
+  summary: string | null | undefined,
+): boolean {
+  if (summary == null) return true;
+  const text = summary.trim();
+  if (!text) return true;
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length < 6) return true;
+  // Slash-heavy tags ("Promoters/enhancers", "G1/S cyclinD-CDK4/6")
+  if ((text.match(/\//g) ?? []).length >= 1 && words.length <= 8) return true;
+  // No sentence-ending punctuation and no clause verb-ish length → fragment
+  if (!/[.!?…]/.test(text) && words.length < 10) return true;
+  return false;
+}
+
+/**
+ * Learner-facing lesson blurb for module cards: full sentences only.
+ * Cryptic fragments are omitted (not rewritten).
+ */
+export function learnerFacingLessonSummary(
+  summary: string | null | undefined,
+): string | null {
+  if (isCrypticLessonSummary(summary)) return null;
+  return summary!.trim();
+}
+
 export function formatProgressState(state: ProgressState | string | undefined): string {
   switch (state) {
     case "not_started":
