@@ -17,14 +17,17 @@ export const LEGAL_COPY = {
     "Demo controls let you preview student, faculty, and admin views. They are for product exploration only.",
   /** Public-preview framing for learner catalog surfaces. */
   previewModeLabel: "Preview mode",
-  previewModeTitle: "You are browsing without a full account session",
+  previewModeTitle: "Preview mode — progress is not saved",
   previewModeBody:
-    "Explore the curriculum modules freely. Create an account to save progress across devices. Role-switcher demo controls are not part of this preview.",
+    "Explore the curriculum without a durable account. Activity here may be held temporarily in this environment (disk, /tmp, or memory) and can reset without notice. Create an account for a practice profile in this environment—not a production medical record. Role-switcher demo controls are not part of this preview.",
+  /** Shown next to resume/start CTAs on preview surfaces. */
+  previewResumeNote:
+    "You can keep exploring from this point. Preview progress may reset and is not a saved account.",
   previewModeCta: "Create an account",
   educationDisclaimer:
     "For education, not medical advice. Not a medical device and not an accredited degree program.",
   /**
-   * Catalog trust strip — only statements backed by repo copy.
+   * Catalog / dashboard trust strip — only statements backed by repo copy.
    * Placeholders must stay labeled until real values are supplied.
    */
   trustCurriculumWho:
@@ -33,8 +36,12 @@ export const LEGAL_COPY = {
     "Faculty tools include a medical content review queue; many lessons still await human approval. Automated audits are not medical sign-off.",
   // TODO: Replace with a real catalog-wide last-updated date when publish metadata exists.
   trustLastUpdated: "Last updated: TBD",
+  // TODO: Replace with a real last-reviewed date when medical review publish metadata exists.
+  trustLastReviewed: "Last reviewed: TBD",
   // TODO: Replace with a real author / medical editor name when ready to publish.
   trustAuthor: "Author: TBD",
   // TODO: Replace with a real organization / publisher name when ready to publish.
   trustOrganization: "Organization: TBD",
+  // TODO: Replace with the real operating organization or product owner name.
+  trustOperator: "Operator: TBD",
 } as const;

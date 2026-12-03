@@ -247,7 +247,13 @@ export default async function ModulePage({
                 ) : null}
                 <Button asChild size="sm">
                   <Link href={`/lessons/${row.lesson.id}`}>
-                    {lessonActionLabel(row.lp?.state)}
+                    {lessonActionLabel(row.lp?.state, {
+                      viewedBlockIds: row.lp?.viewedBlockIds,
+                      percentComplete:
+                        row.blocksTotal > 0
+                          ? row.blocksViewed / row.blocksTotal
+                          : 0,
+                    })}
                   </Link>
                 </Button>
                 <Link
