@@ -8,7 +8,10 @@ import {
   formatLearnerLevel,
 } from "@/lib/curriculum/content-metadata";
 import { getPhases } from "@/lib/curriculum/accessors";
-import { moduleDescription } from "@/lib/copy/student";
+import {
+  formatDifficultyBand,
+  moduleDescription,
+} from "@/lib/copy/student";
 import { readStudentState } from "@/lib/demo/store";
 
 export default async function ModulesIndexPage() {
@@ -29,7 +32,7 @@ export default async function ModulesIndexPage() {
         phaseKind: phase.phaseKind,
         isCoreClerkship: mod.isCoreClerkship,
       });
-      // Only surface numeric difficulty when already present on metadata overrides.
+      // Only surface difficulty when a real 1–5 tag exists on lesson metadata.
       const rated = mod.lessons
         .map((l) =>
           buildLessonMeta({
@@ -42,9 +45,7 @@ export default async function ModulesIndexPage() {
         )
         .filter((d): d is 1 | 2 | 3 | 4 | 5 => typeof d === "number");
       const difficultyLabel =
-        rated.length > 0
-          ? `Internal estimate ${median(rated)}/5 (from tagged lessons)`
-          : null;
+        rated.length > 0 ? formatDifficultyBand(median(rated)) : null;
 
       return {
         id: mod.id,
