@@ -7,9 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
+  LESSON_QUIZ_FUNCTION_LABEL,
   formatEstimatedStudyDuration,
+  formatLessonQuizTrackedState,
   formatProgressState,
-  formatQuizProgress,
   formatSectionProgress,
   lessonActionLabel,
 } from "@/lib/copy/student";
@@ -232,7 +233,12 @@ export function ModuleLessonsSection({
                         </li>
                         <li>
                           {row.quizPass ? "✓" : "○"}{" "}
-                          {formatQuizProgress(row.quizScore, row.quizPass)}
+                          {LESSON_QUIZ_FUNCTION_LABEL}
+                          {" · "}
+                          {formatLessonQuizTrackedState(
+                            row.quizScore,
+                            row.quizPass,
+                          )}
                         </li>
                       </ul>
                     </div>

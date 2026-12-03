@@ -1,8 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  formatLessonQuizTrackedState,
   isCrypticLessonSummary,
   learnerFacingLessonSummary,
+  LESSON_QUIZ_FUNCTION_LABEL,
 } from "@/lib/copy/student";
 
 describe("isCrypticLessonSummary", () => {
@@ -39,6 +41,18 @@ describe("learnerFacingLessonSummary", () => {
         "ADME explains why route and liver/kidney function change effect.",
       ),
       "ADME explains why route and liver/kidney function change effect.",
+    );
+  });
+});
+
+describe("formatLessonQuizTrackedState", () => {
+  it("maps real score/pass data only", () => {
+    assert.equal(formatLessonQuizTrackedState(undefined, false), "Not started");
+    assert.equal(formatLessonQuizTrackedState(0.5, false), "Review needed");
+    assert.equal(formatLessonQuizTrackedState(0.9, true), "Passed");
+    assert.equal(
+      LESSON_QUIZ_FUNCTION_LABEL,
+      "Required quiz — needed for lesson mastery",
     );
   });
 });

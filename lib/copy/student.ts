@@ -223,6 +223,26 @@ export function formatQuizProgress(score: number | undefined, passed: boolean): 
   return "Check your understanding";
 }
 
+/**
+ * Function label for the per-lesson formative quiz on module detail cards.
+ * Required for lesson mastery in code; does not hard-block next-lesson URLs.
+ */
+export const LESSON_QUIZ_FUNCTION_LABEL =
+  "Required quiz — needed for lesson mastery" as const;
+
+/**
+ * Tracked quiz state for module lesson cards — only from real score/pass data.
+ * Omit calling this when you only want the function label.
+ */
+export function formatLessonQuizTrackedState(
+  score: number | undefined,
+  passed: boolean,
+): "Not started" | "Passed" | "Review needed" {
+  if (passed) return "Passed";
+  if (score != null) return "Review needed";
+  return "Not started";
+}
+
 export function formatBlockType(blockType: string): string {
   switch (blockType) {
     case "video":
