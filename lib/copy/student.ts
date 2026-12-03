@@ -4,6 +4,34 @@
  */
 import type { ProgressState } from "@/lib/types/domain";
 
+/**
+ * Human-readable study-time label for catalog cards.
+ * Hours for ≥60 minutes; minutes only below that. Never invents a duration.
+ */
+export function formatEstimatedStudyDuration(
+  minutes: number | null | undefined,
+): string {
+  if (minutes == null || !Number.isFinite(minutes) || minutes <= 0) {
+    return "Duration not set";
+  }
+  const wholeMinutes = Math.round(minutes);
+  if (wholeMinutes < 60) {
+    return `~${wholeMinutes} min`;
+  }
+  if (wholeMinutes === 60) {
+    return "~1 hour";
+  }
+  const hours = wholeMinutes / 60;
+  const rounded =
+    Math.abs(hours - Math.round(hours)) < 0.05
+      ? Math.round(hours)
+      : Math.round(hours * 10) / 10;
+  const label = Number.isInteger(rounded)
+    ? String(rounded)
+    : rounded.toFixed(1);
+  return `~${label} ${rounded === 1 ? "hour" : "hours"}`;
+}
+
 export function formatProgressState(state: ProgressState | string | undefined): string {
   switch (state) {
     case "not_started":
