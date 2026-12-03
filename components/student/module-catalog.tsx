@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  BOARD_RELEVANCE_FIELD_LABEL,
+  BOARD_RELEVANCE_LEGEND,
   formatEstimatedStudyDuration,
   formatProgressState,
   moduleActionLabel,
@@ -19,10 +21,10 @@ export type ModuleCatalogCard = {
   /** Sum of lesson estimatedMinutes; null when no data */
   estimatedMinutes: number | null;
   /**
-   * Study stage derived from existing learner-level inference / phase.
-   * Not a board exam difficulty score.
+   * Board relevance from existing LearnerLevel inference / overrides.
+   * Not curriculum year and not a difficulty score.
    */
-  studyStage: string;
+  boardRelevance: string;
   /**
    * Student-facing difficulty band when a real rating exists.
    * Omit from the card when null — do not invent placeholders.
@@ -34,6 +36,13 @@ export type ModuleCatalogCard = {
   isCoreClerkship?: boolean;
   /** Existing curriculum phaseKind — used for Years 1–2 / 3–4 findability */
   phaseKind?: "foundations" | "clerkship_core" | "advanced";
+  /** First module in each year band from catalog order (not an invented path). */
+  isRecommendedStart?: boolean;
+  /**
+   * TODO: When module prerequisite IDs exist in curriculum data, pass them here
+   * as links/tags. Do not invent sequencing until that data exists.
+   */
+  prerequisiteIds?: string[];
 };
 
 export function ModuleCatalog({
@@ -64,8 +73,17 @@ export function ModuleCatalog({
 
   const byTopic = groupByTopic(cards);
 
+  const legendId = "board-relevance-legend";
+
   return (
     <div className="space-y-10">
+      <p
+        id={legendId}
+        className="max-w-3xl text-sm leading-6 text-[var(--muted)]"
+        role="note"
+      >
+        {BOARD_RELEVANCE_LEGEND}
+      </p>
       {byTopic.map((group) => (
         <section
           key={group.topic}
@@ -88,6 +106,7 @@ export function ModuleCatalog({
                 mod.progressState === "completed" ||
                 mod.progressState === "mastered" ||
                 mod.percentComplete > 0;
+              const prereqs = mod.prerequisiteIds?.filter(Boolean) ?? [];
 
               return (
                 <li key={mod.id} className="min-w-0">
@@ -107,9 +126,16 @@ export function ModuleCatalog({
                         >
                           {mod.title}
                         </h3>
-                        <Badge className="shrink-0">
-                          {formatProgressState(mod.progressState)}
-                        </Badge>
+                        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                          {mod.isRecommendedStart ? (
+                            <Badge className="bg-[var(--surface-2)] text-[var(--brand-strong)]">
+                              Recommended starting point
+                            </Badge>
+                          ) : null}
+                          <Badge>
+                            {formatProgressState(mod.progressState)}
+                          </Badge>
+                        </div>
                       </div>
                       <p className="text-sm leading-6 text-[var(--muted)]">
                         {mod.objective}
@@ -134,14 +160,10 @@ export function ModuleCatalog({
                         </div>
                         <div className="flex flex-wrap gap-x-2 gap-y-1">
                           <dt className="font-medium text-[var(--foreground)]">
-                            Study stage
+                            {BOARD_RELEVANCE_FIELD_LABEL}
                           </dt>
-                          <dd>
-                            {mod.studyStage}
-                            <span className="text-[var(--muted)]">
-                              {" "}
-                              (not a board difficulty score)
-                            </span>
+                          <dd aria-describedby={legendId}>
+                            {mod.boardRelevance}
                           </dd>
                         </div>
                         {mod.difficultyLabel ? (
@@ -150,6 +172,24 @@ export function ModuleCatalog({
                               Difficulty
                             </dt>
                             <dd>{mod.difficultyLabel}</dd>
+                          </div>
+                        ) : null}
+                        {prereqs.length > 0 ? (
+                          <div className="flex flex-wrap gap-x-2 gap-y-1">
+                            <dt className="font-medium text-[var(--foreground)]">
+                              Prerequisites
+                            </dt>
+                            <dd className="relative z-20 flex flex-wrap gap-1.5">
+                              {prereqs.map((id) => (
+                                <Link
+                                  key={id}
+                                  href={`/modules/${id}`}
+                                  className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[var(--foreground)] underline-offset-2 hover:underline"
+                                >
+                                  {id}
+                                </Link>
+                              ))}
+                            </dd>
                           </div>
                         ) : null}
                       </dl>

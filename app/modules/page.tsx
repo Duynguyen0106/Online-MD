@@ -10,6 +10,7 @@ import {
 import { getPhases } from "@/lib/curriculum/accessors";
 import {
   formatDifficultyBand,
+  markRecommendedStartingPoints,
   moduleDescription,
 } from "@/lib/copy/student";
 import { readStudentState } from "@/lib/demo/store";
@@ -17,7 +18,8 @@ import { readStudentState } from "@/lib/demo/store";
 export default async function ModulesIndexPage() {
   const [phases, state] = await Promise.all([getPhases(), readStudentState()]);
 
-  const cards: ModuleCatalogCard[] = phases.flatMap((phase) =>
+  // Preserve curriculum phase → module order; recommended starts use that order only.
+  const unorderedCards: ModuleCatalogCard[] = phases.flatMap((phase) =>
     phase.modules.map((mod) => {
       const mp = state.moduleProgress[mod.id];
       const estimatedMinutes = mod.lessons.reduce(
@@ -53,16 +55,18 @@ export default async function ModulesIndexPage() {
         objective: moduleDescription(mod.id, mod.description),
         topicArea: phase.name,
         estimatedMinutes: estimatedMinutes > 0 ? estimatedMinutes : null,
-        studyStage: formatLearnerLevel(meta.learnerLevel),
+        boardRelevance: formatLearnerLevel(meta.learnerLevel),
         difficultyLabel,
         progressState: mp?.state,
         percentComplete: mp?.percentComplete ?? 0,
         lessonCount: mod.lessons.length,
         isCoreClerkship: mod.isCoreClerkship,
         phaseKind: phase.phaseKind,
+        // TODO: Wire prerequisiteIds when module prerequisite data exists in the curriculum.
       };
     }),
   );
+  const cards = markRecommendedStartingPoints(unorderedCards);
 
   return (
     <AppShell title="Curriculum modules" framing="preview">

@@ -97,6 +97,36 @@ export function moduleYearBand(card: {
   return "3-4";
 }
 
+/**
+ * Catalog field label for LearnerLevel values (PRECLINICAL / STEP_1 / …).
+ * Semantic: board-exam relevance tagging — not curriculum year and not a difficulty score.
+ */
+export const BOARD_RELEVANCE_FIELD_LABEL = "Board relevance" as const;
+
+/** Shown once above the catalog — do not repeat on every card. */
+export const BOARD_RELEVANCE_LEGEND =
+  "Board relevance reflects where a module typically sits relative to preclinical, Step 1, clerkship, and Step 2 study — not a difficulty score and not a curriculum year." as const;
+
+/**
+ * Mark the first module in each year band from existing catalog order.
+ * Does not invent a sequence beyond phase/module order already in the curriculum.
+ */
+export function markRecommendedStartingPoints<
+  T extends {
+    id: string;
+    phaseKind?: "foundations" | "clerkship_core" | "advanced";
+    isCoreClerkship?: boolean;
+  },
+>(cards: T[]): (T & { isRecommendedStart: boolean })[] {
+  const seen = new Set<"1-2" | "3-4">();
+  return cards.map((card) => {
+    const band = moduleYearBand(card);
+    const isRecommendedStart = !seen.has(band);
+    if (isRecommendedStart) seen.add(band);
+    return { ...card, isRecommendedStart };
+  });
+}
+
 export function slugifyTopic(value: string) {
   return value
     .toLowerCase()
