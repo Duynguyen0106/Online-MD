@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AppShell } from "@/components/shared/app-shell";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CurriculumTrustStrip } from "@/components/student/curriculum-trust-strip";
 import { DashboardCurriculum } from "@/components/student/dashboard-curriculum";
@@ -13,7 +12,6 @@ import {
   competencyModuleActivity,
   topCompetencyGaps,
 } from "@/lib/competency/aggregate";
-import { COMPETENCY_DOMAIN_LABELS } from "@/lib/competency/domains";
 import {
   resolveDashboardResumeTarget,
   formatLastAccessedDate,
@@ -163,20 +161,54 @@ export default async function DashboardPage() {
               No preview activity yet — start a lesson to begin tracking here.
             </p>
           )}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Badge
-              className={step1.unlocked ? "bg-emerald-50 text-emerald-800" : ""}
-            >
-              Step 1 question bank
-              {step1.unlocked ? " · Available" : ""}
-            </Badge>
-            <Badge
-              className={step2.unlocked ? "bg-emerald-50 text-emerald-800" : ""}
-            >
-              Step 2 CK question bank
-              {step2.unlocked ? " · Available" : ""}
-            </Badge>
-          </div>
+          <ul className="mt-4 flex list-none flex-col gap-2 p-0">
+            <li className="min-w-0">
+              <Link
+                href="/qbank"
+                className={`inline-flex min-h-11 w-full max-w-full items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 ${
+                  step1.unlocked
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
+                    : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-[var(--brand)]/40"
+                }`}
+              >
+                <span className="min-w-0 break-words text-left">
+                  Step 1 question bank
+                  {step1.unlocked ? " · Available" : " · Locked"}
+                </span>
+                <span aria-hidden="true" className="shrink-0">
+                  ›
+                </span>
+              </Link>
+              {!step1.unlocked && step1.reason ? (
+                <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+                  {step1.reason}
+                </p>
+              ) : null}
+            </li>
+            <li className="min-w-0">
+              <Link
+                href="/qbank"
+                className={`inline-flex min-h-11 w-full max-w-full items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 ${
+                  step2.unlocked
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
+                    : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-[var(--brand)]/40"
+                }`}
+              >
+                <span className="min-w-0 break-words text-left">
+                  Step 2 CK question bank
+                  {step2.unlocked ? " · Available" : " · Locked"}
+                </span>
+                <span aria-hidden="true" className="shrink-0">
+                  ›
+                </span>
+              </Link>
+              {!step2.unlocked && step2.reason ? (
+                <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+                  {step2.reason}
+                </p>
+              ) : null}
+            </li>
+          </ul>
           <aside
             aria-label="Study evidence disclaimer"
             className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs leading-5 text-[var(--muted)]"
@@ -202,26 +234,26 @@ export default async function DashboardPage() {
       </section>
 
       <section
-        aria-labelledby="jump-back-in-heading"
+        aria-labelledby="recently-opened-heading"
         className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
       >
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2
-            id="jump-back-in-heading"
+            id="recently-opened-heading"
             className="font-[family-name:var(--font-display)] text-lg"
           >
-            Jump back in
+            Recently opened
           </h2>
           <Link
             href="/competency"
-            className="text-xs text-[var(--brand-strong)] underline"
+            className="inline-flex min-h-11 items-center text-xs text-[var(--brand-strong)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
           >
             {STUDENT_COPY.competencyViewMap}
           </Link>
         </div>
         {gaps.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">
-            Complete a few lessons to see suggested focus areas.
+            Complete a few lessons to see recently opened modules here.
           </p>
         ) : (
           <ul className="space-y-3 text-sm">
@@ -240,9 +272,6 @@ export default async function DashboardPage() {
                   key={`${g.moduleId}-${g.domain}`}
                   className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3"
                 >
-                  <p className="text-xs text-[var(--muted)]">
-                    {COMPETENCY_DOMAIN_LABELS[g.domain]}
-                  </p>
                   <p className="font-medium text-[var(--foreground)]">
                     {g.moduleTitle}
                   </p>
@@ -252,7 +281,7 @@ export default async function DashboardPage() {
                   </p>
                   {g.nextHref ? (
                     <Link
-                      className="mt-2 inline-flex min-h-11 items-center text-sm text-[var(--brand-strong)] underline underline-offset-2"
+                      className="mt-2 inline-flex min-h-11 items-center text-sm text-[var(--brand-strong)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
                       href={g.nextHref}
                     >
                       {accessedIso
