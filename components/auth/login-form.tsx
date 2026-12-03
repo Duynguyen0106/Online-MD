@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { loginDemoStudent } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
+import { Field, FieldError } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import Link from "next/link";
 
 export function LoginForm() {
@@ -11,6 +14,7 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const router = useRouter();
+  const errorId = useId();
 
   return (
     <form
@@ -33,28 +37,42 @@ export function LoginForm() {
         });
       }}
     >
-      <h1 className="font-[family-name:var(--font-display)] text-2xl">Welcome back</h1>
+      <h1 className="font-[family-name:var(--font-display)] text-2xl">
+        Welcome back
+      </h1>
       <p className="text-sm text-[var(--muted)]">Continue where you left off.</p>
-      <label className="block text-sm">
-        <span className="mb-1 block text-[var(--muted)]">Email</span>
-        <input
-          className="h-10 w-full rounded-md border border-[var(--border)] px-3"
+      <Field>
+        <Label htmlFor="login-email">Email</Label>
+        <Input
+          id="login-email"
+          type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          autoComplete="username"
+          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={error ? errorId : undefined}
         />
-      </label>
+      </Field>
+      <p className="text-xs leading-5 text-[var(--muted)]">
+        Demo sign-in may use local practice accounts. See{" "}
+        <Link href="/privacy" className="underline">
+          Privacy
+        </Link>{" "}
+        and{" "}
+        <Link href="/terms" className="underline">
+          Terms
+        </Link>
+        .
+      </p>
       <Button disabled={pending} type="submit" className="w-full">
         Continue
       </Button>
-      {error ? <p className="text-sm text-[var(--danger)]">{error}</p> : null}
+      <FieldError id={errorId}>{error}</FieldError>
       <p className="text-xs text-[var(--muted)]">
-        Don’t have an account?{" "}
+        New here?{" "}
         <Link href="/signup" className="underline">
-          Create one
+          Create a student account
         </Link>
-      </p>
-      <p className="text-xs text-[var(--muted)]">
-        Faculty and administrator accounts require an invitation.
       </p>
     </form>
   );

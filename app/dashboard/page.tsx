@@ -2,12 +2,11 @@ import Link from "next/link";
 import { AppShell } from "@/components/shared/app-shell";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CurriculumOutline } from "@/components/student/curriculum-outline";
 import { ResetProgressButton } from "@/components/student/reset-progress-button";
 import {
   STUDENT_COPY,
-  formatProgressState,
   lessonActionLabel,
-  moduleDescription,
 } from "@/lib/copy/student";
 import {
   buildCompetencyMatrix,
@@ -160,40 +159,36 @@ export default async function DashboardPage() {
         </div>
       </section>
 
-      <div className="mt-10 space-y-10">
-        {phases.map((phase) => (
-          <section key={phase.id}>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl">{phase.name}</h2>
-            <p className="mb-4 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-              {phase.description}
-            </p>
-            <div className="grid gap-3 md:grid-cols-2">
-              {phase.modules.map((mod) => {
-                const mp = state.moduleProgress[mod.id];
-                return (
-                  <Link
-                    key={mod.id}
-                    href={`/modules/${mod.id}`}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition hover:-translate-y-0.5 hover:border-[var(--brand)]"
-                  >
-                    <div className="mb-2 flex items-center justify-between gap-2">
-                      <h3 className="font-medium">{mod.title}</h3>
-                      <Badge>{formatProgressState(mp?.state)}</Badge>
-                    </div>
-                    <p className="mb-3 text-sm text-[var(--muted)]">
-                      {moduleDescription(mod.id, mod.description)}
-                    </p>
-                    <ProgressBar value={mp?.percentComplete ?? 0} />
-                    <p className="mt-2 text-xs text-[var(--muted)]">
-                      {percent(mp?.percentComplete ?? 0)} complete
-                      {mod.isCoreClerkship ? " · clinical rotation" : ""}
-                    </p>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        ))}
+      <div className="mt-10">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl">
+            Your curriculum
+          </h2>
+          <Link
+            href="/modules"
+            className="text-sm text-[var(--brand-strong)] underline"
+          >
+            Browse all modules
+          </Link>
+        </div>
+        <CurriculumOutline
+          phases={phases.map((phase) => ({
+            id: phase.id,
+            name: phase.name,
+            description: phase.description,
+            modules: phase.modules.map((mod) => {
+              const mp = state.moduleProgress[mod.id];
+              return {
+                id: mod.id,
+                title: mod.title,
+                description: mod.description,
+                isCoreClerkship: mod.isCoreClerkship,
+                progressState: mp?.state,
+                percentComplete: mp?.percentComplete ?? 0,
+              };
+            }),
+          }))}
+        />
       </div>
     </AppShell>
   );

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getSessionUser } from "@/lib/demo/store";
 import { AppNav, type AppNavLink } from "@/components/shared/app-nav";
 import { RoleSwitcher } from "@/components/shared/role-switcher";
+import { SiteFooter } from "@/components/shared/site-footer";
+import { LEGAL_COPY } from "@/lib/copy/legal";
 
 const adminLinks: AppNavLink[] = [
   { href: "/admin/analytics", label: "Analytics" },
@@ -23,6 +25,7 @@ const facultyLinks: AppNavLink[] = [
 
 const studentLinks: AppNavLink[] = [
   { href: "/dashboard", label: "Dashboard", group: "Learn" },
+  { href: "/modules", label: "Modules", group: "Learn" },
   { href: "/competency", label: "Competency", group: "Learn" },
   { href: "/presentations", label: "Presentations", group: "Learn" },
   { href: "/flashcards", label: "Flashcards", group: "Practice" },
@@ -47,7 +50,7 @@ export async function AppShell({
         : studentLinks;
 
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <a href="#main-content" className="skip-to-content">
         Skip to content
       </a>
@@ -66,17 +69,31 @@ export async function AppShell({
             <span className="hidden text-xs text-[var(--muted)] sm:inline">
               {user.fullName} · {user.role}
             </span>
-            <RoleSwitcher currentUserId={user.id} />
-            <Link
-              href="/login"
-              className="hidden text-xs text-[var(--muted)] underline hover:text-[var(--foreground)] sm:inline"
-            >
-              Switch account
-            </Link>
+            <details className="relative">
+              <summary className="cursor-pointer list-none rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)] hover:text-[var(--foreground)]">
+                Demo
+              </summary>
+              <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm">
+                <p className="mb-2 text-[11px] leading-4 text-[var(--muted)]">
+                  {LEGAL_COPY.demoChromeNote}
+                </p>
+                <RoleSwitcher currentUserId={user.id} />
+                <Link
+                  href="/login"
+                  className="mt-2 block text-xs text-[var(--muted)] underline hover:text-[var(--foreground)]"
+                >
+                  Switch account
+                </Link>
+              </div>
+            </details>
           </div>
         </div>
       </header>
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8 outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none"
+      >
         {title ? (
           <h1 className="mb-6 font-[family-name:var(--font-display)] text-3xl tracking-tight">
             {title}
@@ -84,6 +101,7 @@ export async function AppShell({
         ) : null}
         {children}
       </main>
+      <SiteFooter />
     </div>
   );
 }
