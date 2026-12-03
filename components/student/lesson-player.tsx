@@ -79,7 +79,7 @@ export function LessonPlayer({
           Lesson sections
         </h2>
         <div className="mb-3 px-1">
-          <div className="mb-1 flex items-center justify-between text-[10px] text-[var(--muted)]">
+          <div className="mb-1 flex items-center justify-between text-xs text-[var(--muted)]">
             <span>
               {reviewedCount} of {blocks.length} reviewed
             </span>
@@ -102,7 +102,7 @@ export function LessonPlayer({
         <ul className="max-h-[50vh] space-y-1 overflow-y-auto lg:max-h-[calc(100vh-14rem)]">
           {lesson.concepts.map((concept) => (
             <li key={concept.id}>
-              <h3 className="px-2 pb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
+              <h3 className="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
                 {concept.title}
               </h3>
               <ul className="mb-2 space-y-1">
@@ -131,7 +131,7 @@ export function LessonPlayer({
                         />
                         <span className="min-w-0">
                           <span className="block break-words">{block.title}</span>
-                          <span className="text-[10px] text-[var(--muted)]">
+                          <span className="text-xs text-[var(--muted)]">
                             {formatBlockType(block.blockType)}
                             {viewed.has(block.id) ? " · reviewed" : ""}
                           </span>

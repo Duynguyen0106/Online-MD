@@ -31,7 +31,7 @@ export default function CasesIndexPage() {
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <h2 className="font-medium">{c.title}</h2>
                 {c.format === "progressive" ? (
-                  <span className="rounded-md border border-[var(--border)] px-2 py-0.5 text-[11px] uppercase tracking-wide text-[var(--muted)]">
+                  <span className="rounded-md border border-[var(--border)] px-2 py-0.5 text-xs uppercase tracking-wide text-[var(--muted)]">
                     Progressive
                   </span>
                 ) : null}
