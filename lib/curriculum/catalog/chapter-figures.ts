@@ -1474,6 +1474,42 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
       <text x="40" y="210" font-family="Georgia, serif" font-size="12" fill="${muted}">Aspirin early unless contraindicated · Don't delay reperfusion for troponin</text>
     `, "ACS clinical pathway"),
   },
+  {
+    id: "hf-admission-profiles",
+    title: "Acute HF — congestion vs low-output",
+    caption: "Separate congestion (wet) from hypoperfusion (cold) before choosing diuresis, vasodilators, or escalation thinking — educational profiles, not a protocol.",
+    test: /heart failure admission|congestion vs low-output|iv loop diuretic|guideline-directed medical therapy restart|discharge criteria and follow-up/i,
+    titleTest: /heart failure admission|acute heart failure/i,
+    categories: /internal|clinical|pathophysiol|cardiovascular/i,
+    svg: svgShell(640, 260, `
+      ${title("Acute HF — sort the profile")}
+      ${box(40, 70, 130, 55, "Warm\n& wet", soft)}
+      ${box(190, 70, 130, 55, "Cold\n& wet", "#f3e8df")}
+      ${box(340, 70, 130, 55, "Warm\n& dry", soft)}
+      ${box(490, 70, 120, 55, "Cold\n& dry", "#f3e8df")}
+      <text x="40" y="170" font-family="Georgia, serif" font-size="12" fill="${muted}">Congestion → decongest · Hypoperfusion → rethink support · Then restart GDMT when stable</text>
+      <text x="40" y="195" font-family="Georgia, serif" font-size="12" fill="${muted}">Reassess urine output, oxygenation, perfusion, and renal trend — do not stack therapies blindly</text>
+    `, "Acute heart failure admission profiles"),
+  },
+  {
+    id: "syncope-triage",
+    title: "Syncope category triage",
+    caption: "Sort reflex, orthostatic, and cardiac syncope; red flags force a cardiac-first path — educational framing only.",
+    test: /syncope risk|reflex.*orthostatic|cardiac syncope|syncope physiology/i,
+    titleTest: /syncope/i,
+    categories: /internal|clinical|pathophysiol|cardiovascular|neuro/i,
+    svg: svgShell(640, 250, `
+      ${title("Syncope — category then red flags")}
+      ${box(30, 75, 140, 55, "History +\nECG", "#f3e8df")}
+      ${arrow(170, 100, 210, 100)}
+      ${box(210, 55, 120, 40, "Reflex", soft)}
+      ${box(210, 105, 120, 40, "Orthostatic", soft)}
+      ${box(210, 155, 120, 40, "Cardiac", soft)}
+      ${arrow(330, 75, 380, 75)}
+      ${box(380, 55, 220, 55, "Red flags →\ncardiac-first path", "#f3e8df")}
+      <text x="30" y="230" font-family="Georgia, serif" font-size="12" fill="${muted}">Exertional/supine events, abnormal ECG, structural heart disease, family sudden death</text>
+    `, "Syncope category triage"),
+  },
 ];
 
 function topicBlob(topic: CatalogTopic): string {

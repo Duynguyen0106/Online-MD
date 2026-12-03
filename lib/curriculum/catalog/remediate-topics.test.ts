@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { FOUR_YEAR_TOPICS } from "@/lib/curriculum/catalog/topics-generated";
 import {
   CELL_MOL_REHOME_KEYS,
+  CV_AUDIT_PATHWAY_KEYS,
   remediateCatalogTopics,
   remediateQuizChoices,
 } from "@/lib/curriculum/catalog/remediate-topics";
@@ -121,5 +122,75 @@ describe("cell-mol catalog remediation", () => {
     }
     const cv = phases.flatMap((p) => p.modules).find((m) => m.id === "mod-cv");
     assert.ok(cv?.lessons.some((l) => l.title === "Cardiac Pathology High-Yield"));
+  });
+});
+
+describe("cardiovascular catalog remediation", () => {
+  it("caps y2-cv placeholder 300-minute stamps at 60", () => {
+    const remediated = remediateCatalogTopics(FOUR_YEAR_TOPICS);
+    const cv = remediated.filter((t) => t.key.startsWith("y2-cv-"));
+    assert.ok(cv.length >= 20);
+    assert.ok(cv.every((t) => t.estimatedMinutes <= 60));
+  });
+
+  it("clears absurd distractors on CV foundations and pathway companions", () => {
+    const remediated = remediateCatalogTopics(FOUR_YEAR_TOPICS);
+    const keys = [
+      "y2-cv-revascular",
+      "y3-im-vte-ward",
+      "y4-im-icu-shock",
+      ...CV_AUDIT_PATHWAY_KEYS,
+    ];
+    for (const key of keys) {
+      const t = remediated.find((x) => x.key === key);
+      assert.ok(t, key);
+      const wrong = t.quizChoices.filter((_, i) => i !== t.quizCorrect);
+      assert.equal(
+        wrong.filter((c) => ABSURD.test(c)).length,
+        0,
+        `absurd remains on ${key}`,
+      );
+    }
+  });
+
+  it("surfaces see-also links across ACS / HF / shock / syncope / VTE pathways", () => {
+    const remediated = remediateCatalogTopics(FOUR_YEAR_TOPICS);
+    for (const key of [
+      "y2-cv-acs-path",
+      "y2-cv-hf-mechanisms",
+      "y2-cv-shock-micro",
+      "y2-cv-syncope-phys",
+      "y2-cv-venous",
+      "y3-im-acs-ed",
+      "y3-im-hf-admit",
+      "y3-im-syncope",
+      "y3-im-vte-ward",
+      "y4-im-icu-shock",
+    ]) {
+      const topic = remediated.find((t) => t.key === key);
+      assert.ok(topic, key);
+      const synth = buildChapterSynthesis(topic);
+      assert.match(synth, /See also/, key);
+    }
+  });
+
+  it("attaches teaching figures for HF admission and syncope pathway topics", () => {
+    const remediated = remediateCatalogTopics(FOUR_YEAR_TOPICS);
+    for (const key of ["y3-im-hf-admit", "y3-im-syncope", "y2-cv-syncope-phys"]) {
+      const topic = remediated.find((t) => t.key === key);
+      assert.ok(topic, key);
+      assert.ok(figuresForTopic(topic).length >= 1, `no figure for ${key}`);
+    }
+  });
+
+  it("runtime mod-cv hosts remapped pathology and honest catalog minutes", async () => {
+    const phases = await getPhases();
+    const cv = phases.flatMap((p) => p.modules).find((m) => m.id === "mod-cv");
+    assert.ok(cv);
+    assert.ok(cv.lessons.some((l) => l.title === "Cardiac Pathology High-Yield"));
+    assert.ok(cv.lessons.some((l) => l.title === "Blood Vessel Pathology"));
+    const longCatalog = cv.lessons.filter((l) => l.id.startsWith("les-cat-y2-cv-"));
+    assert.ok(longCatalog.length >= 20);
+    assert.ok(longCatalog.every((l) => (l.estimatedMinutes ?? 0) <= 60));
   });
 });

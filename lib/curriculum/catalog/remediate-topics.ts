@@ -31,6 +31,30 @@ const CELL_MOL_REHOME: Record<string, string> = {
 /** Default first-pass block when catalog stamped 300 min without a real estimate. */
 const HONEST_DEFAULT_MINUTES = 60;
 
+/**
+ * CV foundations catalog topics (`y2-cv-*`) plus linked IM pathway companions
+ * from the Cardiovascular System content audit (mod-cv + ACS/HF/shock/syncope/VTE).
+ */
+const CV_PATHWAY_KEYS = new Set([
+  "y3-im-acs-ed",
+  "y3-im-hf-admit",
+  "y3-im-vte-ward",
+  "y3-im-pe-workup",
+  "y3-im-syncope",
+  "y4-im-acs-icu",
+  "y4-im-icu-shock",
+  "y4-im-shock-types",
+  "y4-im-septic-shock",
+]);
+
+function isCvFoundationsCatalog(topic: CatalogTopic): boolean {
+  return topic.key.startsWith("y2-cv-");
+}
+
+function isCvAuditScope(topic: CatalogTopic): boolean {
+  return isCvFoundationsCatalog(topic) || CV_PATHWAY_KEYS.has(topic.key);
+}
+
 function clip(text: string, max = 110): string {
   const t = text.replace(/\s+/g, " ").trim();
   if (t.length <= max) return t;
@@ -186,18 +210,20 @@ export function enrichFlashcardText(topic: CatalogTopic): CatalogTopic {
 export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
   let next: CatalogTopic = { ...topic };
   const wasCellMol = topic.moduleId === "mod-cell-mol";
+  const cvFoundations = isCvFoundationsCatalog(topic);
+  const cvScope = isCvAuditScope(topic);
 
   const rehome = CELL_MOL_REHOME[topic.key];
   if (rehome) {
     next = { ...next, moduleId: rehome };
   }
 
-  // Honest default study block for former/current cell-mol catalog stamps only.
-  if (wasCellMol && next.estimatedMinutes >= 300) {
+  // Honest default study block for placeholder multi-hour catalog stamps.
+  if ((wasCellMol || cvFoundations) && next.estimatedMinutes >= 300) {
     next = { ...next, estimatedMinutes: HONEST_DEFAULT_MINUTES };
   }
 
-  if (wasCellMol) {
+  if (wasCellMol || cvScope) {
     next = { ...next, quizChoices: remediateQuizChoices(next) };
     next = rotateQuizCorrect(next);
     next = enrichFlashcardText(next);
@@ -205,6 +231,9 @@ export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
 
   return next;
 }
+
+/** Keys included in the Cardiovascular content-audit remediation pass. */
+export const CV_AUDIT_PATHWAY_KEYS = [...CV_PATHWAY_KEYS];
 
 /** Apply remediations before catalog lessons/quizzes are built. */
 export function remediateCatalogTopics(

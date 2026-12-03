@@ -1,10 +1,10 @@
 # Medical Review Required
 
-**Date:** 2026-09-28 · **Refresh note:** 2026-10-27  
+**Date:** 2026-09-28 · **Refresh notes:** 2026-10-27 · **2026-12-03 (CV system audit)**  
 **Rule:** Do not invent corrections. Flag uncertain statements for a qualified physician/medical educator.  
 **Statuses used after remediation:** items remain `NEEDS_REVIEW` / `MEDICAL_REVIEW` until a human approves.
 
-**Agent remediations (not medical approval):** tamponade preload wording softened; sepsis lesson retitled toward recognition/reassessment; duplicate `case-cv-1` ID fixed (`case-cv-2` warm shock); exact-title collisions cleared; vague module blurbs rewritten; Sources/`REFERENCE_REVIEW_REQUIRED` footers added; quiz distractor + guideline disclaimers appended; high-yield cases expanded to 4 reasoning stages; PH lesson metadata escalated to `MEDICAL_REVIEW`. Confirm or revise below.
+**Agent remediations (not medical approval):** tamponade preload wording softened; sepsis lesson retitled toward recognition/reassessment; duplicate `case-cv-1` ID fixed (`case-cv-2` warm shock); exact-title collisions cleared; vague module blurbs rewritten; Sources/`REFERENCE_REVIEW_REQUIRED` footers added; quiz distractor + guideline disclaimers appended; high-yield cases expanded to 4 reasoning stages; PH lesson metadata escalated to `MEDICAL_REVIEW`. **2026-12-03 CV audit:** honest 60-min stamps on `y2-cv-*`; absurd distractors rebuilt on revascular / VTE / ICU-shock quizzes; see-also + HF/syncope figures; HFmrEF label in enrichment; `case-cv-3` tamponade case from `les-cv-8` framing only. Confirm or revise below.
 
 ---
 
@@ -12,7 +12,7 @@
 
 | File | Lesson | Statement / issue | Why it needs review | Suggested source type | Priority |
 | --- | --- | --- | --- | --- | --- |
-| `lib/curriculum/expansions-wave7.ts` | `les-cv-8` Cardiac Tamponade Physiology | Summary previously used “kills preload” (softened; confirm diastolic-filling framing) | Physiologically imprecise; risks wrong mental model of obstructive shock | Standard physiology / critical care text; ESC/AHA pericardial disease statements | HIGH |
+| `lib/curriculum/expansions-wave7.ts` (+ `case-cv-3` in `expansions-depth.ts`) | `les-cv-8` Cardiac Tamponade Physiology | Summary previously used “kills preload” (softened; confirm diastolic-filling framing). New obstructive-shock case mirrors that framing only — confirm before teaching. | Physiologically imprecise if wrong; risks wrong mental model of obstructive shock | Standard physiology / critical care text; ESC/AHA pericardial disease statements | HIGH |
 | `lib/curriculum/catalog/topics-generated.ts` | `les-cat-y2-cv-pulmonary-htn` Pulmonary Hypertension Groups | Hemodynamic definition of PH (chapter already says verify before teaching numbers; metadata now `MEDICAL_REVIEW`) | Thresholds have changed historically; obsolete mPAP cutoffs must not be taught as current without labeling | ESC/ERS pulmonary hypertension guidelines (current edition) | HIGH |
 | `lib/curriculum/catalog/topics-generated.ts` | `les-cat-y3-im-sepsis-hour1` (title now *Sepsis Recognition, Early Care, and Reassessment*) | Former Hour-1 checklist framing (retitled; confirm educational intent) | Hour-1 language can be read as inflexible universal checklist | SSC / sepsis consensus; teach recognition, cultures when appropriate, timely antimicrobials, source control, reassessment | HIGH |
 | `lib/curriculum/seed.ts` + IM catalog | ACS management pathways | Antiplatelet, anticoagulation, reperfusion strategy | Rapidly evolving, guideline-defined | AHA/ACC ACS guidelines; institutional pathways | HIGH |

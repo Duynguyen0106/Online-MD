@@ -162,7 +162,7 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
       subject: "Physiology",
       reviewStatus: "NEEDS_REVIEW",
       guidelineSensitive: false,
-      version: 2,
+      version: 3,
       versionHistory: [
         {
           version: 1,
@@ -176,6 +176,13 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
           changedBy: "curriculum-audit",
           reason:
             "Replaced imprecise 'kills preload' language with diastolic filling physiology",
+        },
+        {
+          version: 3,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason:
+            "Linked obstructive-shock case (case-cv-3) and pericardial see-also companions; still needs human confirmation of framing",
         },
       ],
       references: [
@@ -209,13 +216,20 @@ export const LESSON_META_OVERRIDES: Record<string, Partial<LessonContentMeta>> =
       system: "Cardiovascular",
       reviewStatus: "NEEDS_REVIEW",
       guidelineSensitive: true,
-      version: 1,
+      version: 2,
       versionHistory: [
         {
           version: 1,
           date: "2026-09-28",
           changedBy: "curriculum-audit",
           reason: "HFrEF/HFpEF mechanism companion to foundational HF therapy",
+        },
+        {
+          version: 2,
+          date: "2026-12-03",
+          changedBy: "cv-content-audit",
+          reason:
+            "HFmrEF phenotype label surfaced in enrichment; GDMT details remain medical-gate",
         },
       ],
       references: [
