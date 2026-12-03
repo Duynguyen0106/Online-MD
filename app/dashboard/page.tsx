@@ -4,10 +4,7 @@ import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CurriculumOutline } from "@/components/student/curriculum-outline";
 import { ResetProgressButton } from "@/components/student/reset-progress-button";
-import {
-  STUDENT_COPY,
-  lessonActionLabel,
-} from "@/lib/copy/student";
+import { STUDENT_COPY } from "@/lib/copy/student";
 import {
   buildCompetencyMatrix,
   competencyModuleActivity,
@@ -15,9 +12,13 @@ import {
 } from "@/lib/competency/aggregate";
 import { COMPETENCY_DOMAIN_LABELS } from "@/lib/competency/domains";
 import {
+  resolveDashboardResumeTarget,
+  formatLastAccessedDate,
+  lessonActivityIso,
+} from "@/lib/curriculum/dashboard-resume";
+import {
   getAllLessons,
   getAllModules,
-  getNextLesson,
   getPhases,
 } from "@/lib/curriculum/accessors";
 import { readStudentState } from "@/lib/demo/store";
@@ -29,13 +30,7 @@ import { percent } from "@/lib/utils";
 
 export default async function DashboardPage() {
   const state = await readStudentState();
-  const masteredLessons = new Set(
-    Object.values(state.lessonProgress)
-      .filter((p) => p.state === "mastered")
-      .map((p) => p.lessonId),
-  );
   const lessons = await getAllLessons();
-  const next = getNextLesson(lessons, masteredLessons);
   const phases = await getPhases();
   const modules = await getAllModules();
   const completedModules = modules.filter(
@@ -43,43 +38,64 @@ export default async function DashboardPage() {
   ).length;
   const step1 = await canAccessStep1Qbank(state);
   const step2 = await canAccessStep2CkQbank(state);
-  const nextProgress = next ? state.lessonProgress[next.id] : undefined;
-  const nextSummary =
-    next?.concepts[0]?.summary ?? STUDENT_COPY.continueSupporting;
+  const resume = resolveDashboardResumeTarget(lessons, modules, phases, state);
   const competencyRows = await buildCompetencyMatrix(state);
   const activity = await competencyModuleActivity(state);
   const gaps = topCompetencyGaps(competencyRows, 3, {
     moduleActivityMs: activity,
   });
+  const lessonById = new Map(lessons.map((l) => [l.id, l]));
+
+  const primaryLabel =
+    resume?.mode === "resume"
+      ? `Resume: ${resume.lesson.title}`
+      : resume
+        ? "Start Lesson 1"
+        : STUDENT_COPY.practiceQuestions;
+  const primaryHref = resume?.href ?? "/qbank";
+  const primarySecondary =
+    resume?.mode === "resume"
+      ? [
+          resume.moduleTitle,
+          resume.lastAccessedAt
+            ? `Last opened ${formatLastAccessedDate(resume.lastAccessedAt)}`
+            : null,
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      : resume
+        ? resume.moduleTitle
+        : STUDENT_COPY.curriculumComplete;
 
   return (
     <AppShell title="Your learning dashboard">
       <p className="-mt-4 mb-6 text-[var(--muted)]">
         Keep going from where you left off.
       </p>
-      <div className="mb-4 flex justify-end">
-        <ResetProgressButton />
-      </div>
+
+      {/* Above the fold: exactly one primary CTA */}
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <section className="animate-fade-up rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-          <p className="text-sm text-[var(--muted)]">{STUDENT_COPY.continueLearning}</p>
-          <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl">
-            {next ? next.title : "Curriculum complete"}
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-            {next ? nextSummary : STUDENT_COPY.curriculumComplete}
+        <section
+          aria-labelledby="continue-learning-heading"
+          className="animate-fade-up rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
+        >
+          <p className="text-sm text-[var(--muted)]">
+            {STUDENT_COPY.continueLearning}
           </p>
-          {next ? (
-            <Button asChild className="mt-5">
-              <Link href={`/lessons/${next.id}`}>
-                {lessonActionLabel(nextProgress?.state)}
-              </Link>
-            </Button>
-          ) : (
-            <Button asChild className="mt-5">
-              <Link href="/qbank">{STUDENT_COPY.practiceQuestions}</Link>
-            </Button>
-          )}
+          <h2
+            id="continue-learning-heading"
+            className="mt-1 font-[family-name:var(--font-display)] text-2xl"
+          >
+            {resume ? resume.lesson.title : "Curriculum complete"}
+          </h2>
+          {primarySecondary ? (
+            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+              {primarySecondary}
+            </p>
+          ) : null}
+          <Button asChild className="mt-5 min-h-11">
+            <Link href={primaryHref}>{primaryLabel}</Link>
+          </Button>
         </section>
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <p className="text-sm text-[var(--muted)]">Your progress</p>
@@ -88,17 +104,24 @@ export default async function DashboardPage() {
           </p>
           <p className="text-sm text-[var(--muted)]">modules completed</p>
           <div className="mt-4">
-            <ProgressBar value={modules.length ? completedModules / modules.length : 0} />
+            <ProgressBar
+              value={modules.length ? completedModules / modules.length : 0}
+            />
           </div>
           <p className="mt-2 text-xs text-[var(--muted)]">
-            {percent(modules.length ? completedModules / modules.length : 0)} complete
+            {percent(modules.length ? completedModules / modules.length : 0)}{" "}
+            complete
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Badge className={step1.unlocked ? "bg-emerald-50 text-emerald-800" : ""}>
+            <Badge
+              className={step1.unlocked ? "bg-emerald-50 text-emerald-800" : ""}
+            >
               Step 1 question bank
               {step1.unlocked ? " · Available" : ""}
             </Badge>
-            <Badge className={step2.unlocked ? "bg-emerald-50 text-emerald-800" : ""}>
+            <Badge
+              className={step2.unlocked ? "bg-emerald-50 text-emerald-800" : ""}
+            >
               Step 2 CK question bank
               {step2.unlocked ? " · Available" : ""}
             </Badge>
@@ -106,57 +129,90 @@ export default async function DashboardPage() {
         </section>
       </div>
 
-      <section className="mt-6 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <h2 className="font-[family-name:var(--font-display)] text-lg">
-              {STUDENT_COPY.competencyWidgetTitle}
-            </h2>
-            <Link
-              href="/competency"
-              className="text-xs text-[var(--brand-strong)] underline"
-            >
-              {STUDENT_COPY.competencyViewMap}
-            </Link>
-          </div>
-          <p className="mb-3 text-xs text-[var(--muted)]">
-            {STUDENT_COPY.competencyDisclaimer}
+      {/* Below the fold */}
+      <section className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <h2 className="font-[family-name:var(--font-display)] text-lg">
+          {STUDENT_COPY.presentationsTitle}
+        </h2>
+        <p className="mb-4 mt-2 text-sm leading-6 text-[var(--muted)]">
+          Jump into clerkship reasoning by clinical presentation — chest pain,
+          shock, AKI, and more — using lessons and cases already in the
+          curriculum.
+        </p>
+        <Button asChild variant="secondary" size="sm" className="min-h-11">
+          <Link href="/presentations">Browse presentations</Link>
+        </Button>
+      </section>
+
+      <section
+        aria-labelledby="jump-back-in-heading"
+        className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+      >
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <h2
+            id="jump-back-in-heading"
+            className="font-[family-name:var(--font-display)] text-lg"
+          >
+            Jump back in
+          </h2>
+          <Link
+            href="/competency"
+            className="text-xs text-[var(--brand-strong)] underline"
+          >
+            {STUDENT_COPY.competencyViewMap}
+          </Link>
+        </div>
+        <p className="mb-3 text-xs text-[var(--muted)]">
+          {STUDENT_COPY.competencyDisclaimer}
+        </p>
+        {gaps.length === 0 ? (
+          <p className="text-sm text-[var(--muted)]">
+            Complete a few lessons to see suggested focus areas.
           </p>
-          {gaps.length === 0 ? (
-            <p className="text-sm text-[var(--muted)]">
-              Complete a few lessons to see suggested focus areas.
-            </p>
-          ) : (
-            <ul className="space-y-2 text-sm">
-              {gaps.map((g) => (
-                <li key={`${g.moduleId}-${g.domain}`} className="flex flex-wrap gap-2">
-                  <Badge>{COMPETENCY_DOMAIN_LABELS[g.domain]}</Badge>
-                  <span>{g.moduleTitle}</span>
+        ) : (
+          <ul className="space-y-3 text-sm">
+            {gaps.map((g) => {
+              const lesson = g.nextLessonId
+                ? lessonById.get(g.nextLessonId)
+                : undefined;
+              const accessedIso = g.nextLessonId
+                ? lessonActivityIso(state, g.nextLessonId)
+                : null;
+              const accessedLabel = accessedIso
+                ? formatLastAccessedDate(accessedIso)
+                : null;
+              return (
+                <li
+                  key={`${g.moduleId}-${g.domain}`}
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3"
+                >
+                  <p className="text-xs text-[var(--muted)]">
+                    {COMPETENCY_DOMAIN_LABELS[g.domain]}
+                  </p>
+                  <p className="font-medium text-[var(--foreground)]">
+                    {g.moduleTitle}
+                  </p>
+                  <p className="text-[var(--muted)]">
+                    {lesson?.title ?? "Open module"}
+                    {accessedLabel ? ` · Last opened ${accessedLabel}` : ""}
+                  </p>
                   {g.nextHref ? (
                     <Link
-                      className="text-[var(--brand-strong)] underline"
+                      className="mt-2 inline-flex min-h-11 items-center text-sm text-[var(--brand-strong)] underline underline-offset-2"
                       href={g.nextHref}
                     >
-                      {g.nextKind === "quiz" ? "Continue quiz" : "Continue"}
+                      {accessedIso
+                        ? g.nextKind === "quiz"
+                          ? `Resume quiz: ${lesson?.title ?? g.moduleTitle}`
+                          : `Resume: ${lesson?.title ?? g.moduleTitle}`
+                        : `Open: ${lesson?.title ?? g.moduleTitle}`}
                     </Link>
                   ) : null}
                 </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <h2 className="mb-2 font-[family-name:var(--font-display)] text-lg">
-            {STUDENT_COPY.presentationsTitle}
-          </h2>
-          <p className="mb-4 text-sm leading-6 text-[var(--muted)]">
-            Jump into clerkship reasoning by clinical presentation — chest pain,
-            shock, AKI, and more — using lessons and cases already in the curriculum.
-          </p>
-          <Button asChild variant="secondary" size="sm">
-            <Link href="/presentations">Browse presentations</Link>
-          </Button>
-        </div>
+              );
+            })}
+          </ul>
+        )}
       </section>
 
       <div className="mt-10">
@@ -189,6 +245,10 @@ export default async function DashboardPage() {
             }),
           }))}
         />
+      </div>
+
+      <div className="mt-8 flex justify-end">
+        <ResetProgressButton />
       </div>
     </AppShell>
   );
