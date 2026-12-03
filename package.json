@@ -4,15 +4,20 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test lib/spaced-repetition/supermemo2.test.ts lib/mastery/gates.test.ts lib/curriculum/seed-chapter-enhance.test.ts lib/competency/domains.test.ts lib/competency/aggregate.test.ts lib/copy/sanitize-student-content.test.ts lib/curriculum/clinical-cases-unique.test.ts lib/curriculum/cases/acute-mesenteric-ischemia.test.ts",
     "mastery": "tsx scripts/mastery-path.ts",
     "hours": "tsx scripts/hour-budget.ts",
-    "audit:medical": "tsx scripts/medical-content-audit.ts"
+    "audit:medical": "tsx scripts/medical-content-audit.ts",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "@radix-ui/react-accordion": "^1.2.20",
     "@radix-ui/react-avatar": "^1.2.6",
     "@radix-ui/react-dialog": "^1.1.23",
@@ -31,7 +36,7 @@
     "date-fns": "^4.4.0",
     "lucide-react": "^1.47.0",
     "nanoid": "^6.0.1",
-    "next": "15.5.25",
+    "next": "^15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-markdown": "^10.1.0",
@@ -47,9 +52,10 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.25",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.170.0"
   }
 }
