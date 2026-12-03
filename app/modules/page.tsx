@@ -1,8 +1,6 @@
 import { AppShell } from "@/components/shared/app-shell";
-import {
-  ModuleCatalog,
-  type ModuleCatalogCard,
-} from "@/components/student/module-catalog";
+import { ModuleCatalogBrowser } from "@/components/student/module-catalog-browser";
+import type { ModuleCatalogCard } from "@/components/student/module-catalog";
 import {
   buildLessonMeta,
   formatLearnerLevel,
@@ -59,6 +57,7 @@ export default async function ModulesIndexPage() {
         percentComplete: mp?.percentComplete ?? 0,
         lessonCount: mod.lessons.length,
         isCoreClerkship: mod.isCoreClerkship,
+        phaseKind: phase.phaseKind,
       };
     }),
   );
@@ -77,7 +76,7 @@ export default async function ModulesIndexPage() {
         </code>{" "}
         are supported.
       </p>
-      <ModuleCatalog cards={cards} />
+      <ModuleCatalogBrowser cards={cards} />
     </AppShell>
   );
 }

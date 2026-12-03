@@ -5,6 +5,7 @@ import {
   formatEstimatedStudyDuration,
   formatProgressState,
   moduleActionLabel,
+  slugifyTopic,
 } from "@/lib/copy/student";
 import { percent } from "@/lib/utils";
 
@@ -31,6 +32,8 @@ export type ModuleCatalogCard = {
   percentComplete: number;
   lessonCount: number;
   isCoreClerkship?: boolean;
+  /** Existing curriculum phaseKind — used for Years 1–2 / 3–4 findability */
+  phaseKind?: "foundations" | "clerkship_core" | "advanced";
 };
 
 export function ModuleCatalog({
@@ -64,9 +67,13 @@ export function ModuleCatalog({
   return (
     <div className="space-y-10">
       {byTopic.map((group) => (
-        <section key={group.topic} aria-labelledby={`topic-${slugify(group.topic)}`}>
+        <section
+          key={group.topic}
+          id={`topic-${slugifyTopic(group.topic)}`}
+          aria-labelledby={`topic-heading-${slugifyTopic(group.topic)}`}
+        >
           <h2
-            id={`topic-${slugify(group.topic)}`}
+            id={`topic-heading-${slugifyTopic(group.topic)}`}
             className="font-[family-name:var(--font-display)] text-2xl"
           >
             {group.topic}
@@ -202,6 +209,3 @@ function groupByTopic(cards: ModuleCatalogCard[]) {
   return order.map((topic) => ({ topic, cards: map.get(topic)! }));
 }
 
-function slugify(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
