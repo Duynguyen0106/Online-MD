@@ -9,11 +9,15 @@ import type { CatalogTopic } from "@/lib/curriculum/catalog/types";
 
 /** Catalog boilerplate distractors — not board-quality near-misses. */
 const ABSURD_DISTRACTOR =
-  /no clinical correlation exists|regulation never occurs|only surgical therapy is relevant|only surgical removal is ever relevant|it occurs only (in vitro|extracellularly)|it has no (physiologic )?regulation|it is irrelevant to neoplasia|it occurs only extracellularly without cells|it has no regulatory inputs|it is clinically irrelevant|feedback loops never participate|feedback regulation never applies|the findings are unrelated to the stated mechanism|findings are unrelated to the stated mechanism/i;
+  /no clinical correlation exists|regulation never occurs|only surgical therapy is relevant|only surgical removal is ever relevant|it occurs only (in vitro|extracellularly)|it has no (physiologic )?regulation|it is irrelevant to neoplasia|it occurs only extracellularly without cells|it has no regulatory inputs|it is clinically irrelevant|it lacks clinical relevance|no regulatory feedback exists|it occurs only after age \d+|feedback loops never participate|feedback regulation never applies|the findings are unrelated to the stated mechanism|findings are unrelated to the stated mechanism/i;
 
 /** Prior remediation templates — still not board-quality near-misses. */
 const TEMPLATE_DISTRACTOR =
   /primarily explained only by:|occurs independently of |contradicts the control-point taught/i;
+
+/** Weak near-miss fallbacks from earlier remediation passes — rebuild. */
+const WEAK_NEAR_MISS =
+  /is offered as the primary explanation for this stem|Neighboring control only:|A look-alike control from .{1,80} — not the keyed mechanism/i;
 
 /** Organ / sister-module topics wrongly parked under mod-cell-mol. */
 const CELL_MOL_REHOME: Record<string, string> = {
@@ -71,6 +75,28 @@ function stableSlot(key: string): 0 | 1 | 2 | 3 {
   return ((h >>> 0) % 4) as 0 | 1 | 2 | 3;
 }
 
+function pointOverlapsCorrect(point: string, correct: string): boolean {
+  const pt = point.toLowerCase();
+  const ct = correct.toLowerCase();
+  if (ct.includes(pt.slice(0, Math.min(20, pt.length)))) return true;
+  const pointTokens = pt.split(/[^a-z0-9µμ]+/).filter((t) => t.length > 3);
+  const correctTokens = ct.split(/[^a-z0-9µμ]+/).filter((t) => t.length > 3);
+  if (pointTokens[0] && pointTokens[0] === correctTokens[0]) return true;
+  return pointTokens.filter((t) => ct.includes(t)).length >= 2;
+}
+
+function thirdPersonVerb(verb: string, subject: string): string {
+  const v = verb.trim();
+  const last = subject.trim().split(/\s+/).pop() || "";
+  const pluralish = /s$/i.test(last) && !/sis$/i.test(last);
+  if (/^(is|are)$/i.test(v)) return pluralish ? "are" : "is";
+  if (/^depends? on$/i.test(v)) return pluralish ? "depend on" : "depends on";
+  if (/^begins with$/i.test(v)) return pluralish ? "begin with" : "begins with";
+  if (/ on$/i.test(v)) return v;
+  if (/s$/i.test(v)) return pluralish ? v.replace(/s$/i, "") : v;
+  return pluralish ? v : `${v}s`;
+}
+
 /**
  * Build a near-miss by grafting a neighboring teaching point into the
  * correct answer's predicate — grounded entirely in topic text.
@@ -78,18 +104,17 @@ function stableSlot(key: string): 0 | 1 | 2 | 3 {
 function nearMissFromPoint(point: string, correct: string): string {
   const subject = clip(point, 72);
   const pred = correct.match(
-    /\b(underlie[s]?|explain[s]?|cause[s]?|require[s]?|direct[s]?|activate[s]?|release[s]?|impair[s]?|dominate[s]?|indicate[s]?|predict[s]?|show[s]?|facilitate[s]?|depend[s]? on|forms?|needs?|is|are)\b(.+)$/i,
+    /\b(underlie[s]?|explain[s]?|cause[s]?|require[s]?|direct[s]?|activate[s]?|release[s]?|impair[s]?|dominate[s]?|indicate[s]?|predict[s]?|show[s]?|facilitate[s]?|depend[s]? on|equals|supplies|produces|features|begins with|creates|forms?|needs?|is|are)\b(.+)$/i,
   );
-  if (pred && pred[2] && pred[2].trim().length > 10) {
-    const verb = pred[1];
+  if (pred && pred[2] && pred[2].trim().length > 8) {
+    const verbOut = thirdPersonVerb(pred[1]!, subject);
     const tail = pred[2].trim();
-    // Prefer singular "underlies" style when subject is a short label.
-    const verbOut =
-      /underlie/i.test(verb) && !/s$/i.test(verb) ? "underlies" : verb;
     return clip(`${subject} ${verbOut} ${tail}`, 150);
   }
+  // Contrastive fallback — names the neighboring point as a distractor control,
+  // without inventing a new mechanism claim.
   return clip(
-    `${subject} is offered as the primary explanation for this stem`,
+    `${subject} is a neighboring control here, not the keyed relationship (${clip(correct, 55)})`,
     150,
   );
 }
@@ -117,7 +142,9 @@ export function remediateQuizChoices(
   const needsFix = choices.some(
     (c, i) =>
       i !== correctIdx &&
-      (ABSURD_DISTRACTOR.test(c) || TEMPLATE_DISTRACTOR.test(c)),
+      (ABSURD_DISTRACTOR.test(c) ||
+        TEMPLATE_DISTRACTOR.test(c) ||
+        WEAK_NEAR_MISS.test(c)),
   );
   // Also rebuild when wrong choices duplicate each other.
   const wrongs = choices.filter((_, i) => i !== correctIdx);
@@ -128,11 +155,7 @@ export function remediateQuizChoices(
 
   const pool = topic.points
     .map((p) => p.trim())
-    .filter(
-      (p) =>
-        p.length > 8 &&
-        !correct.toLowerCase().includes(p.toLowerCase().slice(0, 20)),
-    );
+    .filter((p) => p.length > 8 && !pointOverlapsCorrect(p, correct));
 
   const distractors: string[] = [];
   for (const p of pool) {
@@ -144,7 +167,10 @@ export function remediateQuizChoices(
     if (distractors.length >= 3) break;
     uniquePush(
       distractors,
-      clip(`${clip(p, 80)} accounts for the finding without the key control in the correct choice`, 150),
+      clip(
+        `${clip(p, 70)} would be the answer only if the keyed control (${clip(correct, 45)}) were ignored`,
+        150,
+      ),
       correct,
     );
   }
@@ -153,7 +179,10 @@ export function remediateQuizChoices(
     const p = pool[n % Math.max(pool.length, 1)] ?? topic.title;
     uniquePush(
       distractors,
-      clip(`Neighboring control only: ${clip(p, 90)}`, 150),
+      clip(
+        `${clip(p, 70)} is adjacent teaching on ${clip(topic.title, 40)}, not the keyed mechanism`,
+        150,
+      ),
       correct,
     );
     n++;
@@ -161,7 +190,10 @@ export function remediateQuizChoices(
   }
   while (distractors.length < 3) {
     distractors.push(
-      clip(`A look-alike control from ${clip(topic.title, 50)} — not the keyed mechanism`, 150),
+      clip(
+        `A neighboring anchor from ${clip(topic.title, 40)} — not the keyed mechanism (${clip(correct, 40)})`,
+        150,
+      ),
     );
   }
 

@@ -244,4 +244,20 @@ describe("cardiovascular catalog remediation", () => {
     assert.match(fixed.quizExplain, /Why not the others/);
     assert.ok(fixed.quizExplain.length >= 60);
   });
+
+  it("rebuilds weak and late-boilerplate near-miss distractors", () => {
+    const remediated = remediateCatalogTopics(FOUR_YEAR_TOPICS);
+    const weakOrBoiler =
+      /is offered as the primary explanation for this stem|it lacks clinical relevance|no regulatory feedback exists|it occurs only after age \d+/i;
+    const cv = remediated.filter((t) => t.key.startsWith("y2-cv-"));
+    assert.ok(cv.length >= 20);
+    for (const t of cv) {
+      const wrong = t.quizChoices.filter((_, i) => i !== t.quizCorrect);
+      assert.equal(
+        wrong.filter((c) => weakOrBoiler.test(c) || ABSURD.test(c)).length,
+        0,
+        `weak/boilerplate remains on ${t.key}: ${wrong.join(" | ")}`,
+      );
+    }
+  });
 });

@@ -1,6 +1,6 @@
 # Cardiovascular System Content Audit
 
-**Date:** 2026-12-03 (Europe/London) · **Second / third pass:** same day  
+**Date:** 2026-12-03 (Europe/London) · **Passes 2–4:** same day  
 **Scope:** `mod-cv` (seed `les-cv-1…8` + `y2-cv-*` catalog + remapped heart/vascular pathology) **plus** linked IM/presentation pathways (ACS ED/ICU, HF admit, shock, syncope, VTE/PE).  
 **Method:** `npm run audit:medical` inventory + targeted CV pathway review.  
 **Status:** Structural / educational remediation. **Not medical approval.**
@@ -53,6 +53,14 @@
 | Ultra-short pathway quiz explains (`Phenotype-first resuscitation.`) | Wrap with Correct/Why framing from existing correct choice + point anchors |
 | 18 remaining `y2-cv-*` / remapped path lessons lacked explicit metadata | Fill `NEEDS_REVIEW` / `MEDICAL_REVIEW` catalog overrides |
 | Soft Jaccard title overlaps (pathology High-Yield pairs, ACS stacks) | Keep complementary; do not mass-delete (P2) |
+
+### P0 — fourth pass (2026-12-03)
+
+| Finding | Action |
+| --- | --- |
+| Structural inventory clean (minutes, absurd, see-also, figures, vignettes, meta, sources, cases, presentations, concept flags) | No further structural gaps |
+| 14 CV-scope quizzes still used weak “offered as the primary explanation for this stem” near-misses after absurd rebuild | Improve predicate grafting + contrastive fallbacks; treat weak near-misses as rebuild triggers |
+| Soft title overlaps (7 pairs) | Still recommend-only / educator judgment |
 
 ### P1 — medical gate (flag only)
 
