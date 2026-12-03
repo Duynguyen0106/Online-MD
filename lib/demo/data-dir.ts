@@ -4,12 +4,13 @@ import path from "path";
 
 /**
  * Demo JSON persistence directory.
- * On Vercel (and similar serverless hosts) `process.cwd()` is read-only, so
- * mkdir/write to `.data` throws EROFS and crashes dynamic routes like /lessons/[id].
- * Prefer /tmp there; keep project-local `.data` for local/dev.
+ * On Cloudflare Workers (and similar serverless hosts) `process.cwd()` may be
+ * read-only, so mkdir/write to `.data` throws EROFS and crashes dynamic routes
+ * like /lessons/[id]. Prefer /tmp on known read-only runtimes; keep
+ * project-local `.data` for local/dev. Writes still fall back to /tmp below.
  */
 function preferredDataDir(): string {
-  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  if (process.env.AWS_LAMBDA_FUNCTION_NAME) {
     return path.join(os.tmpdir(), "online-md-data");
   }
   return path.join(process.cwd(), ".data");
