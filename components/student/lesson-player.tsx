@@ -1,14 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import Link from "next/link";
 import { markBlockViewed } from "@/actions/learning";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { LessonMarkdown } from "@/components/student/lesson-markdown";
 import { formatBlockType } from "@/lib/copy/student";
-import { sanitizeStudentMarkdown } from "@/lib/copy/sanitize-student-content";
 import type { ContentBlock, Lesson, LessonProgress } from "@/lib/types/domain";
 import { cn } from "@/lib/utils";
 
@@ -17,11 +15,15 @@ export function LessonPlayer({
   blocks,
   progress,
   moduleId,
+  previousLesson,
+  nextLesson,
 }: {
   lesson: Lesson;
   blocks: ContentBlock[];
   progress?: LessonProgress;
   moduleId: string;
+  previousLesson?: { id: string; title: string } | null;
+  nextLesson?: { id: string; title: string } | null;
 }) {
   const viewed = new Set(progress?.viewedBlockIds ?? []);
   const firstUnseen = blocks.findIndex((b) => !viewed.has(b.id));
@@ -31,18 +33,47 @@ export function LessonPlayer({
   const [pending, startTransition] = useTransition();
   const active = blocks.find((b) => b.id === activeId) ?? blocks[0];
   const isVideo = active?.blockType === "video";
+  const isDiagram = active?.blockType === "diagram";
   const activeIndex = blocks.findIndex((b) => b.id === active?.id);
-  const hasNext = activeIndex >= 0 && activeIndex < blocks.length - 1;
+  const hasNextSection = activeIndex >= 0 && activeIndex < blocks.length - 1;
+  const hasPrevSection = activeIndex > 0;
   const reviewedCount = blocks.filter((b) => viewed.has(b.id)).length;
   const progressPct =
     blocks.length === 0 ? 0 : Math.round((reviewedCount / blocks.length) * 100);
 
-  return (
-    <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-      <aside className="h-fit rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 lg:sticky lg:top-20">
-        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
-          Lesson sections
+  if (blocks.length === 0) {
+    return (
+      <div
+        role="status"
+        className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6"
+      >
+        <h2 className="font-[family-name:var(--font-display)] text-xl">
+          No lesson sections yet
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+          This lesson does not have readable sections in the current catalog
+          build.
         </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Button asChild className="min-h-11" variant="secondary">
+            <Link href={`/modules/${moduleId}`}>Back to module</Link>
+          </Button>
+          {nextLesson ? (
+            <Button asChild className="min-h-11">
+              <Link href={`/lessons/${nextLesson.id}`}>Next lesson</Link>
+            </Button>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid min-w-0 gap-6 lg:grid-cols-[260px_1fr]">
+      <aside className="h-fit min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 lg:sticky lg:top-20">
+        <h2 className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
+          Lesson sections
+        </h2>
         <div className="mb-3 px-1">
           <div className="mb-1 flex items-center justify-between text-[10px] text-[var(--muted)]">
             <span>
@@ -67,14 +98,18 @@ export function LessonPlayer({
         <ul className="max-h-[50vh] space-y-1 overflow-y-auto lg:max-h-[calc(100vh-14rem)]">
           {lesson.concepts.map((concept) => (
             <li key={concept.id}>
+              <p className="px-2 pb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
+                {concept.title}
+              </p>
               <ul className="mb-2 space-y-1">
                 {concept.blocks.map((block) => (
                   <li key={block.id}>
                     <button
                       type="button"
                       onClick={() => setActiveId(block.id)}
+                      aria-current={activeId === block.id ? "true" : undefined}
                       className={cn(
-                        "w-full rounded-md px-2 py-1.5 text-left text-sm transition-colors",
+                        "min-h-11 w-full rounded-md px-2 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
                         activeId === block.id
                           ? "bg-[var(--brand-soft)] text-[var(--brand-strong)]"
                           : "hover:bg-[var(--surface-2)]",
@@ -83,7 +118,7 @@ export function LessonPlayer({
                       <span className="flex items-start gap-1.5">
                         <span
                           className={cn(
-                            "mt-0.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full",
+                            "mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full",
                             viewed.has(block.id)
                               ? "bg-emerald-600"
                               : "bg-[var(--border)]",
@@ -91,7 +126,7 @@ export function LessonPlayer({
                           aria-hidden
                         />
                         <span className="min-w-0">
-                          <span className="block truncate">{block.title}</span>
+                          <span className="block break-words">{block.title}</span>
                           <span className="text-[10px] text-[var(--muted)]">
                             {formatBlockType(block.blockType)}
                             {viewed.has(block.id) ? " · reviewed" : ""}
@@ -107,16 +142,16 @@ export function LessonPlayer({
         </ul>
         <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3">
           <p className="px-1 text-xs text-[var(--muted)]">Check your understanding</p>
-          <Button asChild variant="secondary" className="w-full">
+          <Button asChild variant="secondary" className="min-h-11 w-full">
             <Link href={`/lessons/${lesson.id}/quiz`}>Take the quiz</Link>
           </Button>
-          <Button asChild variant="outline" className="w-full">
+          <Button asChild variant="outline" className="min-h-11 w-full">
             <Link href={`/modules/${moduleId}`}>Back to module</Link>
           </Button>
         </div>
       </aside>
 
-      <section className="animate-fade-up rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+      <section className="min-w-0 animate-fade-up rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Badge>{formatBlockType(active?.blockType ?? "reading")}</Badge>
           {progress?.state === "mastered" ? (
@@ -125,7 +160,7 @@ export function LessonPlayer({
             </Badge>
           ) : null}
         </div>
-        <h2 className="mb-2 font-[family-name:var(--font-display)] text-2xl">
+        <h2 className="mb-2 break-words font-[family-name:var(--font-display)] text-2xl">
           {active?.title}
         </h2>
         {isVideo ? (
@@ -134,7 +169,7 @@ export function LessonPlayer({
           </p>
         ) : null}
         {active?.mediaUrl ? (
-          <div className="mb-4 overflow-hidden rounded-lg border border-[var(--border)] bg-black/5">
+          <figure className="mb-4 overflow-hidden rounded-lg border border-[var(--border)] bg-black/5">
             <div className="aspect-video w-full">
               <iframe
                 title={active.title}
@@ -144,17 +179,38 @@ export function LessonPlayer({
                 allowFullScreen
               />
             </div>
-          </div>
+            <figcaption className="border-t border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--muted)]">
+              {isDiagram
+                ? `Figure: ${active.title}`
+                : `Media: ${active.title}`}
+            </figcaption>
+          </figure>
         ) : null}
         {active?.bodyMd ? (
-          <article className="prose-lesson max-w-none text-[15px] leading-7 text-[var(--foreground)]">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-              {sanitizeStudentMarkdown(active.bodyMd)}
-            </ReactMarkdown>
-          </article>
+          <LessonMarkdown
+            markdown={active.bodyMd}
+            fallbackTitle={active.title}
+          />
+        ) : !active?.mediaUrl ? (
+          <p className="text-sm text-[var(--muted)]" role="status">
+            This section has no readable body in the current catalog build.
+          </p>
         ) : null}
         <div className="mt-8 flex flex-wrap gap-3">
+          {hasPrevSection ? (
+            <Button
+              variant="outline"
+              className="min-h-11"
+              onClick={() => {
+                const idx = blocks.findIndex((b) => b.id === active?.id);
+                if (idx > 0) setActiveId(blocks[idx - 1]!.id);
+              }}
+            >
+              Previous section
+            </Button>
+          ) : null}
           <Button
+            className="min-h-11"
             disabled={pending || !active}
             onClick={() => {
               if (!active) return;
@@ -174,25 +230,60 @@ export function LessonPlayer({
                 ? "Mark as watched"
                 : "Mark as viewed"}
           </Button>
-          {hasNext ? (
+          {hasNextSection ? (
             <Button
               variant="secondary"
+              className="min-h-11"
               disabled={!active}
               onClick={() => {
                 const idx = blocks.findIndex((b) => b.id === active?.id);
                 if (idx >= 0 && idx < blocks.length - 1) {
-                  setActiveId(blocks[idx + 1].id);
+                  setActiveId(blocks[idx + 1]!.id);
                 }
               }}
             >
               Next section
             </Button>
           ) : (
-            <Button asChild variant="secondary">
+            <Button asChild variant="secondary" className="min-h-11">
               <Link href={`/lessons/${lesson.id}/quiz`}>Take the quiz</Link>
             </Button>
           )}
         </div>
+
+        <nav
+          aria-label="Adjacent lessons"
+          className="mt-8 flex flex-col gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:justify-between"
+        >
+          {previousLesson ? (
+            <Button asChild variant="outline" className="min-h-11 justify-start">
+              <Link href={`/lessons/${previousLesson.id}`}>
+                Previous lesson
+                <span className="sr-only">: {previousLesson.title}</span>
+                <span className="ml-2 hidden max-w-[14rem] truncate font-normal text-[var(--muted)] sm:inline">
+                  {previousLesson.title}
+                </span>
+              </Link>
+            </Button>
+          ) : (
+            <span />
+          )}
+          {nextLesson ? (
+            <Button asChild className="min-h-11 justify-end sm:ml-auto">
+              <Link href={`/lessons/${nextLesson.id}`}>
+                Next lesson
+                <span className="sr-only">: {nextLesson.title}</span>
+                <span className="ml-2 hidden max-w-[14rem] truncate font-normal opacity-90 sm:inline">
+                  {nextLesson.title}
+                </span>
+              </Link>
+            </Button>
+          ) : (
+            <Button asChild variant="secondary" className="min-h-11 sm:ml-auto">
+              <Link href={`/modules/${moduleId}`}>Back to module</Link>
+            </Button>
+          )}
+        </nav>
       </section>
     </div>
   );
