@@ -88,6 +88,22 @@ export function formatDifficultyBand(
   return "Advanced";
 }
 
+/** Years 1–2 vs 3–4 from existing phaseKind (no invented taxonomy). */
+export function moduleYearBand(card: {
+  phaseKind?: "foundations" | "clerkship_core" | "advanced";
+  isCoreClerkship?: boolean;
+}): "1-2" | "3-4" {
+  if (card.phaseKind === "foundations") return "1-2";
+  return "3-4";
+}
+
+export function slugifyTopic(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
 /** Section progress line for lesson cards (never exposes “content blocks”). */
 export function formatSectionProgress(viewed: number, total: number): string {
   if (total <= 0) return "No sections yet";
