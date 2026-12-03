@@ -529,6 +529,24 @@ export function factualEnrichment(text: string): string {
   return hits.join("\n\n");
 }
 
+/**
+ * Point-level enrichment that must still overlap the topic title/points.
+ * Prevents cytochrome→ETC style false friends inside chapter sections.
+ */
+export function factualEnrichmentAligned(
+  text: string,
+  topic: TopicLike,
+  maxHits = 1,
+): string {
+  const raw = factualEnrichment(text);
+  if (!raw) return "";
+  return raw
+    .split(/\n\n+/)
+    .filter((block) => proseOverlapsTopic(block, topic))
+    .slice(0, maxHits)
+    .join("\n\n");
+}
+
 function pushUnique(hits: string[], prose: string) {
   if (prose && !hits.includes(prose)) hits.push(prose);
 }
@@ -554,6 +572,30 @@ export type EnrichmentOptions = {
   maxHits?: number;
 };
 
+function tokenize(text: string): string[] {
+  return text
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length > 3);
+}
+
+/** Require related prose to share title/point tokens — drop off-title dumps. */
+function proseOverlapsTopic(prose: string, topic: TopicLike): boolean {
+  const proseL = prose.toLowerCase();
+  const titleToks = tokenize(topic.title);
+  if (titleToks.some((t) => proseL.includes(t))) return true;
+  const pointToks = tokenize(topic.points.join(" "));
+  let hits = 0;
+  for (const t of pointToks) {
+    if (proseL.includes(t)) hits++;
+    if (hits >= 2) return true;
+  }
+  // Strong single tokens from quiz explain (e.g., Lynch, apoptosome).
+  const explainToks = tokenize(topic.quizExplain ?? "").filter((t) => t.length > 5);
+  if (explainToks.some((t) => proseL.includes(t))) return true;
+  return false;
+}
+
 /**
  * Collect enrichments for a topic.
  * Catalog: keyword-first + short cap so chapters stay on-mechanism.
@@ -578,18 +620,24 @@ export function factualEnrichmentForTopic(
   const hits: string[] = [];
   for (const snip of [...SNIPPETS, ...DEEP_SNIPPETS]) {
     if (snip.test.test(keywordFirst ? titleBlob : fullBlob)) {
+      if (keywordFirst && !proseOverlapsTopic(snip.prose, topic)) continue;
       pushUnique(hits, snip.prose);
     }
   }
 
   if (keywordFirst) {
-    if (hits.length < 2) {
-      matchFallback(hits, cat, CATEGORY_FALLBACK);
-      matchFallback(hits, cat, DEEP_CATEGORY);
-    }
-    if (hits.length < 2 && organ && !/^multisystem$/i.test(organ)) {
-      matchFallback(hits, organ, ORGAN_FALLBACK);
-      matchFallback(hits, organ, DEEP_ORGAN);
+    // Prefer empty related bank over category/organ dumps that fail overlap.
+    if (hits.length === 0) {
+      const fallbackHits: string[] = [];
+      matchFallback(fallbackHits, cat, CATEGORY_FALLBACK);
+      matchFallback(fallbackHits, cat, DEEP_CATEGORY);
+      if (organ && !/^multisystem$/i.test(organ)) {
+        matchFallback(fallbackHits, organ, ORGAN_FALLBACK);
+        matchFallback(fallbackHits, organ, DEEP_ORGAN);
+      }
+      for (const prose of fallbackHits) {
+        if (proseOverlapsTopic(prose, topic)) pushUnique(hits, prose);
+      }
     }
   } else {
     // Seed path: always layer category + organ depth for textbook density.

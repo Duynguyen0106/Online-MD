@@ -772,6 +772,176 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     `, "Collagen synthesis checkpoints"),
   },
   {
+    id: "ecm-invasion",
+    title: "ECM remodel and invasion",
+    caption: "Integrin–FAK tone, MMP remodeling, and basement-membrane breach — points already taught in this chapter.",
+    test: /ecm|integrins?|basement membrane|anoikis|mmp/i,
+    titleTest: /ecm|integrin|metastasis/i,
+    categories: /cell biology|patholog/i,
+    svg: svgShell(640, 250, `
+      ${title("ECM — from adhesion to invasion")}
+      ${box(25, 80, 140, 55, "Collagen\nelastin\nproteoglycan", soft)}
+      ${arrow(165, 107, 195, 107)}
+      ${box(195, 80, 140, 55, "Integrin–\nFAK signal", "#f3e8df")}
+      ${arrow(335, 107, 365, 107)}
+      ${box(365, 80, 120, 55, "MMPs", soft)}
+      ${arrow(485, 107, 515, 107)}
+      ${box(515, 80, 100, 55, "BM\nbreach", "#f3e8df")}
+      <text x="25" y="185" font-family="Georgia, serif" font-size="12" fill="${muted}">Anoikis resistance lets cells survive detachment after breach</text>
+    `, "ECM invasion schematic"),
+  },
+  {
+    id: "receptor-signaling-classes",
+    title: "GPCR, RTK, nuclear receptor classes",
+    caption: "Three receptor classes from this chapter: GPCR→second messengers, RTK dimer/autophosphorylation, nuclear receptors as transcription factors.",
+    test: /gpcr|rtk|nuclear receptor|second messenger|autophosphorylation/i,
+    titleTest: /gpcr|rtk|nuclear receptor|signaling/i,
+    categories: /cell biology|pathophysiol|pharmacol/i,
+    svg: svgShell(640, 260, `
+      ${title("Receptor classes — three languages")}
+      ${box(20, 75, 180, 70, "GPCR\nG protein\ncAMP / IP3 / Ca", soft)}
+      ${box(230, 75, 180, 70, "RTK\nDimerize\nAutophosphorylate", "#f3e8df")}
+      ${box(440, 75, 180, 70, "Nuclear\nreceptor\nTranscription", soft)}
+      <text x="20" y="190" font-family="Georgia, serif" font-size="12" fill="${muted}">Termination: phosphodiesterases / phosphatases turn the signal off</text>
+    `, "Receptor signaling classes"),
+  },
+  {
+    id: "lysosome-trafficking",
+    title: "Lysosome targeting and autophagy",
+    caption: "Acid hydrolases, M6P trafficking (I-cell failure), and autophagosome–lysosome fusion — chapter teaching points only.",
+    test: /lysosome|autophagy|i-cell|mannose-6|sphingolipid|pompe|acid maltase/i,
+    titleTest: /lysosome|autophagy|storage/i,
+    categories: /cell biology|patholog|biochem/i,
+    svg: svgShell(640, 260, `
+      ${title("Lysosome — traffic then digest")}
+      ${box(25, 80, 150, 55, "Acid\nhydrolases", soft)}
+      ${arrow(175, 107, 210, 107)}
+      ${box(210, 75, 170, 65, "M6P targeting\n(I-cell fails here)", "#f3e8df")}
+      ${arrow(380, 107, 415, 107)}
+      ${box(415, 80, 190, 55, "Lysosome ±\nautophagy fusion", soft)}
+      <text x="25" y="190" font-family="Georgia, serif" font-size="12" fill="${muted}">Sphingolipidoses / Pompe map to missing hydrolase activity</text>
+    `, "Lysosome trafficking"),
+  },
+  {
+    id: "mito-genetics-map",
+    title: "Mitochondrial genetics pattern",
+    caption: "Maternal inheritance and heteroplasmy shape OXPHOS phenotypes; mtDNA and nDNA both contribute complex subunits.",
+    test: /mitochondrial genetics|heteroplasmy|maternal inheritance|melas|merrf|mtdna/i,
+    titleTest: /mitochondrial genetics|mito/i,
+    categories: /cell biology|patholog|biochem|genetic/i,
+    svg: svgShell(640, 250, `
+      ${title("mt genetics — inheritance then load")}
+      ${box(30, 80, 160, 55, "Maternal\ninheritance", soft)}
+      ${arrow(190, 107, 230, 107)}
+      ${box(230, 80, 160, 55, "Heteroplasmy\nthreshold", "#f3e8df")}
+      ${arrow(390, 107, 430, 107)}
+      ${box(430, 75, 180, 65, "OXPHOS defect\nMELAS / MERRF\nmtDNA vs nDNA", soft)}
+      <text x="30" y="190" font-family="Georgia, serif" font-size="12" fill="${muted}">Mutant load + tissue ATP demand → clinical threshold</text>
+    `, "Mitochondrial genetics map"),
+  },
+  {
+    id: "stem-cell-hierarchy",
+    title: "Stem-cell potency hierarchy",
+    caption: "Asymmetric division, potency hierarchy, and niche signals — iPS and cancer-stem-cell ideas stay labeled as concepts.",
+    test: /stem cells?|asymmetric division|potency hierarchy|niche signals|ips concepts/i,
+    titleTest: /stem cell/i,
+    categories: /cell biology|patholog/i,
+    svg: svgShell(640, 250, `
+      ${title("Stem cells — renew and specialize")}
+      ${box(40, 70, 150, 55, "Stem cell\nasymmetric ÷", "#f3e8df")}
+      ${arrow(190, 97, 230, 97)}
+      ${box(230, 70, 150, 55, "Potency\nhierarchy", soft)}
+      ${arrow(380, 97, 420, 97)}
+      ${box(420, 70, 170, 55, "Niche\nsignals", soft)}
+      <text x="40" y="175" font-family="Georgia, serif" font-size="12" fill="${muted}">iPS = reprogramming concept · Cancer-stem-cell claims need caution</text>
+    `, "Stem-cell hierarchy"),
+  },
+  {
+    id: "cellular-aging-axes",
+    title: "Cellular aging axes",
+    caption: "Telomeres, senescence/SASP, proteostasis loss, and mitochondrial aging — chapter axes only.",
+    test: /cellular aging|telomere|senescence|sasp|proteostasis|mitochondrial aging/i,
+    titleTest: /aging/i,
+    categories: /cell biology|patholog/i,
+    svg: svgShell(640, 250, `
+      ${title("Aging — four chapter axes")}
+      ${box(20, 80, 140, 55, "Telomeres", soft)}
+      ${box(175, 80, 140, 55, "Senescence\nSASP", "#f3e8df")}
+      ${box(330, 80, 140, 55, "Proteostasis\nloss", soft)}
+      ${box(485, 80, 130, 55, "Mito\naging", soft)}
+      <text x="20" y="180" font-family="Georgia, serif" font-size="12" fill="${muted}">Critical telomere shortening → replicative senescence</text>
+    `, "Cellular aging axes"),
+  },
+  {
+    id: "pathologic-pigments",
+    title: "Pathologic pigment map",
+    caption: "Lipofuscin, hemosiderin, melanin, bilirubin, and carbon tattoo — names already in the chapter points.",
+    test: /pathologic pigments?|lipofuscin|hemosiderin|melanin|bilirubin|carbon tattoo/i,
+    titleTest: /pigment/i,
+    categories: /patholog|cell biology/i,
+    svg: svgShell(640, 240, `
+      ${title("Pigments — name the storage story")}
+      ${box(15, 85, 110, 50, "Lipofuscin", soft)}
+      ${box(135, 85, 120, 50, "Hemosiderin", "#f3e8df")}
+      ${box(265, 85, 110, 50, "Melanin", soft)}
+      ${box(385, 85, 110, 50, "Bilirubin", soft)}
+      ${box(505, 85, 115, 50, "Carbon\ntattoo", soft)}
+      <text x="15" y="180" font-family="Georgia, serif" font-size="12" fill="${muted}">Hemosiderin rises with iron overload or local hemorrhage</text>
+    `, "Pathologic pigment map"),
+  },
+  {
+    id: "epigenetics-marks",
+    title: "Epigenetic mark classes",
+    caption: "DNA methylation, histone marks, imprinting, and cancer epigenome — therapy stays labeled as a concept.",
+    test: /epigenetics?|dna methylation|histone marks|imprinting|cancer epigenome/i,
+    titleTest: /epigenet/i,
+    categories: /cell biology|patholog|genetic/i,
+    svg: svgShell(640, 250, `
+      ${title("Epigenetics — marks without sequence change")}
+      ${box(30, 80, 160, 55, "DNA\nmethylation", soft)}
+      ${box(210, 80, 160, 55, "Histone\nmarks", soft)}
+      ${box(390, 80, 210, 55, "Imprinting &\ncancer epigenome", "#f3e8df")}
+      <text x="30" y="180" font-family="Georgia, serif" font-size="12" fill="${muted}">Parent-of-origin marks explain classic imprinting disorders</text>
+    `, "Epigenetic marks"),
+  },
+  {
+    id: "cytogenetics-patterns",
+    title: "Cytogenetic pattern classes",
+    caption: "Aneuploidy, cancer translocations, microdeletions, FISH/CMA, and mosaicism — chapter pattern list.",
+    test: /cytogenetics?|aneuploidy|translocations? cancer|microdeletion|fish\/cma|mosaicism/i,
+    titleTest: /cytogenet/i,
+    categories: /cell biology|patholog|genetic/i,
+    svg: svgShell(640, 250, `
+      ${title("Cytogenetics — pattern then tool")}
+      ${box(20, 75, 110, 55, "Aneuploidy", soft)}
+      ${box(145, 75, 130, 55, "Translocation\n(cancer)", "#f3e8df")}
+      ${box(290, 75, 140, 55, "Microdeletion\nsyndromes", soft)}
+      ${box(445, 75, 170, 55, "FISH / CMA\n± mosaicism", soft)}
+      <text x="20" y="180" font-family="Georgia, serif" font-size="12" fill="${muted}">Balanced carriers can be silent — offspring risk still matters</text>
+    `, "Cytogenetic patterns"),
+  },
+  {
+    id: "metastatic-cascade",
+    title: "Metastatic cascade steps",
+    caption: "EMT → intravasation → circulation survival → extravasation → niche colonization — chapter sequence only.",
+    test: /metastatic cascade|intravasation|extravasation|niche colonization|\bemt\b/i,
+    titleTest: /metastatic cascade|metastasis/i,
+    categories: /cell biology|patholog/i,
+    svg: svgShell(640, 250, `
+      ${title("Metastasis — cascade order")}
+      ${box(15, 85, 100, 50, "EMT", "#f3e8df")}
+      ${arrow(115, 110, 140, 110)}
+      ${box(140, 85, 110, 50, "Intravasation", soft)}
+      ${arrow(250, 110, 275, 110)}
+      ${box(275, 85, 120, 50, "Survive in\ncirculation", soft)}
+      ${arrow(395, 110, 420, 110)}
+      ${box(420, 85, 100, 50, "Extravasate", soft)}
+      ${arrow(520, 110, 545, 110)}
+      ${box(545, 85, 80, 50, "Niche", "#f3e8df")}
+      <text x="15" y="185" font-family="Georgia, serif" font-size="12" fill="${muted}">EMT programs facilitate the invasion step that starts the cascade</text>
+    `, "Metastatic cascade"),
+  },
+  {
     id: "fetal-circulation",
     title: "Fetal circulation shunts",
     caption: "Ductus venosus, foramen ovale, and ductus arteriosus bypass lungs/liver — postnatal closure explains transitional physiology and ductal-dependent lesions.",

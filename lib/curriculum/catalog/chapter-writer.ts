@@ -1,9 +1,13 @@
 import type { CatalogTopic } from "@/lib/curriculum/catalog/types";
 import {
-  factualEnrichment,
+  factualEnrichmentAligned,
   factualEnrichmentForTopic,
 } from "@/lib/curriculum/catalog/factual-enrichment";
 import { figuresMarkdownForTopic } from "@/lib/curriculum/catalog/chapter-figures";
+import {
+  seeAlsoForTopic,
+  seeAlsoMarkdown,
+} from "@/lib/curriculum/catalog/see-also";
 
 function yearLabel(year: 1 | 2 | 3 | 4): string {
   if (year === 1) return "Year 1 — Mechanisms & Foundations";
@@ -31,7 +35,7 @@ function proseForPoint(
   const organ = topic.organSystem;
   const cat = topic.contentCategory;
   const clinical = isClinical(topic.year);
-  const localFacts = factualEnrichment(`${point} ${title}`);
+  const localFacts = factualEnrichmentAligned(`${point} ${title}`, topic, 1);
   const factsBlock = localFacts
     ? `${localFacts}\n\n`
     : `**${point}** is a primary teaching node in **${title}**. State what increases or decreases its activity, what fails when it is lost, and what bedside or laboratory finding follows.\n\n`;
@@ -244,6 +248,7 @@ export function buildChapterSynthesis(topic: CatalogTopic): string {
   const checklist = topic.points
     .map((p, i) => `- [ ] ${i + 1}. I can teach: *${p}*`)
     .join("\n");
+  const seeAlso = seeAlsoMarkdown(seeAlsoForTopic(topic));
 
   return `## Put it together
 
@@ -270,6 +275,7 @@ ${checklist}
 - [ ] I can name one can’t-miss alternative.  
 - [ ] I can state the first action I would take if this appeared tonight.
 
+${seeAlso}
 ### Ready for quiz
 
 Pass threshold ≥80%. Afterward, add the flashcard (**${topic.cardFront}** → ${topic.cardBack}) to spaced repetition so the chapter does not collapse back into a summary.
