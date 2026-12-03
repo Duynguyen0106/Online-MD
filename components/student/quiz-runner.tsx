@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { submitFormativeQuiz } from "@/actions/learning";
 import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/ui/field";
 import { sanitizeStudentMarkdown } from "@/lib/copy/sanitize-student-content";
 import type { QuizQuestion } from "@/lib/types/domain";
 import { cn, percent } from "@/lib/utils";
@@ -23,6 +24,17 @@ export function QuizRunner({
   );
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const errorId = useId();
+  const resultRef = useRef<HTMLParagraphElement>(null);
+  const errorRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (result) resultRef.current?.focus();
+  }, [result]);
+
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
 
   if (questions.length === 0) {
     return (
@@ -31,10 +43,10 @@ export function QuizRunner({
           Quiz not ready yet
         </h2>
         <p className="mb-4 text-sm text-[var(--muted)]">
-          This lesson does not have quiz questions yet. Continue with the reading,
-          then check back after the next content update.
+          This lesson does not have quiz questions yet. Continue with the
+          reading, then check back after the next content update.
         </p>
-        <Button asChild variant="secondary">
+        <Button asChild variant="secondary" className="min-h-11">
           <Link href={`/lessons/${lessonId}`}>Back to lesson</Link>
         </Button>
       </div>
@@ -43,46 +55,58 @@ export function QuizRunner({
 
   return (
     <div className="space-y-6">
-      {questions.map((q, i) => (
-        <fieldset
-          key={q.id}
-          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
-        >
-          <legend className="px-1 text-sm font-medium text-[var(--muted)]">
-            Question {i + 1}
-          </legend>
-          <p className="mb-4 text-[15px] leading-7">{q.stem}</p>
-          <div className="space-y-2">
-            {q.choices.map((c) => (
-              <label
-                key={c.id}
-                className={cn(
-                  "flex cursor-pointer gap-3 rounded-lg border border-[var(--border)] px-3 py-2 text-sm hover:bg-[var(--surface-2)]",
-                  responses[q.id] === c.id && "border-[var(--brand)] bg-[var(--brand-soft)]",
-                )}
-              >
-                <input
-                  type="radio"
-                  className="mt-1"
-                  name={q.id}
-                  checked={responses[q.id] === c.id}
-                  onChange={() =>
-                    setResponses((r) => ({ ...r, [q.id]: c.id }))
-                  }
-                />
-                <span>{c.text}</span>
-              </label>
-            ))}
-          </div>
-          {result ? (
-            <p className="mt-3 text-sm text-[var(--muted)]">
-              {sanitizeStudentMarkdown(q.explanation)}
+      {questions.map((q, i) => {
+        const groupLabel = `Question ${i + 1}`;
+        return (
+          <fieldset
+            key={q.id}
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
+          >
+            <legend className="px-1 text-sm font-medium text-[var(--foreground)]">
+              {groupLabel}
+            </legend>
+            <p className="mb-4 text-[15px] leading-7" id={`${q.id}-stem`}>
+              {q.stem}
             </p>
-          ) : null}
-        </fieldset>
-      ))}
+            <div
+              className="space-y-2"
+              role="radiogroup"
+              aria-labelledby={`${q.id}-stem`}
+            >
+              {q.choices.map((c) => (
+                <label
+                  key={c.id}
+                  className={cn(
+                    "flex min-h-11 cursor-pointer gap-3 rounded-lg border border-[var(--border)] px-3 py-2 text-sm hover:bg-[var(--surface-2)] focus-within:ring-2 focus-within:ring-[var(--ring)]",
+                    responses[q.id] === c.id &&
+                      "border-[var(--brand)] bg-[var(--brand-soft)]",
+                  )}
+                >
+                  <input
+                    type="radio"
+                    className="mt-1"
+                    name={q.id}
+                    value={c.id}
+                    checked={responses[q.id] === c.id}
+                    onChange={() =>
+                      setResponses((r) => ({ ...r, [q.id]: c.id }))
+                    }
+                  />
+                  <span>{c.text}</span>
+                </label>
+              ))}
+            </div>
+            {result ? (
+              <p className="mt-3 text-sm text-[var(--muted)]">
+                {sanitizeStudentMarkdown(q.explanation)}
+              </p>
+            ) : null}
+          </fieldset>
+        );
+      })}
       <div className="flex flex-wrap items-center gap-4">
         <Button
+          className="min-h-11"
           disabled={pending || Object.keys(responses).length < questions.length}
           onClick={() => {
             startTransition(async () => {
@@ -102,20 +126,36 @@ export function QuizRunner({
         >
           Submit answers
         </Button>
-        {error ? (
-          <p className="text-sm text-amber-800" role="alert">
-            {error}
+        {Object.keys(responses).length < questions.length ? (
+          <p className="text-sm text-[var(--muted)]">
+            Answer every question before submitting.
           </p>
         ) : null}
+        <FieldError id={errorId}>
+          {error ? (
+            <span ref={errorRef} tabIndex={-1}>
+              {error}
+            </span>
+          ) : null}
+        </FieldError>
         {result ? (
-          <p className="text-sm">
-            {Math.round(result.score * questions.length)}/{questions.length} correct
+          <p
+            ref={resultRef}
+            tabIndex={-1}
+            className="text-sm outline-none"
+            role="status"
+          >
+            {Math.round(result.score * questions.length)}/{questions.length}{" "}
+            correct
             {result.passed
               ? ` · Passed`
               : ` · Need ≥${percent(passThreshold)} to continue`}
           </p>
         ) : null}
       </div>
+      <Button asChild variant="outline" className="min-h-11">
+        <Link href={`/lessons/${lessonId}`}>Back to lesson</Link>
+      </Button>
     </div>
   );
 }

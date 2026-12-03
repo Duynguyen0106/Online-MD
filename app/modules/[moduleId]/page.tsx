@@ -92,12 +92,14 @@ export default async function ModulePage({
       <Breadcrumbs
         items={[
           { href: "/modules", label: "Modules" },
-          ...(phase
-            ? [{ href: "/modules", label: phase.name }]
-            : []),
+          {
+            href: "/modules",
+            label: phase?.name ?? "Topic",
+          },
           { label: mod.title },
         ]}
       />
+
       <p className="-mt-2 mb-4 max-w-3xl text-[var(--muted)]">
         {moduleDescription(mod.id, mod.description)}
       </p>

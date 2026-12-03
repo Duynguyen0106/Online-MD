@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatProgressState, moduleDescription } from "@/lib/copy/student";
+import { formatProgressState } from "@/lib/copy/student";
 import { percent } from "@/lib/utils";
 
 export type ModuleCatalogCard = {

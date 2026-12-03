@@ -28,14 +28,17 @@ export default async function LessonQuizPage({
       <Breadcrumbs
         items={[
           { href: "/modules", label: "Modules" },
-          ...(mod
-            ? [{ href: `/modules/${mod.id}`, label: mod.title }]
-            : []),
+          {
+            href: mod ? `/modules/${mod.id}` : "/modules",
+            label: mod?.title ?? "Topic",
+          },
           { href: `/lessons/${lesson.id}`, label: lesson.title },
           { label: "Quiz" },
         ]}
       />
-      <p className="mb-2 text-sm text-[var(--muted)]">{lesson.title}</p>
+      <h2 className="mb-2 text-sm font-medium text-[var(--foreground)]">
+        {lesson.title}
+      </h2>
       <p className="mb-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
         Take this short quiz before moving on. Pass threshold:{" "}
         {Math.round(lesson.quizPassThreshold * 100)}%. Review the lesson sections first if you

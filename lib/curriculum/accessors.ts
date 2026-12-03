@@ -325,3 +325,20 @@ export function getNextLesson(
   }
   return null;
 }
+
+/** Previous / next lessons within the same module (published order). */
+export function getAdjacentLessonsInModule(
+  moduleLessons: Lesson[],
+  lessonId: string,
+): { previous: Lesson | null; next: Lesson | null } {
+  const published = moduleLessons
+    .filter((l) => l.status === "published")
+    .slice()
+    .sort((a, b) => a.sequence - b.sequence);
+  const idx = published.findIndex((l) => l.id === lessonId);
+  if (idx < 0) return { previous: null, next: null };
+  return {
+    previous: idx > 0 ? published[idx - 1]! : null,
+    next: idx < published.length - 1 ? published[idx + 1]! : null,
+  };
+}
