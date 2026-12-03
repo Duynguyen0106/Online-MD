@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export type AppNavLink = {
@@ -16,6 +16,23 @@ export function AppNav({ links }: { links: AppNavLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const groups = groupLinks(links);
+  const menuId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    const first = panelRef.current?.querySelector<HTMLElement>("a, button");
+    first?.focus();
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <>
@@ -55,22 +72,29 @@ export function AppNav({ links }: { links: AppNavLink[] }) {
 
       <div className="relative md:hidden">
         <button
+          ref={buttonRef}
           type="button"
           className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--foreground)]"
           aria-expanded={open}
-          aria-controls="mobile-nav"
+          aria-controls={menuId}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Close" : "Menu"}
         </button>
         {open ? (
           <nav
-            id="mobile-nav"
+            ref={panelRef}
+            id={menuId}
             aria-label="Primary"
             className="absolute left-0 top-full z-50 mt-2 max-h-[70vh] min-w-[14rem] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-sm"
           >
             {groups.map((g, gi) => (
-              <div key={g.name ?? `mg-${gi}`} className={cn(gi > 0 && "mt-2 border-t border-[var(--border)] pt-2")}>
+              <div
+                key={g.name ?? `mg-${gi}`}
+                className={cn(
+                  gi > 0 && "mt-2 border-t border-[var(--border)] pt-2",
+                )}
+              >
                 {g.name ? (
                   <p className="px-3 pb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
                     {g.name}

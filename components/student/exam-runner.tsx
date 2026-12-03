@@ -31,6 +31,14 @@ export function ExamRunner({
           Assessment not available yet
         </h2>
         <p className="text-sm">{lockedReason}</p>
+        <p className="mt-3 text-sm">
+          <a
+            className="underline"
+            href={`/modules/${moduleId}`}
+          >
+            Back to module lessons
+          </a>
+        </p>
       </div>
     );
   }

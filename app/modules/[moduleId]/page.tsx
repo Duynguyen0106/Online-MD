@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/shared/app-shell";
+import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +20,7 @@ import {
   getClinicalCases,
   getLessonBlocks,
   getModule,
+  getObjectivesForModule,
   getPhaseForModule,
 } from "@/lib/curriculum/accessors";
 import { readStudentState } from "@/lib/demo/store";
@@ -28,6 +30,8 @@ import {
   evaluateModuleMastery,
 } from "@/lib/mastery/gates";
 import { percent } from "@/lib/utils";
+
+const OBJECTIVE_PREVIEW = 8;
 
 export default async function ModulePage({
   params,
@@ -44,6 +48,14 @@ export default async function ModulePage({
   const mp = state.moduleProgress[moduleId];
   const relatedCases = getClinicalCases(moduleId);
   const progressPct = mp?.percentComplete ?? 0;
+  const moduleObjectives = getObjectivesForModule(moduleId);
+  const estimatedMinutes = mod.lessons.reduce(
+    (sum, l) => sum + (l.estimatedMinutes || 0),
+    0,
+  );
+  const nextIncomplete = mod.lessons.find(
+    (l) => state.lessonProgress[l.id]?.state !== "mastered",
+  );
 
   const lessons = await Promise.all(
     mod.lessons.map(async (lesson, index) => {
@@ -77,9 +89,44 @@ export default async function ModulePage({
 
   return (
     <AppShell title={mod.title}>
-      <p className="-mt-2 mb-6 max-w-3xl text-[var(--muted)]">
+      <Breadcrumbs
+        items={[
+          { href: "/modules", label: "Modules" },
+          ...(phase
+            ? [{ href: "/modules", label: phase.name }]
+            : []),
+          { label: mod.title },
+        ]}
+      />
+      <p className="-mt-2 mb-4 max-w-3xl text-[var(--muted)]">
         {moduleDescription(mod.id, mod.description)}
       </p>
+      <p className="mb-6 text-sm text-[var(--muted)]">
+        {mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"}
+        {estimatedMinutes > 0
+          ? ` · about ${estimatedMinutes} min total (estimate)`
+          : null}
+      </p>
+
+      {moduleObjectives.length > 0 ? (
+        <section className="mb-8 max-w-3xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <h2 className="mb-2 text-sm font-semibold text-[var(--brand-strong)]">
+            What you’ll learn in this module
+          </h2>
+          <ul className="list-disc space-y-1 pl-5 text-sm leading-6">
+            {moduleObjectives.slice(0, OBJECTIVE_PREVIEW).map((o) => (
+              <li key={o.id}>{o.statement}</li>
+            ))}
+          </ul>
+          {moduleObjectives.length > OBJECTIVE_PREVIEW ? (
+            <p className="mt-2 text-xs text-[var(--muted)]">
+              Showing {OBJECTIVE_PREVIEW} of {moduleObjectives.length}{" "}
+              objectives tagged to this module.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+
       <div className="mb-8 grid gap-4 md:grid-cols-3">
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
           <p className="text-xs text-[var(--muted)]">Module progress</p>
@@ -87,7 +134,7 @@ export default async function ModulePage({
             {percent(progressPct)} complete
           </p>
           <div className="mt-3">
-            <ProgressBar value={progressPct} />
+            <ProgressBar value={progressPct} label={`${mod.title} progress`} />
           </div>
           <Badge className="mt-3">{formatProgressState(mp?.state)}</Badge>
           <p className="mt-3 text-xs text-[var(--muted)]">
@@ -97,11 +144,30 @@ export default async function ModulePage({
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
           <p className="text-xs text-[var(--muted)]">Module assessment</p>
           <p className="mt-2 text-sm leading-6">{moduleStatus.reason}</p>
-          <Button asChild size="sm" className="mt-3" variant="secondary">
-            <Link href={`/modules/${mod.id}/exam`}>
-              {moduleStatus.examPassed ? "View results" : "Start assessment"}
-            </Link>
-          </Button>
+          {moduleStatus.lessonsMastered || moduleStatus.examPassed ? (
+            <Button asChild size="sm" className="mt-3" variant="secondary">
+              <Link href={`/modules/${mod.id}/exam`}>
+                {moduleStatus.examPassed ? "View results" : "Start assessment"}
+              </Link>
+            </Button>
+          ) : (
+            <div className="mt-3 space-y-2">
+              <Button size="sm" disabled>
+                Assessment locked
+              </Button>
+              {nextIncomplete ? (
+                <p className="text-xs text-[var(--muted)]">
+                  Next:{" "}
+                  <Link
+                    className="underline text-[var(--brand-strong)]"
+                    href={`/lessons/${nextIncomplete.id}`}
+                  >
+                    {nextIncomplete.title}
+                  </Link>
+                </p>
+              ) : null}
+            </div>
+          )}
         </div>
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
           <p className="text-xs text-[var(--muted)]">{STUDENT_COPY.questionBank}</p>
@@ -113,9 +179,19 @@ export default async function ModulePage({
               <Link href="/qbank">{STUDENT_COPY.practiceQuestions}</Link>
             </Button>
           ) : (
-            <Button size="sm" className="mt-3" disabled>
-              Locked
-            </Button>
+            <div className="mt-3 space-y-2">
+              <Button size="sm" disabled>
+                Question bank locked
+              </Button>
+              <p className="text-xs text-[var(--muted)]">
+                Finish lessons and the module assessment first, then return here
+                or open the{" "}
+                <Link href="/qbank" className="underline text-[var(--brand-strong)]">
+                  question bank
+                </Link>
+                .
+              </p>
+            </div>
           )}
         </div>
       </div>
@@ -133,7 +209,12 @@ export default async function ModulePage({
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-[var(--muted)]">Lesson {row.index}</p>
+                <p className="text-xs text-[var(--muted)]">
+                  Lesson {row.index}
+                  {row.lesson.estimatedMinutes
+                    ? ` · about ${row.lesson.estimatedMinutes} min`
+                    : ""}
+                </p>
                 <Link
                   href={`/lessons/${row.lesson.id}`}
                   className="font-medium text-[var(--brand-strong)] hover:underline"
@@ -197,14 +278,22 @@ export default async function ModulePage({
             ))}
           </ul>
         </section>
-      ) : null}
+      ) : (
+        <p className="mt-8 text-sm text-[var(--muted)]">
+          No clinical cases are linked to this module yet.
+        </p>
+      )}
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Button asChild>
-          <Link href={`/modules/${mod.id}/exam`}>
-            {moduleStatus.examPassed ? "View results" : "Start assessment"}
-          </Link>
-        </Button>
+        {moduleStatus.lessonsMastered || moduleStatus.examPassed ? (
+          <Button asChild>
+            <Link href={`/modules/${mod.id}/exam`}>
+              {moduleStatus.examPassed ? "View results" : "Start assessment"}
+            </Link>
+          </Button>
+        ) : (
+          <Button disabled>Assessment locked</Button>
+        )}
         <p className="text-sm text-[var(--muted)]">
           {moduleStatus.examPassed
             ? STUDENT_COPY.assessmentComplete

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/shared/app-shell";
+import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { LessonPlayer } from "@/components/student/lesson-player";
 import {
@@ -50,11 +51,30 @@ export default async function LessonPage({
 
   return (
     <AppShell title={lesson.title}>
-      <div className="mb-4 flex flex-wrap gap-2">
+      <Breadcrumbs
+        items={[
+          { href: "/modules", label: "Modules" },
+          ...(mod
+            ? [{ href: `/modules/${mod.id}`, label: mod.title }]
+            : []),
+          { label: lesson.title },
+        ]}
+      />
+      <div className="mb-2 flex flex-wrap items-center gap-2">
         <Badge>{formatLearnerLevel(meta.learnerLevel)}</Badge>
+        <span className="text-xs text-[var(--muted)]">
+          Training stage label for study planning—not a board difficulty score.
+        </span>
+      </div>
+      <div className="mb-4 flex flex-wrap gap-2">
         {meta.educationalRole ? (
           <Badge className="border-[var(--border)] bg-transparent">
             {formatEducationalRole(meta.educationalRole)}
+          </Badge>
+        ) : null}
+        {lesson.estimatedMinutes ? (
+          <Badge className="border-[var(--border)] bg-transparent">
+            About {lesson.estimatedMinutes} min
           </Badge>
         ) : null}
       </div>

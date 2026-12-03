@@ -268,6 +268,10 @@ export function getObjectivesForLesson(lessonId: string) {
   return objectivesBank().filter((o) => o.lessonIds.includes(lessonId));
 }
 
+export function getObjectivesForModule(moduleId: string) {
+  return objectivesBank().filter((o) => o.moduleId === moduleId);
+}
+
 export function getFlashcards(lessonId?: string) {
   // base + expansion cards; faculty cards merged async via getAllFlashcards
   if (!lessonId) return flashcards;
