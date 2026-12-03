@@ -1,6 +1,6 @@
 import { AppShell } from "@/components/shared/app-shell";
 import { ProgressBar } from "@/components/ui/badge";
-import { getAllLessons, getAllModules, getObjectives } from "@/lib/curriculum/accessors";
+import { getAllModules, getObjectives } from "@/lib/curriculum/accessors";
 import { readStudentState } from "@/lib/demo/store";
 import {
   canAccessStep1Qbank,
@@ -10,8 +10,9 @@ import {
 export default async function AdminAnalyticsPage() {
   const state = await readStudentState("user-student-1");
   const modules = await getAllModules();
-  const lessons = await getAllLessons();
-  const objectives = getObjectives();
+  // Count lessons from already-resolved modules (avoid a second full flatten copy).
+  const lessonCount = modules.reduce((n, m) => n + m.lessons.length, 0);
+  const objectiveCount = getObjectives().length;
   const masteredLessons = Object.values(state.lessonProgress).filter(
     (p) => p.state === "mastered",
   ).length;
@@ -36,8 +37,8 @@ export default async function AdminAnalyticsPage() {
       </div>
       <div className="grid gap-4 md:grid-cols-4">
         <Stat label="Modules in catalog" value={String(modules.length)} />
-        <Stat label="Lessons" value={String(lessons.length)} />
-        <Stat label="Objectives tagged" value={String(objectives.length)} />
+        <Stat label="Lessons" value={String(lessonCount)} />
+        <Stat label="Objectives tagged" value={String(objectiveCount)} />
         <Stat
           label="Demo student mastery"
           value={`${masteredModules}/${modules.length} modules`}
@@ -50,7 +51,7 @@ export default async function AdminAnalyticsPage() {
           <div>
             <p className="mb-1 text-sm">Lesson mastery</p>
             <ProgressBar
-              value={lessons.length ? masteredLessons / lessons.length : 0}
+              value={lessonCount ? masteredLessons / lessonCount : 0}
             />
           </div>
           <div>

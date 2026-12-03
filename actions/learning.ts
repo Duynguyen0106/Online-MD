@@ -257,6 +257,7 @@ export async function startQbankAttempt(input: unknown) {
   }
 
   const attemptId = newId("qbank");
+  const questionIds = questions.map((q) => q.id);
   await updateStudentState((s) => {
     s.qbankAttempts.push({
       id: attemptId,
@@ -264,7 +265,7 @@ export async function startQbankAttempt(input: unknown) {
       usmleStep: parsed.usmleStep,
       mode: parsed.mode,
       status: "in_progress",
-      questionIds: questions.map((q) => q.id),
+      questionIds,
       responses: {},
       startedAt: new Date().toISOString(),
     });
@@ -272,7 +273,17 @@ export async function startQbankAttempt(input: unknown) {
   });
 
   revalidatePath("/qbank");
-  return { ok: true as const, attemptId, questionIds: questions.map((q) => q.id) };
+  // Return stems/choices here so /qbank does not SSR the full bank (Workers memory).
+  return {
+    ok: true as const,
+    attemptId,
+    questionIds,
+    questions: questions.map((q) => ({
+      id: q.id,
+      stem: q.stem,
+      choices: q.choices,
+    })),
+  };
 }
 
 export async function submitQbankAttempt(input: unknown) {

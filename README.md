@@ -75,6 +75,10 @@ npm run deploy
 
 Config: `wrangler.jsonc`, `open-next.config.ts`. Do not commit `.dev.vars` or API tokens.
 
+### Workers plan note (error 1102)
+
+Cloudflare **Free** Workers allow only ~10ms CPU per request. This app’s curriculum catalog is large, so dynamic routes (`/qbank`, faculty review, competency, etc.) can return **`error code: 1102` (Worker exceeded resource limits)** on Free. Use **Workers Paid** for production (dashboard → Workers → Plans). Code caches the expanded curriculum per isolate to reduce repeat work after cold start.
+
 
 ## Docs
 
