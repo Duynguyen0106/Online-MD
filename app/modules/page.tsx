@@ -1,6 +1,8 @@
 import { AppShell } from "@/components/shared/app-shell";
 import { ModuleCatalogBrowser } from "@/components/student/module-catalog-browser";
 import type { ModuleCatalogCard } from "@/components/student/module-catalog";
+import { ModuleCatalogTrustStrip } from "@/components/student/module-catalog-trust";
+import { PreviewModeBanner } from "@/components/student/preview-mode-banner";
 import {
   buildLessonMeta,
   formatLearnerLevel,
@@ -63,8 +65,9 @@ export default async function ModulesIndexPage() {
   );
 
   return (
-    <AppShell title="Curriculum modules">
-      <p className="-mt-4 mb-8 max-w-3xl text-sm leading-6 text-[var(--muted)]">
+    <AppShell title="Curriculum modules" framing="preview">
+      <PreviewModeBanner />
+      <p className="mb-8 max-w-3xl text-sm leading-6 text-[var(--muted)]">
         Browse every module in the program. Open a module for lessons,
         assessments, and detailed progress. Direct links to{" "}
         <code className="rounded bg-[var(--surface-2)] px-1 py-0.5 text-xs">
@@ -77,6 +80,7 @@ export default async function ModulesIndexPage() {
         are supported.
       </p>
       <ModuleCatalogBrowser cards={cards} />
+      <ModuleCatalogTrustStrip />
     </AppShell>
   );
 }
