@@ -2,8 +2,8 @@ import Link from "next/link";
 import { AppShell } from "@/components/shared/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CurriculumOutline } from "@/components/student/curriculum-outline";
 import { CurriculumTrustStrip } from "@/components/student/curriculum-trust-strip";
+import { DashboardCurriculum } from "@/components/student/dashboard-curriculum";
 import { ResetProgressButton } from "@/components/student/reset-progress-button";
 import { STUDENT_COPY } from "@/lib/copy/student";
 import {
@@ -18,6 +18,10 @@ import {
   lessonActivityIso,
 } from "@/lib/curriculum/dashboard-resume";
 import { buildDashboardProgressStats } from "@/lib/curriculum/dashboard-progress";
+import {
+  buildModuleCatalogCards,
+  selectDashboardCurriculumByYear,
+} from "@/lib/curriculum/module-catalog-cards";
 import {
   getAllLessons,
   getAllModules,
@@ -38,6 +42,12 @@ export default async function DashboardPage() {
   const step1 = await canAccessStep1Qbank(state);
   const step2 = await canAccessStep2CkQbank(state);
   const resume = resolveDashboardResumeTarget(lessons, modules, phases, state);
+  const curriculumCards = buildModuleCatalogCards(phases, state);
+  const curriculumGroups = selectDashboardCurriculumByYear(
+    curriculumCards,
+    phases,
+    3,
+  );
   const competencyRows = await buildCompetencyMatrix(state);
   const activity = await competencyModuleActivity(state);
   const gaps = topCompetencyGaps(competencyRows, 3, {
@@ -249,37 +259,15 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      <div className="mt-10">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl">
-            Your curriculum
-          </h2>
-          <Link
-            href="/modules"
-            className="text-sm text-[var(--brand-strong)] underline"
-          >
-            Browse all modules
-          </Link>
-        </div>
-        <CurriculumOutline
-          phases={phases.map((phase) => ({
-            id: phase.id,
-            name: phase.name,
-            description: phase.description,
-            modules: phase.modules.map((mod) => {
-              const mp = state.moduleProgress[mod.id];
-              return {
-                id: mod.id,
-                title: mod.title,
-                description: mod.description,
-                isCoreClerkship: mod.isCoreClerkship,
-                progressState: mp?.state,
-                percentComplete: mp?.percentComplete ?? 0,
-              };
-            }),
-          }))}
-        />
-      </div>
+      <section aria-labelledby="your-curriculum-heading" className="mt-10 min-w-0">
+        <h2
+          id="your-curriculum-heading"
+          className="mb-4 font-[family-name:var(--font-display)] text-2xl"
+        >
+          Your curriculum
+        </h2>
+        <DashboardCurriculum groups={curriculumGroups} />
+      </section>
 
       <div className="mt-8 flex justify-end">
         <ResetProgressButton />
