@@ -70,17 +70,21 @@ export function formatProgressState(state: ProgressState | string | undefined): 
   }
 }
 
-/** CTA label for a lesson based on progress state. */
-export function lessonActionLabel(state: ProgressState | string | undefined): string {
-  switch (state) {
-    case "in_progress":
-      return "Continue lesson";
-    case "completed":
-    case "mastered":
-      return "Review lesson";
-    default:
-      return "Start lesson";
-  }
+/**
+ * CTA label for a lesson based on progress state.
+ * Any real progress (in progress, viewed blocks, or percent > 0) → Resume — never "Start lesson".
+ */
+export function lessonActionLabel(
+  state: ProgressState | string | undefined,
+  progressHint?: { viewedBlockIds?: string[]; percentComplete?: number },
+): string {
+  if (state === "completed" || state === "mastered") return "Review lesson";
+  const hasProgress =
+    state === "in_progress" ||
+    (progressHint?.viewedBlockIds?.length ?? 0) > 0 ||
+    (progressHint?.percentComplete ?? 0) > 0;
+  if (hasProgress) return "Resume";
+  return "Start lesson";
 }
 
 /** Primary catalog CTA for a module card. */
