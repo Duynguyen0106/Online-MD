@@ -37,13 +37,13 @@ function clip(text: string, max = 110): string {
   return `${t.slice(0, max - 1).trim()}…`;
 }
 
-function stableSlot(key: string): number {
+function stableSlot(key: string): 0 | 1 | 2 | 3 {
   let h = 2166136261;
   for (let i = 0; i < key.length; i++) {
     h ^= key.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
-  return (h >>> 0) % 4;
+  return ((h >>> 0) % 4) as 0 | 1 | 2 | 3;
 }
 
 /**
