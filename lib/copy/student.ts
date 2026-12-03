@@ -224,6 +224,21 @@ export function formatQuizProgress(score: number | undefined, passed: boolean): 
 }
 
 /**
+ * Lesson card duration line: human hours/minutes plus real section count.
+ * Does not invent per-section times — ContentBlock.durationSeconds is sparse.
+ * TODO: When section durationSeconds are populated, show expandable section times.
+ */
+export function formatLessonDurationWithSections(
+  minutes: number | null | undefined,
+  sectionCount: number,
+): string {
+  const duration = formatEstimatedStudyDuration(minutes);
+  const sections =
+    sectionCount === 1 ? "1 section" : `${Math.max(0, sectionCount)} sections`;
+  return `${duration} · ${sections}`;
+}
+
+/**
  * Function label for the per-lesson formative quiz on module detail cards.
  * Required for lesson mastery in code; does not hard-block next-lesson URLs.
  */

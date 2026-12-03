@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  formatLessonDurationWithSections,
   formatLessonQuizTrackedState,
   isCrypticLessonSummary,
   learnerFacingLessonSummary,
@@ -53,6 +54,27 @@ describe("formatLessonQuizTrackedState", () => {
     assert.equal(
       LESSON_QUIZ_FUNCTION_LABEL,
       "Required quiz — needed for lesson mastery",
+    );
+  });
+});
+
+describe("formatLessonDurationWithSections", () => {
+  it("pairs human duration with real section counts", () => {
+    assert.equal(
+      formatLessonDurationWithSections(300, 5),
+      "~5 hours · 5 sections",
+    );
+    assert.equal(
+      formatLessonDurationWithSections(90, 5),
+      "~1.5 hours · 5 sections",
+    );
+    assert.equal(
+      formatLessonDurationWithSections(0, 3),
+      "Duration not set · 3 sections",
+    );
+    assert.equal(
+      formatLessonDurationWithSections(60, 1),
+      "~1 hour · 1 section",
     );
   });
 });

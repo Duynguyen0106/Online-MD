@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   LESSON_QUIZ_FUNCTION_LABEL,
-  formatEstimatedStudyDuration,
+  formatLessonDurationWithSections,
   formatLessonQuizTrackedState,
   formatProgressState,
   formatSectionProgress,
@@ -210,7 +210,11 @@ export function ModuleLessonsSection({
                       <p className="text-xs text-[var(--muted)]">
                         Lesson {row.index}
                         {" · "}
-                        {formatEstimatedStudyDuration(row.estimatedMinutes)}
+                        {/* TODO: Per-section durationSeconds not populated — do not invent splits. */}
+                        {formatLessonDurationWithSections(
+                          row.estimatedMinutes,
+                          row.blocksTotal,
+                        )}
                       </p>
                       <Link
                         href={`/lessons/${row.id}`}
