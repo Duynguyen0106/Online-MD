@@ -9,9 +9,9 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       "Elastic recoil":
         "Elastic recoil is the lung’s tendency to collapse inward. The chest wall tends to spring outward. Functional residual capacity is the volume where those two recoils balance. Fibrosis increases recoil and lowers compliance. Emphysema destroys elastic tissue, so recoil falls, the lung holds more air, and expiration becomes slow.",
       "Airway resistance":
-        "Airway resistance is the pressure drop needed to drive a given flow. Most resistance sits in medium bronchi, not in the smallest airways, because small airways are arranged in parallel. Bronchoconstriction, mucus, and dynamic collapse in emphysema raise resistance and prolong expiration. Resistance raises the work of breathing without, by itself, lowering compliance.",
+        "Airway resistance is the pressure drop needed to drive a given flow. Most resistance sits in medium bronchi, not in the smallest airways, because small airways are arranged in parallel. Resistance raises the work of breathing without, by itself, lowering compliance. Bronchoconstriction, mucus, and dynamic collapse raise airway resistance, prolong expiration, and can cause wheeze.",
       "Time constants":
-        "A time constant is resistance times compliance. A high time constant means that region fills and empties slowly. In obstruction, incomplete emptying before the next breath traps gas. In a stiff lung, the time constant is short, so the lung fills quickly but needs a higher pressure for the same volume.",
+        "A time constant is resistance times compliance. A stiff lung has a short time constant, fills quickly, and needs a higher pressure for the same volume. In obstruction the time constant is long, the region empties slowly, and a short expiratory time leaves gas behind. That trapped gas creates auto-PEEP.",
       FRC:
         "Functional residual capacity is the volume left after a normal expiration. It is the oxygen reserve between breaths. Obesity, pregnancy, supine posture, and abdominal distension push the diaphragm up and lower FRC. A low FRC lets dependent airways close and makes desaturation fast during apnea.",
       "Work of breathing":
@@ -21,7 +21,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       "Elastic recoil":
         "Lost recoil in emphysema traps air and slows expiration.",
       "Airway resistance":
-        "Wheeze and a prolonged expiratory phase point to raised airway resistance.",
+        "Wheeze and a prolonged expiratory phase point to raised airway resistance from bronchoconstriction or mucus.",
       "Time constants":
         "A short expiratory time in obstruction leaves gas behind and creates auto-PEEP.",
       FRC:
@@ -97,7 +97,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       "Fibrosis diffusion limit":
         "Fibrosis thickens the alveolar-capillary membrane and reduces surface area. Oxygen equilibration takes longer. DLCO falls. Hypoxemia worsens with exercise because transit time falls while the membrane stays thick. CO2 is more soluble, so hypercapnia is a late finding.",
       "Shunt vs low V/Q":
-        "Low V/Q means ventilation is reduced relative to perfusion; raising inspired oxygen still raises the oxygen content of that blood, so PaO2 usually improves. Shunt is perfusion with no ventilation. Shunted blood never meets alveolar gas, so 100% oxygen does not fully correct the hypoxemia. Mixing a small amount of shunted blood with oxygenated blood pulls arterial content down because the oxygenated blood is already near the flat top of the hemoglobin curve.",
+        "Low V/Q means ventilation is reduced relative to perfusion; raising inspired oxygen still raises the oxygen content of that blood, so PaO2 usually improves. Mixing a small amount of shunted blood with oxygenated blood pulls arterial content down because the oxygenated blood is already near the flat top of the hemoglobin curve. Shunt is perfusion with no ventilation, so shunted blood never meets alveolar gas and hypoxemia barely moves on high inspired oxygen.",
       "A-a gradient components":
         "The alveolar-arterial oxygen gradient is PAO2 minus PaO2. PAO2 is approximately FiO2 times (atmospheric pressure minus water vapor) minus PaCO2 divided by the respiratory quotient. A normal A-a gradient with hypoxemia points to low inspired oxygen or hypoventilation. An elevated A-a gradient points to V/Q mismatch, shunt, or diffusion limitation.",
     },
@@ -179,7 +179,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       "Osmolar gap":
         "The osmolar gap is measured osmolality minus calculated osmolality. A raised gap with a high anion-gap acidosis raises concern for a toxic alcohol. The gap can fall as the alcohol is metabolized into acids, so a normal gap later does not erase an earlier ingestion. Confirm the assay and the clinical pathway.",
       "Winters formula":
-        "In metabolic acidosis, expected PaCO2 is approximately 1.5 times bicarbonate plus 8, with a range of about ±2 mm Hg. This is Winters’ formula, a teaching estimate. A PaCO2 higher than expected means respiratory compensation is inadequate and a respiratory acidosis is also present. A lower PaCO2 means a concurrent respiratory alkalosis.",
+        "In metabolic acidosis, expected PaCO2 is approximately 1.5 times bicarbonate plus 8, with a range of about ±2 mm Hg. This is Winters’ formula, a teaching estimate. A lower PaCO2 means a concurrent respiratory alkalosis. A PaCO2 above the Winters estimate means ventilation is not compensating enough and a respiratory acidosis is also present.",
       "Metabolic alkalosis chloride":
         "Metabolic alkalosis is generated by loss of acid or gain of bicarbonate, and it is maintained by volume contraction, chloride depletion, or mineralocorticoid effect. Urine chloride is low when the kidney is conserving chloride, as after vomiting or remote diuretic use. Urine chloride stays high when mineralocorticoid excess or ongoing diuretic effect prevents that conservation.",
       "Compensation limits":
@@ -223,7 +223,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       "DLCO patterns":
         "DLCO measures gas transfer. It falls in emphysema because surface area is lost, in interstitial disease because the membrane is thick, and in pulmonary vascular disease and anemia. DLCO is often preserved in extrapulmonary restriction such as neuromuscular weakness or chest-wall deformity, where the lung itself can still transfer gas. DLCO can rise in alveolar hemorrhage.",
       "Flow-volume loops":
-        "The flow-volume loop plots flow against volume. Obstruction scoops the expiratory limb. Restriction shrinks the loop but keeps a relatively preserved peak. A flattened inspiratory limb suggests variable extrathoracic obstruction. Flattening of both limbs suggests fixed upper-airway obstruction. The loop shape adds information the numbers alone miss.",
+        "The flow-volume loop plots flow against volume. A flattened inspiratory limb suggests variable extrathoracic obstruction. Flattening of both limbs suggests fixed upper-airway obstruction. The loop shape adds information the numbers alone miss. A scooped expiratory loop supports obstruction, and a truncated loop supports restriction.",
       "Mixed disease":
         "Mixed disease has both a low FEV1/FVC and a low TLC. Combined emphysema and fibrosis can show this pattern, sometimes with a DLCO lower than either disease alone would suggest. Do not call the pattern simple restriction because the ratio looks less reduced than expected; volumes and DLCO settle it.",
     },
@@ -265,7 +265,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       Remodeling:
         "Repeated inflammation can thicken the basement membrane, enlarge smooth muscle, and increase mucus glands. Remodeling makes obstruction less fully reversible. A chronic severe patient can therefore have a persistent low FEV1 even between attacks.",
       Triggers:
-        "Triggers include allergen, viral infection, exercise, cold air, smoke, and some drugs such as nonselective beta blockers or aspirin in susceptible patients. The trigger starts an attack. It does not replace the underlying hyperresponsive airway.",
+        "Triggers include allergen, viral infection, exercise, cold air, smoke, and some drugs such as nonselective beta blockers or aspirin in susceptible patients. Name the trigger and the underlying airway disease as separate facts: the trigger starts an attack, and the hyperresponsive airway is why that trigger narrows the airway.",
       "Status mechanisms":
         "In a severe attack, widespread bronchoconstriction, mucosal edema, and mucus plugging raise resistance and trap gas. The patient hyperinflates, work of breathing rises, and CO2, which was low early from hyperventilation, begins to rise as the muscles tire. A normalizing or rising PaCO2 in a tiring asthmatic is a danger sign, not improvement.",
     },
@@ -517,7 +517,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       OHS:
         "Obesity hypoventilation is daytime hypercapnia in a patient with obesity when other causes of hypoventilation do not fully explain the CO2 retention. The chest wall and abdomen lower compliance and FRC, work of breathing rises, and the CO2 response can be blunted. Many patients also have obstructive sleep apnea. Awake hypercapnia is the feature that separates obesity hypoventilation from OSA alone.",
       "Hypoxemia/hypercapnia nights":
-        "During obstruction, ventilation falls, so PaO2 falls and PaCO2 rises. Arousals restore airflow, and gases recover until the next event. Repeated cycles produce intermittent hypoxemia. Morning headache or daytime sleepiness can be the waking clue to nocturnal CO2 retention.",
+        "Arousals restore airflow, and gases recover until the next event. Repeated cycles produce intermittent hypoxemia. Morning headache or daytime sleepiness can be the waking clue to nocturnal CO2 retention. During obstruction, ventilation falls, so nocturnal desaturation tracks the periods of reduced airflow as PaO2 falls.",
       "CV sequelae":
         "Each arousal raises sympathetic tone. Intermittent hypoxemia and surges in blood pressure promote hypertension and strain the right heart when hypoxemia is sustained. Treating the obstructed airway reduces these repetitive loads. Device choice follows current sleep guidance.",
     },
@@ -637,7 +637,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
   "y2-pulm-tb-immuno": {
     points: {
       "Caseating granuloma":
-        "Mycobacterium tuberculosis is taken up by macrophages but resists killing. T cells and macrophages wall the organisms off in a granuloma. Caseation is the cheese-like necrosis in the center. The granuloma contains infection. It does not always sterilize it. Loss of that containment allows reactivation.",
+        "Mycobacterium tuberculosis is taken up by macrophages but resists killing. T cells and macrophages wall the organisms off in a granuloma. The granuloma contains infection and does not always sterilize it. Loss of that containment allows reactivation. Caseating granulomas fit mycobacterial infection more than the noncaseating granulomas of sarcoid.",
       "TNF importance":
         "Tumor necrosis factor helps maintain granulomas. TNF inhibitors used for inflammatory disease can release contained mycobacteria. That is why latent tuberculosis is sought before those drugs are started. The drug does not create the infection; it weakens the wall around an existing one.",
       "Reactivation apex":
@@ -723,7 +723,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       "Hypoxic ventilatory response":
         "At altitude, inspired oxygen pressure falls because barometric pressure falls. Alveolar and arterial PO2 fall. Peripheral chemoreceptors increase ventilation. That hypoxic ventilatory response is the first acclimatization step. It raises alveolar PO2 toward a safer level, at the cost of a lower PaCO2.",
       "Respiratory alkalosis":
-        "Hyperventilation lowers PaCO2 and raises pH. The kidney later excretes bicarbonate, which brings pH back toward normal while ventilation stays high. This is chronic respiratory alkalosis with renal compensation. Acetazolamide, when used for altitude illness prevention, causes a metabolic acidosis that further stimulates ventilation; the decision to use it follows current travel guidance.",
+        "The kidney later excretes bicarbonate, which brings pH back toward normal while ventilation stays high. This later pattern is chronic respiratory alkalosis with renal compensation. Acetazolamide, when used for altitude illness prevention, causes a metabolic acidosis that further stimulates ventilation; the decision to use it follows current travel guidance. Early at altitude, hyperventilation lowers PaCO2 and raises pH, which is acute respiratory alkalosis.",
       "HAPE/HACE":
         "High-altitude pulmonary edema is noncardiogenic edema from uneven hypoxic pulmonary vasoconstriction and high capillary pressure in overperfused regions. High-altitude cerebral edema is brain swelling with headache, ataxia, and altered consciousness. Descent and oxygen are the core treatments. Drug doses follow current wilderness or travel protocols.",
       "Acclimatization Hb":
@@ -807,9 +807,9 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       "↑ventilation":
         "Progesterone stimulates ventilation. Tidal volume and minute ventilation rise, often more than respiratory rate. PaCO2 falls, typically to about 28–32 mm Hg, and the kidney excretes bicarbonate so pH stays near normal. A PaCO2 of 40 mm Hg in late pregnancy is therefore relatively high, not reassuringly normal. Confirm local reference ranges.",
       "↓FRC":
-        "The gravid uterus pushes the diaphragm up. Expiratory reserve volume and residual volume fall, so FRC falls. Closing capacity can exceed FRC, especially when supine, so small airways close during tidal breathing. Oxygen reserve between breaths is smaller.",
+        "The gravid uterus pushes the diaphragm up. Expiratory reserve volume and residual volume fall, so FRC falls. Closing capacity can exceed FRC, especially when supine, so small airways close during tidal breathing. Oxygen reserve between breaths is smaller, so rapid desaturation during apnea follows the lower FRC.",
       "Dyspnea common":
-        "Dyspnea is common because ventilation has risen and the diaphragm is loaded. The patient can speak, oxygenation is normal, and there is no fever or unilateral finding. Dyspnea with hypoxia, chest pain, hemoptysis, or sudden severe breathlessness is not the ordinary dyspnea of pregnancy.",
+        "The patient can speak, oxygenation is normal, and there is no fever or unilateral finding. Dyspnea with hypoxia, chest pain, hemoptysis, or sudden severe breathlessness is not the ordinary dyspnea of pregnancy. Dyspnea with a normal saturation and no other findings can be physiologic, because ventilation has risen and the diaphragm is loaded.",
       "Asthma course variable":
         "Asthma may improve, worsen, or stay the same in pregnancy. Poor control raises risk to the mother and fetus, so indicated inhaled therapy is continued. The teaching point is that pregnancy does not automatically improve asthma, and uncontrolled disease is more dangerous than the usual controller medicines. Drug choices follow current obstetric and asthma guidance.",
       "PE risk":
@@ -1017,7 +1017,7 @@ export const PULM_TEACHING: Record<string, PulmTeaching> = {
       "Driving pressure":
         "Driving pressure is plateau pressure minus PEEP. It estimates the tidal stretch of the respiratory system. A high driving pressure means the tidal volume is large relative to compliance. In ARDS, limiting driving pressure is part of protecting the small aerated lung. Targets follow current ventilator protocols.",
       "Auto-PEEP":
-        "Auto-PEEP is pressure left in the alveoli at end-expiration because the lung has not finished emptying. It is common in obstruction when expiratory time is short. The patient must overcome that pressure before the next breath can draw gas in, and venous return can fall. Lengthening expiration, treating obstruction, and checking for stacked breaths reduce it.",
+        "Auto-PEEP is pressure left in the alveoli at end-expiration because the lung has not finished emptying. It is common in obstruction when expiratory time is short. The patient must overcome that pressure before the next breath can draw gas in. Lengthening expiration, treating obstruction, and checking for stacked breaths reduce it. Hypotension after stacked breaths can be auto-PEEP reducing venous return.",
       "Dead space vent":
         "Ventilator dead space includes the circuit and anatomic dead space, plus alveolar dead space from unperfused ventilated units. A rising PaCO2 with an unchanged minute ventilation can mean dead space has increased, as in PE or overdistension that compresses capillaries. Increasing ventilation clears CO2 only from units that are still perfused.",
       "Permissive hypercapnia":

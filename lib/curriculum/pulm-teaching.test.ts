@@ -109,6 +109,14 @@ describe("respiratory teaching sequence", () => {
     const mechanicsBody = mechanics ? lessonBody(mechanics) : "";
     assert.match(mechanicsBody, /Elastic recoil is the lung/);
     assert.match(mechanicsBody, /time constant is resistance times compliance/);
+    assert.match(
+      mechanicsBody,
+      /In obstruction the time constant is long, the region empties slowly, and a short expiratory time leaves gas behind/,
+    );
+    assert.doesNotMatch(
+      mechanicsBody,
+      /creates auto-PEEP\. The mechanism is: In a stiff lung/,
+    );
     assert.doesNotMatch(mechanicsBody, /Insult → adaptation/);
     assert.doesNotMatch(mechanicsBody, /pathophys-insult/);
     assert.doesNotMatch(mechanicsBody, /Clinical threads/);
@@ -189,6 +197,30 @@ describe("respiratory teaching sequence", () => {
     const berlin = questions["qq-pulm-4"];
     assert.match(berlin.stem, /PEEP of 8/);
     assert.match(berlin.stem, /PaO2\/FiO2 of 180/);
+
+    const altitudeObjective = getObjectivesForLesson("les-cat-y2-pulm-alt").find((objective) =>
+      objective.statement.includes("acute respiratory alkalosis"),
+    );
+    assert.match(
+      altitudeObjective?.statement ?? "",
+      /acute respiratory alkalosis/,
+    );
+    assert.doesNotMatch(
+      altitudeObjective?.statement ?? "",
+      /chronic respiratory alkalosis with renal compensation/,
+    );
+
+    const shuntObjective = getObjectivesForLesson("les-cat-y2-pulm-gas-exchange").find((objective) =>
+      objective.statement.includes("barely moves on high inspired oxygen") ||
+      objective.statement.includes("Shunt hypoxemia"),
+    );
+    assert.match(shuntObjective?.statement ?? "", /never meets alveolar gas|shunt/i);
+
+    const wintersObjective = getObjectivesForLesson("les-cat-y2-pulm-abg-advanced").find((objective) =>
+      objective.statement.includes("Winters"),
+    );
+    assert.match(wintersObjective?.statement ?? "", /not compensating enough|inadequate/);
+    assert.doesNotMatch(wintersObjective?.statement ?? "", /concurrent respiratory alkalosis/);
 
     const ardsQuestion = questions["qq-cat-y2-pulm-ards-path"];
     const ardsCorrect = ardsQuestion.choices.find(
