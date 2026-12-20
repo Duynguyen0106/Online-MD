@@ -862,7 +862,7 @@ DNA --(transcription)--> RNA --(splicing/export)--> mRNA --(translation)--> poly
          ^ mutations can hit any arrow
 \`\`\`
 
-Annotate where NMD, chaperones, and proteasomes intervene.`,
+NMD removes transcripts with a premature stop. Chaperones fold the new chain. Misfolded proteins are tagged and degraded by the proteasome.`,
                     ),
                   ],
                 },

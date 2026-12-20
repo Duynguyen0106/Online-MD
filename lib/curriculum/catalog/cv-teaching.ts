@@ -347,9 +347,9 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "Rheumatic heart":
         "Acute rheumatic fever can cause pancarditis after group A streptococcal pharyngitis. Aschoff bodies and Anitschkow cells are the histologic markers. Chronic rheumatic disease scars the mitral valve, with commissural fusion and stenosis.",
       "Endocarditis vegetations":
-        "Infective endocarditis produces vegetations of fibrin, platelets, organisms, and inflammatory cells on a valve. Acute disease can destroy a previously normal valve. Subacute disease more often infects a previously abnormal valve and destroys tissue more slowly.",
+        "Infective endocarditis produces vegetations of fibrin, platelets, organisms, and inflammatory cells on a valve. Acute disease can destroy a previously normal valve. Subacute disease more often infects a previously abnormal valve and destroys tissue more slowly. A vegetation can embolize and can destroy valve tissue.",
       Cardiomyopathies:
-        "Dilated cardiomyopathy enlarges the chambers and reduces systolic function. Hypertrophic cardiomyopathy thickens the wall, often the septum, and can obstruct outflow. Restrictive cardiomyopathy stiffens the ventricle and impairs filling. Each pattern has a different failure mode.",
+        "Dilated cardiomyopathy enlarges the chambers and reduces systolic function. Hypertrophic cardiomyopathy thickens the wall, often the septum, and can obstruct outflow. Restrictive cardiomyopathy stiffens the ventricle and impairs filling. Dilation fails by weak emptying, hypertrophy can fail by obstruction, and restriction fails by poor filling.",
       Pericarditis:
         "Acute pericarditis is inflammation of the pericardium and can produce fibrinous exudate. A large effusion can progress to tamponade if pericardial pressure limits filling. Healing with fibrosis can produce constriction.",
     },
@@ -775,7 +775,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
     },
     clinical: {
       "Virchow triad":
-        "Name which of stasis, injury, or hypercoagulability is present.",
+        "A venous thrombus is explained by stasis, endothelial injury, hypercoagulability, or more than one of these.",
       "Proximal DVT risk":
         "Popliteal or more proximal clot has a higher embolic risk than isolated calf clot.",
       "PE downstream":
@@ -891,7 +891,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       Automaticity:
         "Automaticity is spontaneous phase-4 depolarization. Sinus automaticity is normal. Enhanced automaticity in atrial or ventricular tissue can cause ectopic tachycardia. Escape rhythms are automaticity appearing when the sinus node fails.",
       "Triggered activity afterdepolarizations":
-        "Early afterdepolarizations occur during repolarization and are promoted by a long QT. Delayed afterdepolarizations occur after repolarization and are promoted by calcium overload, as in digoxin toxicity. Either can trigger an extra beat.",
+        "Early afterdepolarizations occur during repolarization and are promoted by a long QT. Delayed afterdepolarizations occur after repolarization and are promoted by calcium overload, as in digoxin toxicity. A long QT or a digoxin effect therefore points to triggered beats.",
       Reentry:
         "Reentry needs two pathways, unidirectional block in one pathway, and slow conduction so the blocked pathway recovers in time to be reentered. Most sustained tachycardias use a reentrant circuit.",
       "WPW accessory":
