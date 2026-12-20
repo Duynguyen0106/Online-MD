@@ -65,6 +65,54 @@ export const depthObjectives: Objective[] = [
     lessonIds: ["les-pulm-4"],
   },
   {
+    id: "obj-pulm-3b",
+    code: "OBJ-P1-PULM-003B",
+    statement:
+      "Explain how acute PE raises right-ventricular afterload and can cause obstructive shock.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-3"],
+  },
+  {
+    id: "obj-pulm-3c",
+    code: "OBJ-P1-PULM-003C",
+    statement:
+      "Distinguish high-risk PE with hypotension from PE that impairs gas exchange without shock.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-3"],
+  },
+  {
+    id: "obj-pulm-4b",
+    code: "OBJ-P1-PULM-004B",
+    statement:
+      "Explain why ARDS produces shunt and low compliance after alveolar-capillary barrier injury.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-4"],
+  },
+  {
+    id: "obj-pulm-4c",
+    code: "OBJ-P1-PULM-004C",
+    statement:
+      "State the Berlin teaching requirements, including PEEP and the lack of a full cardiac explanation, and confirm the current definition before clinical use.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-4"],
+  },
+  {
     id: "obj-gi-3",
     code: "OBJ-P1-GI-003",
     statement:
@@ -224,7 +272,7 @@ export const depthQuizQuestions: QuizQuestion[] = [
   ),
   q(
     "qq-pulm-4",
-    "Bilateral infiltrates, PaO2/FiO2 ≤300, and noncardiogenic context after sepsis best supports:",
+    "One week after sepsis, bilateral opacities, PaO2/FiO2 of 180 on PEEP of 8 cm H2O, and no full explanation by heart failure best supports:",
     [
       "ARDS physiology with impaired gas exchange",
       "Isolated tension pneumothorax as the only explanation",
@@ -232,7 +280,7 @@ export const depthQuizQuestions: QuizQuestion[] = [
       "Pure metabolic alkalosis without lung injury",
     ],
     0,
-    "ARDS is defined by acute hypoxemic respiratory failure with bilateral opacities not fully explained by heart failure/fluid overload.",
+    "The Berlin teaching frame for ARDS is acute hypoxemic respiratory failure with bilateral opacities, oxygenation measured on at least 5 cm H2O of PEEP, and no full explanation by heart failure or fluid overload. Confirm the current definition in clinical care.",
     { lessonId: "les-pulm-4", sequence: 1, objectiveId: "obj-pulm-4" },
   ),
   q(
@@ -611,7 +659,7 @@ export const depthClinicalCases: ClinicalCase[] = [
       },
       {
         id: "p2",
-        prompt: "What bedside findings would raise concern for massive/high-risk PE?",
+        prompt: "What bedside findings would raise concern for high-risk PE with obstructive shock?",
         expectedFocus: "Hypotension, RV strain signs, syncope",
       },
       {
@@ -626,7 +674,7 @@ export const depthClinicalCases: ClinicalCase[] = [
       },
     ],
     teachingPoints:
-      "Clear lungs + sudden hypoxia after surgery is PE until the workup says otherwise.",
+      "Sudden hypoxia with clear lungs after surgery keeps PE high on the differential. Dead space and V/Q mismatch explain the hypoxia, and hypotension means high-risk obstructive shock. Atelectasis, pneumonia, bleeding, and fluid overload remain competing explanations until the workup sorts them.",
     objectiveIds: ["obj-pulm-3"],
     status: "published",
   },
@@ -902,23 +950,24 @@ Do not send an unstable patient for outpatient rhythm monitoring. Do not delay e
                     "con-pulm-3a",
                     "PE from first principles",
                     1,
-                    `## Gas exchange
-Occluded pulmonary arteries → ventilated alveoli with little/no perfusion (**increased physiologic dead space**) plus redistribution that worsens V/Q matching → hypoxemia and elevated A–a gradient. Hyperventilation often lowers PaCO2.
+                    `A pulmonary embolus blocks arterial flow to alveoli that are still ventilated. Those units become alveolar dead space: air enters, but no blood arrives to exchange gas. Physiologic dead space rises. The patient usually hyperventilates, so PaCO2 falls rather than rises. Blood that would have flowed through the blocked vessels is redistributed to the remaining lung. That redistribution worsens V/Q matching, which is why PaO2 falls and the A-a gradient widens.
 
-## Hemodynamics
-Sudden rise in pulmonary vascular resistance → RV strain/failure → obstructive shock in high-burden PE.
+The right ventricle is built for a low-pressure circuit. A sudden clot raises pulmonary vascular resistance. Right-ventricular afterload rises, the ventricle dilates, and its stroke volume falls. Left-ventricular filling then falls because less blood crosses the lungs. High-risk PE is this sequence carried to hypotension: obstructive shock from acute right-ventricular failure. Intermediate-risk PE can show right-ventricular strain on imaging or biomarkers without hypotension. Older labels such as massive and submassive PE are still heard; the physiologic distinction is whether output and blood pressure have failed.
 
-## Clinical reasoning (education)
-Pretest probability + D-dimer/imaging pathways vary by setting. Your job as a learner: recognize PE phenotypes (sudden dyspnea, clear lungs, risk factors) and understand *why* hypoxia and hypotension occur.
+Infarction is less common than PE itself. The lung can still receive oxygen from bronchial arteries and from alveolar gas, so ischemia does not always become infarction. When infarction occurs, pain is often pleuritic and hemoptysis can appear.
 
-Never invent institutional dosing for thrombolysis from memory in this course — learn indications conceptually and follow supervised protocols.`,
+Clear lungs do not exclude PE. The embolus is in the vessel, not in the airspace, so crackles and consolidation may be absent. Sudden dyspnea, hypoxia, tachycardia, and a risk such as recent surgery or immobility are the clues. Pretest probability decides whether a D-dimer is useful or whether imaging is the next step. Pathways differ by setting. Learn why hypoxia and hypotension occur, and follow supervised protocols for anticoagulation and reperfusion. Do not invent a thrombolytic dose from this lesson.
+
+Right-ventricular strain can appear before blood pressure falls. A dilated right ventricle, a raised troponin, or a raised natriuretic peptide can mark intermediate-risk disease while the patient is still normotensive. Those findings raise concern. They do not by themselves equal high-risk PE. Syncope, rising lactate, and a falling blood pressure mean output has failed and support must escalate.
+
+The diagnostic path starts with probability. In a low-probability patient, a negative D-dimer can make PE unlikely. In a high-probability patient, imaging is the next step and a D-dimer does not exclude the clot. CT pulmonary angiography shows the vessel. Ventilation-perfusion imaging is an alternative when contrast is unsafe. The test choice follows current guidance and the patient’s kidney function, pregnancy status, and stability. Unstable patients are stabilized first.`,
                   ),
                   vignette(
                     "blk-pulm-3a-x",
                     "con-pulm-3a",
                     "Vignette: postop hypoxia",
                     2,
-                    `Orthopedic surgery day 3, SpO2 88%, clear lungs. Explain physiology and red flags for high-risk PE.`,
+                    `Three days after hip fixation, a patient becomes suddenly breathless. The lungs are clear, the heart rate is 118, and SpO2 is 88% on room air. Blood pressure is 86/54 mm Hg. The clear lungs fit a vascular event better than pneumonia. Dead space and redistributed flow explain the hypoxemia. Hypotension means the right ventricle is failing against a sudden rise in afterload, so this is high-risk PE and obstructive shock. Worsening hypoxia, syncope, or further hypotension are reasons to escalate support immediately.`,
                   ),
                 ],
               },
@@ -948,14 +997,22 @@ Never invent institutional dosing for thrombolysis from memory in this course �
                     "con-pulm-4a",
                     "Two roads to wet lungs",
                     1,
-                    `## Cardiogenic (hydrostatic)
-Elevated left atrial / pulmonary venous pressure pushes fluid across an otherwise relatively intact barrier.
+                    `Pulmonary edema has two pressure stories.
 
-## ARDS (permeability)
-Diffuse alveolar damage → protein-rich edema, surfactant dysfunction, shunt physiology, bilateral opacities, hypoxemia not fully explained by heart failure.
+In cardiogenic edema, left-atrial and pulmonary venous pressure are high. Hydrostatic pressure drives fluid across a barrier that is still relatively intact. The fluid is protein-poor compared with plasma. The patient often has orthopnea, elevated neck veins, and a cardiac cause such as left-ventricular failure or mitral disease. Diuresis and treatment of the filling pressure address the mechanism.
 
-## Bedside teaching
-History (sepsis, aspiration, trauma, pancreatitis), exam, BNP/echo context, and response to therapy help separate phenotypes. Lung-protective ventilation concepts matter clinically; exact vent settings are protocolized.`,
+In ARDS, the alveolar-capillary barrier itself is injured. Protein-rich fluid floods the alveolus. This is diffuse alveolar damage. Surfactant is inactivated, alveoli collapse, and compliance falls. Perfused alveoli that are flooded or collapsed become shunt units, so hypoxemia is severe. The Berlin teaching frame requires acute onset, bilateral opacities, respiratory failure not fully explained by heart failure or fluid overload, and impaired oxygenation on at least 5 cm H2O of PEEP or CPAP. Confirm the current definition before applying a cutoff. Sepsis, aspiration, trauma, and pancreatitis are common triggers.
+
+The bedside separation uses the story, the examination, and whether the heart can explain the edema. BNP and echocardiography add context; they do not replace the definition. Once the patient is ventilated, the lung is stiff and the aerated portion is small. Lung-protective ventilation limits tidal volume and plateau pressure so the remaining lung is not overdistended. Exact settings follow current protocols. Oxygen alone does not treat the shunt or the stiffness.
+
+A patient with bilateral opacities after sepsis can still have cardiogenic edema. If the history, examination, and cardiac testing fully explain the fluid, the syndrome is not ARDS. If they do not, permeability injury is the working mechanism.`,
+                  ),
+                  vignette(
+                    "blk-pulm-4a-x",
+                    "con-pulm-4a",
+                    "Vignette: bilateral opacities after sepsis",
+                    2,
+                    `Two days after septic shock, a patient is intubated. The radiograph shows bilateral opacities. PaO2/FiO2 is 140 on PEEP of 10 cm H2O. The history and echo do not fully explain the edema as heart failure. The mechanism is permeability injury: protein-rich fluid, shunt, and a stiff lung. Oxygenation is impaired on PEEP, onset is acute, and opacities are bilateral, so the Berlin teaching frame fits. Exact severity cutoffs and ventilator targets follow current guidance. A diuretic alone would treat a hydrostatic problem this patient does not fully have.`,
                   ),
                 ],
               },

@@ -60,6 +60,30 @@ export const wave4Objectives: Objective[] = [
     lessonIds: ["les-pulm-5"],
   },
   {
+    id: "obj-pulm-5b",
+    code: "OBJ-P1-PULM-005B",
+    statement:
+      "Explain why emphysema lowers DLCO while reversible asthma usually does not destroy alveolar surface area.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-5"],
+  },
+  {
+    id: "obj-pulm-5c",
+    code: "OBJ-P1-PULM-005C",
+    statement:
+      "Name the first physiologic priorities in an obstructive exacerbation: oxygen to a target, bronchodilation, and support if ventilation is failing.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Management",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-5"],
+  },
+  {
     id: "obj-renal-5",
     code: "OBJ-P1-REN-005",
     statement:
@@ -770,18 +794,31 @@ Name the valve lesion. Explain the pressure load on the left ventricle, why stro
           lessonId: "les-pulm-5",
           title: "Reversible vs fixed obstruction",
           sequence: 1,
-          summary: "Spirometry and smoking history separate phenotypes; acute care shares airway priorities.",
+          summary: "Asthma is reversible inflammatory obstruction. COPD destroys recoil or inflames airways, and DLCO falls in emphysema.",
           blocks: [
             reading(
               "blk-pulm-5a-r",
               "con-pulm-5a",
               "Obstructive disease map",
               1,
-              `**Asthma**: episodic reversible obstruction, eosinophilic/Th2 inflammation common, hyperresponsiveness, nocturnal symptoms.  
-**COPD**: smoking/α1-AT contexts; emphysema (alveolar destruction, ↓DLCO) vs chronic bronchitis (productive cough). Obstruction largely irreversible.
+              `Asthma and COPD both obstruct airflow, but the obstruction is built differently.
 
-### Acute exacerbation priorities (educational)
-Oxygen to target sats, bronchodilators, steroids when indicated, ventilatory support if failing — exact regimens are protocolized.`,
+In asthma, the airway is inflamed and hyperresponsive. Smooth muscle constricts, the wall swells, and mucus narrows the lumen. The obstruction is often reversible. Type 2 inflammation is the classic path: allergen is presented, IgE is made, mast cells release mediators, and eosinophils are recruited. Not every phenotype is eosinophilic. Night symptoms, triggers, and a fall in FEV1 that improves after a bronchodilator fit this mechanism. Remodeling from repeated inflammation can make later obstruction less fully reversible.
+
+In COPD, exposure, usually smoking, injures airways and alveoli. Emphysema destroys alveolar walls, so elastic recoil falls, the lung holds air, and DLCO falls because surface area is lost. Chronic bronchitis is productive cough from airway inflammation and mucus. The obstruction is largely irreversible. Alpha-1 antitrypsin deficiency removes the protease brake and produces panacinar emphysema, often in a younger adult and often at the bases.
+
+Spirometry in both is obstructive: FEV1/FVC is low. History, reversibility, DLCO, and imaging separate the phenotypes. A smoker with a barrel chest and low DLCO has lost recoil and surface area. A younger patient with episodic wheeze and a reversible ratio has not.
+
+An exacerbation is a flare of the same mechanism. Work of breathing rises. Oxygen is titrated to a target saturation; in COPD, excess oxygen can worsen hypercapnia in some patients. Bronchodilators open the airway. Systemic steroids treat the inflammatory flare when indicated. Ventilatory support is for a patient who is tiring or retaining CO2. Exact regimens follow current pathways. Learn the mechanism first, then the supervised protocol.
+
+A quiet chest in severe asthma is a danger sign, not improvement. Air entry has fallen because the airways are critically narrow. Rising CO2 in a tiring patient means ventilation is failing. Peak flow and FEV1 quantify obstruction, but the examination and the blood gas decide whether support is urgent.`,
+            ),
+            vignette(
+              "blk-pulm-5a-x",
+              "con-pulm-5a",
+              "Vignette: wheeze in two patients",
+              2,
+              `A 24-year-old has night cough, wheeze after a viral illness, and an FEV1 that rises after a bronchodilator. The obstruction is reversible, and the mechanism is airway hyperresponsiveness with inflammation. A 68-year-old with 40 pack-years has progressive dyspnea, a barrel chest, and DLCO 45% of predicted. The obstruction is chronic, recoil is lost, and surface area is gone. Both have a low FEV1/FVC ratio. The ratio names obstruction. The history and DLCO name which obstruction it is.`,
             ),
           ],
         },

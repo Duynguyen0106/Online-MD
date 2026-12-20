@@ -161,7 +161,7 @@ export function ensureSourcesFooter(lesson: Lesson): Lesson {
   return { ...lesson, concepts };
 }
 
-/** Keep cell-mol seed lessons on their own mechanism, in reading order. */
+/** Keep taught seed lessons on their own mechanism, in reading order. */
 function enhanceCellMolSeedLesson(lesson: Lesson): Lesson {
   const points = collectPoints(lesson);
   const prior = existingReadingMarkdown(lesson);
@@ -259,7 +259,9 @@ export function enhanceThinSeedLesson(
     module.id === "mod-cell-mol" ||
     lesson.moduleId === "mod-cell-mol" ||
     module.id === "mod-cv" ||
-    lesson.moduleId === "mod-cv"
+    lesson.moduleId === "mod-cv" ||
+    module.id === "mod-pulm" ||
+    lesson.moduleId === "mod-pulm"
   ) {
     return enhanceCellMolSeedLesson(lesson);
   }

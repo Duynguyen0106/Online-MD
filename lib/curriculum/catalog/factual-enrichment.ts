@@ -94,8 +94,8 @@ Glucose is phosphorylated by **hexokinase** (most tissues; low Km; inhibited by 
     prose: `**Valvular physics.** Stenosis limits forward flow (pressure overload upstream); regurgitation creates volume overload. Timing (sys/dias), location, and radiation map the lesion. Critical AS features delayed carotid upstroke and narrowed pulse pressure; chronic MR tolerates larger volumes until late failure.`,
   },
   {
-    test: /shock|microcirculation|distributive|cardiogenic|obstructive|hypovolemic/i,
-    prose: `**Shock phenotypes.** Hypovolemic shock is low cardiac output from lost circulating volume. Early septic (distributive) shock is vasodilated and may become high-output after volume resuscitation. Cardiogenic shock is pump failure. Obstructive shock includes tamponade, massive pulmonary embolism, and tension pneumothorax. Lactate and mentation track tissue perfusion. Fluids help some shocks and harm others.`,
+    test: /shock|microcirculation|distributive|cardiogenic|obstructive shock|hypovolemic/i,
+    prose: `**Shock phenotypes.** Hypovolemic shock is low cardiac output from lost circulating volume. Early septic (distributive) shock is vasodilated and may become high-output after volume resuscitation. Cardiogenic shock is pump failure. Obstructive shock includes tamponade, high-risk pulmonary embolism, and tension pneumothorax. Lactate and mentation track tissue perfusion. Fluids help some shocks and harm others.`,
   },
   {
     test: /pericard|tamponade|constrictive|pulsus paradox/i,
@@ -197,7 +197,7 @@ Glucose is phosphorylated by **hexokinase** (most tissues; low Km; inhibited by 
   },
   {
     test: /\bpe\b|pulm(?:onary)?\s+embol|wells\s+score|ctpa|\bd-?dimer\b/i,
-    prose: `**PE.** Pretest probability guides D-dimer vs CTPA/VQ. Massive PE = hypotension; submassive shows RV strain. Anticoagulate when suspicion is high and bleeding risk allows; systemic thrombolysis is for selected high-risk cases.`,
+    prose: `**PE.** Pretest probability guides D-dimer vs CTPA/VQ. High-risk PE is hemodynamic instability from acute right-ventricular pressure overload. Intermediate-risk PE can show RV strain without hypotension. Anticoagulate when suspicion is high and bleeding risk allows; systemic thrombolysis is for selected high-risk cases. Confirm current pathways before applying a label or a regimen.`,
   },
   {
     test: /\bstroke\b|\btpa\b|\btnk\b|last known well|\bich\b|intracranial hemorrhage/i,
@@ -404,7 +404,7 @@ Glucose is phosphorylated by **hexokinase** (most tissues; low Km; inhibited by 
     prose: `**Cardiac EP.** Phase 0 = fast Na⁺. Delayed rectifiers govern repolarization; long QT predisposes to torsades. Class I/III drugs leave ECG footprints and proarrhythmia risks.`,
   },
   {
-    test: /starling|preload|afterload|contractility|cardiac output/i,
+    test: /frank.?starling|starling curve|starling law|preload|afterload|contractility|cardiac output/i,
     prose: `**CV physiology.** CO = HR × SV; SV depends on preload, afterload, contractility. Frank–Starling is preload responsiveness until the flat curve. Match pressors/inotropes to shock phenotype.`,
   },
   {

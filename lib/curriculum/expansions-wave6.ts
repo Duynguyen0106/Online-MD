@@ -96,10 +96,58 @@ export const wave6Objectives: Objective[] = [
     lessonIds: ["les-pulm-6"],
   },
   {
+    id: "obj-pulm-6b",
+    code: "OBJ-P1-PULM-006B",
+    statement:
+      "Use pH, PaCO2, and bicarbonate to name acute respiratory acidosis from hypoventilation.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Physiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-6"],
+  },
+  {
+    id: "obj-pulm-6c",
+    code: "OBJ-P1-PULM-006C",
+    statement:
+      "Use Winter’s formula or an expected compensation to recognize a mixed acid-base disorder.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Physiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-6"],
+  },
+  {
     id: "obj-pulm-7",
     code: "OBJ-P1-PULM-007",
     statement:
       "Localize pleural effusions as transudate vs exudate using Light criteria logic.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-7"],
+  },
+  {
+    id: "obj-pulm-7b",
+    code: "OBJ-P1-PULM-007B",
+    statement:
+      "Apply Light’s criteria correctly: any one criterion classifies pleural fluid as an exudate.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-7"],
+  },
+  {
+    id: "obj-pulm-7c",
+    code: "OBJ-P1-PULM-007C",
+    statement:
+      "Separate hydrostatic transudates from exudates caused by pleural leak or lymphatic failure.",
     usmleStep: "step1",
     organSystem: "Respiratory",
     physicianTask: "Diagnosis",
@@ -271,15 +319,15 @@ export const wave6QuizQuestions: QuizQuestion[] = [
   ),
   q(
     "qq-pulm-7",
-    "Pleural fluid protein/serum protein >0.5 and LDH criteria met — effusion type?",
+    "Pleural-fluid protein divided by serum protein is 0.62, and the LDH values are not yet back. How should the effusion be classified?",
     [
-      "Exudate (Light criteria)",
-      "Transudate from CHF exclusively",
-      "Normal pleural fluid",
-      "Always chylothorax",
+      "Exudate, because any one Light criterion is enough",
+      "Transudate, because heart failure is the only cause until all three criteria are met",
+      "Normal pleural fluid, because a protein ratio alone never classifies an effusion",
+      "Chylothorax, because a high protein ratio proves lymph in the pleural space",
     ],
     0,
-    "Light criteria positive → exudate; pursue infection/malignancy/PE/etc.",
+    "Light’s criteria classify pleural fluid as an exudate when any one of the protein ratio, LDH ratio, or pleural LDH threshold is exceeded. Confirm the laboratory limits in use.",
     { lessonId: "les-pulm-7", objectiveId: "obj-pulm-7" },
   ),
   q(
@@ -849,26 +897,37 @@ Check secondary causes when lipids extreme; monitor adherence and muscle/liver s
           lessonId: "les-pulm-6",
           title: "pH first, then the partner",
           sequence: 1,
-          summary: "Systematic ABG reading prevents missing mixed disorders.",
+          summary: "pH names acidemia or alkalemia. PaCO2 and bicarbonate name the primary process. Incomplete compensation means a mixed disorder.",
           blocks: [
             reading(
               "blk-pulm-6a-r",
               "con-pulm-6a",
               "ABG steps",
               1,
-              `1. Acidemia or alkalemia (pH)?  
-2. Is PaCO2 or HCO3 the primary partner?  
-3. Is compensation appropriate (Winters, expected Δ)? If not → mixed disorder.  
-4. For hypoxemia: calculate A–a gradient (elevated → V/Q, shunt, diffusion; normal → hypoventilation/low FiO2).
+              `Read an arterial blood gas in a fixed order.
 
-Treat the patient and the cause — ABG is a lens, not the therapy.`,
+First look at pH. A pH below 7.35 is acidemia. A pH above 7.45 is alkalemia. pH names the direction of the disturbance. It does not name the cause.
+
+Second, find the primary partner. If PaCO2 has moved in the direction that explains the pH, the primary process is respiratory. A high PaCO2 with acidemia is respiratory acidosis. A low PaCO2 with alkalemia is respiratory alkalosis. If bicarbonate has moved in the direction that explains the pH, the primary process is metabolic. A low bicarbonate with acidemia is metabolic acidosis. A high bicarbonate with alkalemia is metabolic alkalosis.
+
+Third, check compensation. The lung changes PaCO2 quickly. The kidney changes bicarbonate over hours to days. If the compensating value is not near the expected amount, a second primary process is present. For metabolic acidosis, Winter’s formula estimates the expected PaCO2: about 1.5 times bicarbonate plus 8, plus or minus 2. A PaCO2 higher than expected means coexisting respiratory acidosis. A PaCO2 lower than expected means coexisting respiratory alkalosis. Confirm the formula and the expected chronic offsets before using them at the bedside.
+
+Fourth, if the question is hypoxemia rather than pH, calculate the A-a gradient. A normal gradient with a high PaCO2 fits hypoventilation or low inspired oxygen. A wide gradient fits V/Q mismatch, shunt, or diffusion limitation. The gas exchange lesson already made that split. The ABG is how you apply it.
+
+A somnolent patient after opioids has a low pH, a high PaCO2, and a bicarbonate that has barely moved. That is acute respiratory acidosis from hypoventilation. The first action is to restore ventilation. The blood gas names the process. Restoring breathing treats it.
+
+Chronic respiratory acidosis is different. A patient with long-standing COPD can have a high PaCO2 and a bicarbonate that has risen enough to bring pH near normal. That compensation took the kidney time. An acute rise of PaCO2 on top of that chronic state drops pH again. Read the history with the numbers: the same PaCO2 means a different process if bicarbonate has had days to rise.
+
+Metabolic acidosis lowers bicarbonate and usually drives compensatory hyperventilation, which lowers PaCO2. If PaCO2 does not fall as far as Winter’s formula predicts, the patient is also failing to ventilate. That mixed disorder is common when sepsis, shock, or fatigue sits on top of a metabolic acidosis.
+
+Treat the patient and the cause. The ABG is a lens, not the therapy.`
             ),
             vignette(
               "blk-pulm-6a-x",
               "con-pulm-6a",
               "Vignette: opioid hypoventilation",
               2,
-              `Interpret pH 7.22 / PaCO2 68 / HCO3 27 and state first action.`,
+              `A patient is difficult to rouse after opioids. The blood gas is pH 7.22, PaCO2 68 mm Hg, and HCO3 27 mmol/L. PaO2 is 55 mm Hg on room air. pH is low and PaCO2 is high, so the primary process is respiratory acidosis. Bicarbonate has risen only slightly, so the process is acute. The low PaO2 follows the high PaCO2 of hypoventilation. The first action is to protect the airway and restore ventilation, with opioid antagonism as the specific reversal when the airway is secured. Giving oxygen alone leaves the high PaCO2 untreated.`,
             ),
           ],
         },
@@ -896,17 +955,36 @@ Treat the patient and the cause — ABG is a lens, not the therapy.`,
           lessonId: "les-pulm-7",
           title: "Light criteria logic",
           sequence: 1,
-          summary: "Transudates are hydrostatic/oncotic; exudates are inflammatory/malignant/infectious.",
+          summary: "Transudates follow Starling imbalance. Exudates follow a leaky pleura or blocked lymphatics. Any one Light criterion marks an exudate.",
           blocks: [
             reading(
               "blk-pulm-7a-r",
               "con-pulm-7a",
               "Effusion workup map",
               1,
-              `**Transudate**: CHF, cirrhosis, nephrosis — fix the underlying Starling imbalance.  
-**Exudate** (Light criteria): pneumonia (parapneumonic/empyema), malignancy, PE, TB, autoimmune.  
+              `Pleural fluid accumulates when formation exceeds lymphatic drainage.
 
-Always integrate clinical pretest probability; bloody/neutrophil-rich/low glucose fluids carry specific implications.`,
+A transudate forms when Starling forces shift. Heart failure raises hydrostatic pressure. Cirrhosis and nephrotic syndrome lower oncotic pressure. The pleural surface itself is relatively intact. Treatment starts with the cause of the pressure or protein imbalance, not with an assumption that the fluid is infected.
+
+An exudate forms when the pleura leaks or lymphatics fail. Pneumonia inflames the adjacent pleura. Malignancy can invade the pleura or block lymphatics. Tuberculosis, pulmonary embolism, and autoimmune pleuritis also raise permeability or impair drainage. These are pleural Starling forces and lymphatic failure, not the cardiac Frank–Starling curve.
+
+Light’s criteria classify fluid as an exudate if any one criterion is met:
+- pleural-fluid protein divided by serum protein greater than 0.5
+- pleural-fluid LDH divided by serum LDH greater than 0.6
+- pleural-fluid LDH greater than two-thirds of the upper limit of normal serum LDH
+
+Any one criterion is enough. Waiting for all three to be positive mislabels exudates as transudates. Confirm the laboratory upper limit of normal in use. A heart-failure effusion that has been diuresed can meet a Light criterion even though the mechanism was hydrostatic; the clinical story still matters.
+
+Once the fluid is an exudate, the next questions are infection and drainage. A parapneumonic effusion can be free-flowing or loculated. Low pH, low glucose, or frankly purulent fluid raises concern for a complicated effusion or empyema that needs drainage. Bloody fluid raises concern for malignancy, trauma, or pulmonary infarction. Neutrophil-rich fluid fits acute inflammation. Lymphocyte-rich fluid fits tuberculosis or malignancy more often.
+
+Pretest probability still comes first. A patient with known heart failure, bilateral effusions, and no fever may not need the same tap as a patient with pneumonia and a new unilateral effusion. When the fluid is sampled, one positive Light criterion classifies it as an exudate.`,
+            ),
+            vignette(
+              "blk-pulm-7a-x",
+              "con-pulm-7a",
+              "Vignette: effusion after pneumonia",
+              2,
+              `A patient with pneumonia develops a new unilateral effusion. Pleural-fluid protein divided by serum protein is 0.62. LDH results are not yet back. That single protein ratio already meets Light’s criteria, so the fluid is an exudate. Calling it a transudate because the other values are pending would be wrong. The next questions are whether the effusion is infected and whether it is free-flowing or loculated. A transudate label would send the workup toward heart failure and away from the pneumonia sitting next to the pleura.`,
             ),
           ],
         },

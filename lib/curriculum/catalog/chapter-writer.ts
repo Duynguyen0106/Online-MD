@@ -10,9 +10,10 @@ import {
 } from "@/lib/curriculum/catalog/see-also";
 import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
 import { cvTeaching } from "@/lib/curriculum/catalog/cv-teaching";
+import { pulmTeaching } from "@/lib/curriculum/catalog/pulm-teaching";
 
 function topicTeaching(topicKey: string) {
-  return cellMolTeaching(topicKey) ?? cvTeaching(topicKey);
+  return cellMolTeaching(topicKey) ?? cvTeaching(topicKey) ?? pulmTeaching(topicKey);
 }
 
 function sentencesOf(text: string): string[] {

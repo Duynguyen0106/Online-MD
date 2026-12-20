@@ -1,6 +1,7 @@
 import type { CatalogTopic } from "@/lib/curriculum/catalog/types";
 import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
 import { cvTeaching } from "@/lib/curriculum/catalog/cv-teaching";
+import { pulmTeaching } from "@/lib/curriculum/catalog/pulm-teaching";
 
 /**
  * Catalog topic remediation for medical/curriculum audit findings.
@@ -196,7 +197,7 @@ export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
 
   // Honest default study block for placeholder multi-hour catalog stamps.
   if (
-    (wasCellMol || next.moduleId === "mod-cv") &&
+    (wasCellMol || next.moduleId === "mod-cv" || next.moduleId === "mod-pulm") &&
     next.estimatedMinutes >= 300
   ) {
     next = { ...next, estimatedMinutes: HONEST_DEFAULT_MINUTES };
@@ -248,6 +249,24 @@ export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
         ...next,
         quizStem: teaching.quiz.stem,
         quizChoices: teaching.quiz.choices,
+        quizCorrect: teaching.quiz.correct,
+        quizExplain: teaching.quiz.explain,
+        vignette: teaching.vignette,
+      };
+    } else {
+      next = { ...next, quizChoices: remediateQuizChoices(next) };
+    }
+    next = rotateQuizCorrect(next);
+    next = enrichFlashcardText(next);
+  }
+
+  if (next.moduleId === "mod-pulm") {
+    const teaching = pulmTeaching(next.key);
+    if (teaching) {
+      next = {
+        ...next,
+        quizStem: teaching.quiz.stem,
+        quizChoices: [...teaching.quiz.choices],
         quizCorrect: teaching.quiz.correct,
         quizExplain: teaching.quiz.explain,
         vignette: teaching.vignette,

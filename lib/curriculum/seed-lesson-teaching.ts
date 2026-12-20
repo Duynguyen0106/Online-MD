@@ -1,4 +1,4 @@
-/** Clinical and synthesis teaching for cell-molecular and cardiovascular seed lessons. */
+/** Clinical and synthesis teaching for cell-molecular, cardiovascular, and respiratory seed lessons. */
 
 export type SeedLessonTeaching = {
   clinical: string;
@@ -133,5 +133,61 @@ A different patient has a large pericardial effusion, a blood pressure of 118/74
 
 Pulsus paradoxus, when present, is an inspiratory fall in systolic pressure greater than 10 mm Hg. It supports the diagnosis. Its absence does not empty the pericardium. Fluid is a bridge only while drainage is arranged.`,
     synthesis: `Tamponade is diastolic filling failure from high intrapericardial pressure. Output falls because the heart cannot fill, not because the muscle suddenly lost contractility. Beck’s triad is a bedside clue. Equalized diastolic pressures are the hemodynamic consequence.`,
+  },
+  "les-pulm-1": {
+    clinical: `Five mechanisms lower PaO2. Low inspired oxygen and hypoventilation keep the A-a gradient normal, because the lung can still equilibrate arterial blood with alveolar gas. Diffusion limitation, shunt, and V/Q mismatch widen the gradient.
+
+A postoperative patient with atelectasis has low V/Q units. PaCO2 is not the main problem, and saturation rises when inspired oxygen is increased. True shunt, from flooded or fully unventilated alveoli, corrects incompletely on high oxygen. PE is the other pattern: ventilated alveoli with blocked perfusion, which raises dead space and usually lowers PaCO2 while redistributed flow widens the A-a gradient.
+
+In the upright lung, zone 3 at the base has continuous flow because arterial and venous pressures both exceed alveolar pressure. Zone 1 at the apex can behave like dead space. Hypoxic vasoconstriction diverts blood away from poorly ventilated units and reduces, but does not abolish, the hypoxemia of V/Q mismatch.`,
+    synthesis: `Name the hypoxemia mechanism with the A-a gradient and the oxygen response before naming the disease. Low inspired oxygen and hypoventilation keep the gradient normal. Shunt resists oxygen. Low V/Q usually improves with oxygen. Dead space wastes ventilation.`,
+  },
+  "les-pulm-2": {
+    clinical: `A low FEV1/FVC ratio is obstruction. Asthma during an attack and COPD both show it, and the expiratory limb of the flow-volume loop is scooped.
+
+A low FVC with a preserved ratio only suggests restriction. Poor effort and incomplete exhalation can do the same. A low TLC confirms restriction. If TLC is normal, restriction is the wrong label.
+
+DLCO then separates the causes. It falls when alveolar surface is lost in emphysema or when the membrane is thick in interstitial disease. It is often preserved when restriction comes from the chest wall or respiratory muscles. A mixed disorder has both a low ratio and a low TLC. Do not force that patient into one label.`,
+    synthesis: `Obstruction lowers FEV1/FVC. Restriction is a low TLC, not a low FVC alone. DLCO separates parenchymal disease from extrapulmonary restriction.`,
+  },
+  "les-pulm-3": {
+    clinical: `An embolus turns ventilated alveoli into dead space. The patient hyperventilates, PaCO2 falls, and redistributed flow widens the A-a gradient. Clear lungs do not exclude PE, because the clot is in the vessel.
+
+The right ventricle then faces a sudden rise in afterload. It dilates, stroke volume falls, and left-ventricular filling falls. High-risk PE is that sequence carried to hypotension: obstructive shock. Intermediate-risk PE can show right-ventricular strain without hypotension. Older labels such as massive PE are still heard; the physiologic fact is whether blood pressure and output have failed.
+
+Infarction is less common than PE itself, because bronchial arteries and alveolar gas still supply oxygen. Pretest probability decides whether a D-dimer is useful. Do not invent a thrombolytic dose from this lesson.`,
+    synthesis: `PE creates dead space and V/Q mismatch. A large clot pressure-overloads the right ventricle. Hypotension marks high-risk obstructive shock. Clear lungs do not remove PE from the differential.`,
+  },
+  "les-pulm-4": {
+    clinical: `Cardiogenic edema is hydrostatic. Left-atrial pressure is high, and fluid crosses a barrier that is still relatively intact. Diuresis and treatment of the filling pressure address that mechanism.
+
+ARDS is permeability injury. The barrier leaks protein-rich fluid, surfactant fails, alveoli collapse, compliance falls, and flooded or collapsed units become shunt. The Berlin teaching frame requires acute onset, bilateral opacities, hypoxemia on at least 5 cm H2O of PEEP or CPAP, and respiratory failure not fully explained by heart failure or fluid overload. Confirm the current definition before applying a cutoff.
+
+Bilateral opacities after sepsis can still be cardiogenic. If the heart fully explains the fluid, the syndrome is not ARDS. Once the patient is ventilated, lung-protective settings limit stretch of the small aerated lung. Oxygen alone does not repair the shunt or the stiffness.`,
+    synthesis: `Hydrostatic edema follows a high filling pressure. ARDS follows barrier injury, shunt, and low compliance. The Berlin frame needs timing, bilateral opacities, oxygenation on PEEP, and no full cardiac explanation.`,
+  },
+  "les-pulm-5": {
+    clinical: `Both asthma and COPD lower FEV1/FVC. Asthma is inflamed, hyperresponsive, and often reversible after a bronchodilator. Type 2 inflammation is the classic path, not the only path. Remodeling can leave a persistent low FEV1 between attacks.
+
+COPD, usually from smoking, is largely irreversible. Emphysema destroys alveolar walls, so recoil and DLCO fall. Chronic bronchitis is productive cough from airway inflammation. Alpha-1 antitrypsin deficiency produces panacinar emphysema, often basal and often in a younger adult.
+
+In an exacerbation, titrate oxygen to a target, open the airway with bronchodilators, and use systemic steroids when indicated. Support ventilation if the patient is tiring or retaining CO2. Exact regimens follow current pathways.`,
+    synthesis: `A low ratio names obstruction. Reversibility, history, and DLCO separate asthma from emphysema. Treat the flare by relieving obstruction and supporting gas exchange.`,
+  },
+  "les-pulm-6": {
+    clinical: `pH names acidemia or alkalemia. PaCO2 and bicarbonate name the primary process. If the compensating value is not close to expected, a second primary process is present. Winter’s formula estimates the expected PaCO2 in metabolic acidosis; confirm the formula before bedside use.
+
+A patient who is difficult to rouse after opioids, with pH 7.22, PaCO2 68, and HCO3 27, has acute respiratory acidosis from hypoventilation. The first action is to restore ventilation. Oxygen alone leaves the high PaCO2 untreated.
+
+If the question is hypoxemia, use the A-a gradient. A normal gradient with a high PaCO2 fits hypoventilation. A wide gradient fits V/Q mismatch, shunt, or diffusion limitation.`,
+    synthesis: `Read pH first, then the partner, then compensation. Incomplete compensation is a mixed disorder. The blood gas names the process. Restoring ventilation treats hypoventilation.`,
+  },
+  "les-pulm-7": {
+    clinical: `A transudate follows Starling imbalance: high hydrostatic pressure in heart failure, or low oncotic pressure in cirrhosis and nephrotic syndrome. An exudate follows a leaky pleura or blocked lymphatics, as in pneumonia, malignancy, tuberculosis, embolism, or autoimmune disease. These are pleural forces, not the cardiac Frank–Starling curve.
+
+Light’s criteria call the fluid an exudate if any one is met: protein ratio greater than 0.5, LDH ratio greater than 0.6, or pleural LDH greater than two-thirds of the upper limit of normal serum LDH. A protein ratio of 0.62 already classifies the fluid, even if LDH is pending. Confirm the laboratory limits in use.
+
+After the fluid is an exudate, ask whether it is infected and whether it needs drainage. Pretest probability still decides who needs a tap.`,
+    synthesis: `Transudates follow pressure or protein imbalance. Exudates follow pleural leak or lymphatic failure. Any one Light criterion marks an exudate.`,
   },
 };

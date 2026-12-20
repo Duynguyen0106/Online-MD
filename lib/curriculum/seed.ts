@@ -704,6 +704,54 @@ export const objectives: Objective[] = [
     moduleId: IDS.modCvb,
     lessonIds: ["les-cv-3"],
   },
+  {
+    id: "obj-pulm-1b",
+    code: "OBJ-P1-PULM-001B",
+    statement:
+      "Separate the five causes of hypoxemia using the A-a gradient and the response to inspired oxygen.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Physiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-1"],
+  },
+  {
+    id: "obj-pulm-1c",
+    code: "OBJ-P1-PULM-001C",
+    statement:
+      "Predict whether postoperative hypoxemia that improves with oxygen is low V/Q rather than true shunt.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Physiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-1"],
+  },
+  {
+    id: "obj-pulm-2b",
+    code: "OBJ-P1-PULM-002B",
+    statement:
+      "Explain why a low FVC with a preserved FEV1/FVC ratio still needs lung volumes before restriction is confirmed.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-2"],
+  },
+  {
+    id: "obj-pulm-2c",
+    code: "OBJ-P1-PULM-002C",
+    statement:
+      "Use DLCO to separate emphysema and interstitial disease from extrapulmonary restriction.",
+    usmleStep: "step1",
+    organSystem: "Respiratory",
+    physicianTask: "Diagnosis",
+    contentCategory: "Pathophysiology",
+    moduleId: IDS.modPulm,
+    lessonIds: ["les-pulm-2"],
+  },
 ];
 
 function reading(
@@ -1163,31 +1211,33 @@ Regimens for preserved ejection fraction, and the sequence of these classes, cha
                   lessonId: "les-pulm-1",
                   title: "West zones and hypoxemia mechanisms",
                   sequence: 1,
-                  summary: "V/Q mismatch, shunt, diffusion limitation, hypoventilation, low FiO2.",
+                  summary: "Hypoxemia comes from low inspired oxygen, hypoventilation, diffusion limitation, shunt, or V/Q mismatch.",
                   blocks: [
                     reading(
                       "blk-pulm-1a-r",
                       "con-pulm-1a",
                       "Hypoxemia framework",
                       1,
-                      `Five causes of hypoxemia: (1) low FiO2, (2) hypoventilation, (3) diffusion limitation, (4) shunt, (5) V/Q mismatch.  
-A-a gradient helps separate hypoventilation/low FiO2 (normal A-a) from the others (elevated A-a).  
-Shunt does not correct fully with 100% O2; V/Q mismatch usually does improve.
+                      `Hypoxemia means a low arterial oxygen tension. Five mechanisms produce it, and they are separated by the alveolar-arterial gradient and by the response to oxygen.
 
-### West zones (upright lung)
-- Zone 1: PA > Pa > Pv — little flow (alveolar dead space tendency)
-- Zone 2: Pa > PA > Pv — intermittent flow
-- Zone 3: Pa > Pv > PA — continuous flow (base)
+Low inspired oxygen lowers alveolar oxygen. Hypoventilation raises PaCO2 and therefore lowers alveolar oxygen. In both, the lung itself can still transfer oxygen, so the A-a gradient stays normal. Diffusion limitation, shunt, and V/Q mismatch widen the A-a gradient because arterial blood leaves the lung less oxygenated than alveolar gas.
 
-Study tip: sketch the zones, then explain why PE (dead space) and pneumonia (shunt-like units) behave differently with supplemental O₂.`,
+V/Q mismatch is the commonest lung mechanism. Units with too little ventilation relative to perfusion add poorly oxygenated blood to the arterial stream. Raising inspired oxygen usually improves PaO2, because those units still receive some ventilation. Shunt is perfusion with no ventilation. That blood never meets alveolar gas, so 100% oxygen does not fully correct the hypoxemia. Diffusion limitation matters when the membrane is thick or capillary transit is short, as in fibrosis during exercise.
+
+The A-a gradient is PAO2 minus PaO2. On room air at sea level, PAO2 is approximately 150 mm Hg minus PaCO2 divided by 0.8. A young adult often has a gradient under about 15 mm Hg; the expected gradient rises with age. Use the gradient to name the mechanism before naming the disease.
+
+In the upright lung, gravity makes blood flow greatest at the base. West zone 1, at the apex, has alveolar pressure higher than arterial pressure, so flow is minimal and those units behave like dead space. Zone 2 has arterial pressure above alveolar pressure, but venous pressure below it, so flow is intermittent. Zone 3, at the base, has both arterial and venous pressures above alveolar pressure, so flow is continuous and greatest. These zones explain why perfusion and ventilation are not uniform even in a healthy lung.
+
+Hypoxic pulmonary vasoconstriction is the lung’s local response to low alveolar oxygen. Poorly ventilated units constrict their arterioles and divert blood toward better ventilated units. That reflex reduces, but does not abolish, the hypoxemia of V/Q mismatch. It is also the reflex that raises pulmonary vascular resistance when hypoxia is widespread.
+
+A postoperative patient with atelectasis has low V/Q units. Saturation often improves when inspired oxygen is raised and the patient sits upright. A patient whose saturation barely moves on high oxygen has shunt physiology, as in dense consolidation or alveolar flooding. PE is the opposite pattern: ventilated units with little perfusion, which increases dead space. Dead space wastes ventilation and often lowers PaCO2; the hypoxemia of PE is mainly V/Q mismatch after blood is redistributed.`,
                     ),
                     vignette(
                       "blk-pulm-1a-x",
                       "con-pulm-1a",
                       "Vignette: postoperative hypoxemia",
                       2,
-                      `A patient is SpO2 88% on room air after abdominal surgery; ABG shows low PaO2 with elevated A-a gradient that improves on 100% O2.  
-Reason through atelectasis-related V/Q mismatch vs true shunt, and list bedside interventions (upright positioning, incentive spirometry, treat causes of hypoventilation).`,
+                      `After abdominal surgery, a patient has SpO2 88% on room air. The blood gas shows a low PaO2, a PaCO2 that is not elevated, and a widened A-a gradient. Saturation rises to 97% when the inspired oxygen fraction is increased. The normal-range PaCO2 argues against hypoventilation as the main cause. The rise on oxygen fits low V/Q units from atelectasis better than true shunt, which would correct incompletely. Sitting the patient upright and treating the cause of shallow breathing address the low-V/Q units. If saturation had barely moved on high oxygen, shunt would be the better explanation.`,
                     ),
                   ],
                 },
@@ -1209,15 +1259,33 @@ Reason through atelectasis-related V/Q mismatch vs true shunt, and list bedside 
                   lessonId: "les-pulm-2",
                   title: "Spirometry interpretation",
                   sequence: 1,
-                  summary: "FEV1/FVC, TLC, DLCO pattern recognition.",
+                  summary: "Obstruction lowers FEV1/FVC. Restriction is confirmed by a low total lung capacity.",
                   blocks: [
                     reading(
                       "blk-pulm-2a-r",
                       "con-pulm-2a",
                       "Spirometry essentials",
                       1,
-                      `Obstruction: ↓FEV1/FVC. Restriction: ↓TLC (spirometry may show ↓FVC with normal/high ratio — confirm with lung volumes).  
-DLCO low in emphysema, ILD, pulmonary vascular disease; relatively preserved in many extrapulmonary restrictions.`,
+                      `Spirometry measures how much air leaves the lung and how fast. FEV1 is the volume exhaled in the first second. FVC is the total volume exhaled with a full effort. Obstruction slows emptying, so FEV1 falls more than FVC and the FEV1/FVC ratio falls. Asthma during an attack and COPD both obstruct. The flow-volume loop of obstruction shows a scooped expiratory limb.
+
+Restriction limits how much the lung or chest wall can expand. Total lung capacity falls. Spirometry may show a low FVC with a normal or high FEV1/FVC ratio, because both FEV1 and FVC fall together. That pattern suggests restriction. It does not prove it. Poor effort, and obstruction with incomplete exhalation, can also lower FVC. Lung volumes are required to confirm a low TLC.
+
+DLCO measures transfer of carbon monoxide across the gas-exchange surface. It falls when surface area is lost, as in emphysema; when the membrane is thick, as in interstitial fibrosis; and when pulmonary vessels are lost or hemoglobin is low. DLCO is often preserved when restriction comes from the chest wall or respiratory muscles, because the lung itself can still transfer gas. DLCO can rise when blood in the alveoli binds carbon monoxide, as in alveolar hemorrhage.
+
+A mixed disorder has both a low FEV1/FVC ratio and a low TLC. Combined emphysema and fibrosis can look like this. Do not force the patient into a single label if the ratio and the volumes disagree.
+
+The flow-volume loop adds shape to those numbers. Obstruction scoops the expiratory limb because flow falls as the lung empties. Restriction shrinks the loop but keeps a relatively preserved peak. A flattened inspiratory limb suggests variable extrathoracic obstruction. Flattening of both limbs suggests a fixed upper-airway lesion. The loop does not replace volumes when restriction is in question.
+
+A bronchodilator trial asks whether the obstruction is reversible. A rise in FEV1 supports asthma physiology. Little change supports fixed obstruction, as in COPD, but a single trial does not name the disease by itself. Effort, leak, and a short exhalation can fake a low FVC. Accept the test only when the effort is adequate and the curves are repeatable.
+
+Read the pattern before naming the disease. A low ratio is obstruction. A low TLC is restriction. DLCO then separates emphysema and interstitial disease from isolated extrapulmonary restriction. The disease chapters that follow use this pattern; they do not replace it.`,
+                    ),
+                    vignette(
+                      "blk-pulm-2a-x",
+                      "con-pulm-2a",
+                      "Vignette: low FVC with a preserved ratio",
+                      2,
+                      `A patient with progressive dyspnea has FEV1 1.6 L, FVC 2.0 L, and FEV1/FVC 0.80. The ratio is preserved and FVC is low, so restriction is possible. That pattern is not yet a diagnosis. Poor effort can lower FVC the same way. Lung volumes show TLC 68% of predicted, which confirms restriction. DLCO is 42% of predicted, so the restriction is in the lung itself rather than isolated chest-wall weakness. If TLC had been normal, restriction would have been the wrong label.`,
                     ),
                   ],
                 },
