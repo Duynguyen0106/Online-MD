@@ -1423,7 +1423,7 @@ export const DEEP_ORGAN: { test: RegExp; prose: string }[] = [
     test: /cardiovascular/i,
     prose: `**Cardiovascular organ frame — textbook chapter.**
 
-Ischemia, arrhythmia, pump failure, valve lesions, pericardial constraint, and vascular obstruction are distinct failure modes. Mixing them kills—for example, large fluid boluses for tamponade or massive PE obstructive physiology, or nitrates in preload-dependent right-ventricular infarction. Always name the failure mode before the drug.
+Ischemia, arrhythmia, pump failure, valve lesions, pericardial constraint, and vascular obstruction are distinct failure modes. Name the failure mode before the drug. Large fluid boluses do not relieve tamponade or massive pulmonary embolism; those states need the obstruction treated. A cautious fluid challenge may temporize tamponade while drainage is arranged. Nitrates are hazardous in preload-dependent right-ventricular infarction.
 
 Oxygen supply–demand mismatch, preload/afterload/contractility, and electrical conduction form the three teaching axes. Bedside exam (JVP, pulses, edema, lung sounds, murmurs timed to cycle) still sorts many pathways before imaging. Acute coronary syndromes, heart failure phenotypes, shock, and syncope each demand a can’t-miss list and a clock.
 

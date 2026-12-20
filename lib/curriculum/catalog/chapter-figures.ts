@@ -284,7 +284,7 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     id: "stroke-clock",
     title: "Hyperacute stroke clock",
     caption: "Last known well → glucose → noncontrast CT → lytic/thrombectomy eligibility.",
-    test: /\bstroke\b|nihss|thrombolysis|last known well|large.?vessel|\btpa\b|\btnk\b/i,
+    test: /\bstroke\b(?!\s+volume)|nihss|thrombolysis|last known well|large.?vessel|\btpa\b|\btnk\b/i,
     categories: /clinical|internal|advanced|pathophysiol|nervous/i,
     svg: svgShell(640, 240, `
       ${title("Stroke — time-critical sequence")}
@@ -493,6 +493,37 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
       ${box(480, 85, 130, 55, "Metastasis\ndistant growth", soft)}
       <text x="30" y="180" font-family="Georgia, serif" font-size="12" fill="${muted}">Grade = differentiation · Stage = anatomic extent</text>
     `, "Grade versus stage"),
+  },
+  {
+    id: "cv-hemodynamics-ohm",
+    title: "Pressure, flow, and resistance",
+    caption: "Flow equals the pressure gradient divided by resistance. Preload is end-diastolic stretch. Afterload is ejection wall stress.",
+    test: /hemodynamics|pressure, flow, resistance|ohm analog/i,
+    titleTest: /hemodynamics/i,
+    categories: /pathophysiol|cardiovascular/i,
+    svg: svgShell(640, 230, `
+      ${title("Hemodynamics — flow follows pressure and resistance")}
+      ${box(30, 90, 170, 55, "Pressure\ngradient ΔP", soft)}
+      ${box(230, 90, 170, 55, "Flow\nQ = ΔP / R", "#f3e8df")}
+      ${box(430, 90, 170, 55, "Resistance\nR", soft)}
+      <text x="30" y="180" font-family="Georgia, serif" font-size="12" fill="${muted}">Preload = end-diastolic stretch · Afterload = ejection wall stress</text>
+    `, "Pressure flow resistance"),
+  },
+  {
+    id: "cv-cardiac-cycle",
+    title: "Cardiac cycle valve timing",
+    caption: "S1 is AV-valve closure at the start of isovolumetric contraction. S2 is semilunar-valve closure at the start of isovolumetric relaxation.",
+    test: /cardiac cycle|wiggers|isovolumetric/i,
+    titleTest: /cardiac cycle|wiggers/i,
+    categories: /pathophysiol/i,
+    svg: svgShell(640, 230, `
+      ${title("Cardiac cycle — valves mark the phases")}
+      ${box(25, 90, 140, 55, "S1\nAV valves close", "#f3e8df")}
+      ${box(175, 90, 140, 55, "Ejection", soft)}
+      ${box(325, 90, 140, 55, "S2\nsemilunar close", soft)}
+      ${box(475, 90, 140, 55, "Filling", soft)}
+      <text x="25" y="180" font-family="Georgia, serif" font-size="12" fill="${muted}">Isovolumetric phases: all valves closed, volume unchanged</text>
+    `, "Cardiac cycle valve timing"),
   },
   {
     id: "pathophys-insult",
@@ -1476,7 +1507,7 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     caption: "ECG within minutes, aspirin/anticoagulation as indicated, STEMI reperfusion clock vs UA/NSTEMI risk pathway.",
     test: /acs pathway|stemi|nstemi|acute coronary|complicated acs/i,
     titleTest: /acs|stemi|nstemi|coronary|chest pain pathway/i,
-    categories: /internal|clinical|advanced|family/i,
+    categories: /internal|clinical|advanced|family|pathophysiol/i,
     svg: svgShell(640, 250, `
       ${title("ACS — ECG then pathway")}
       ${box(40, 75, 140, 50, "ABCs +\nECG", "#f3e8df")}
@@ -1511,6 +1542,14 @@ export function figuresForTopic(topic: CatalogTopic): ChapterFigure[] {
   const specific = hits.filter((f) => !framingIds.has(f.id));
   const framing = hits.filter((f) => framingIds.has(f.id));
   if (specific.length) return specific.slice(0, 2);
+  // Cardiovascular chapters teach the mechanism in the prose. The generic
+  // insult spine does not name pressure, valves, plaque, or filling.
+  if (
+    topic.moduleId === "mod-cv" ||
+    /cardiovascular/i.test(topic.organSystem ?? "")
+  ) {
+    return [];
+  }
   return framing.slice(0, 1);
 }
 

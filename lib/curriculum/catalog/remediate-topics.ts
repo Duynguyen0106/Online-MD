@@ -1,5 +1,6 @@
 import type { CatalogTopic } from "@/lib/curriculum/catalog/types";
 import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
+import { cvTeaching } from "@/lib/curriculum/catalog/cv-teaching";
 
 /**
  * Catalog topic remediation for medical/curriculum audit findings.
@@ -193,9 +194,23 @@ export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
     next = { ...next, moduleId: rehome };
   }
 
-  // Honest default study block for former/current cell-mol catalog stamps only.
-  if (wasCellMol && next.estimatedMinutes >= 300) {
+  // Honest default study block for placeholder multi-hour catalog stamps.
+  if (
+    (wasCellMol || next.moduleId === "mod-cv") &&
+    next.estimatedMinutes >= 300
+  ) {
     next = { ...next, estimatedMinutes: HONEST_DEFAULT_MINUTES };
+  }
+
+  if (next.key === "y2-cv-pulmonary-htn") {
+    next = {
+      ...next,
+      points: next.points.map((point) =>
+        point.startsWith("Current mPAP definition")
+          ? "Mean pulmonary artery pressure definition"
+          : point,
+      ),
+    };
   }
 
   if (wasCellMol) {
@@ -210,6 +225,24 @@ export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
       };
     }
     const teaching = cellMolTeaching(next.key);
+    if (teaching) {
+      next = {
+        ...next,
+        quizStem: teaching.quiz.stem,
+        quizChoices: teaching.quiz.choices,
+        quizCorrect: teaching.quiz.correct,
+        quizExplain: teaching.quiz.explain,
+        vignette: teaching.vignette,
+      };
+    } else {
+      next = { ...next, quizChoices: remediateQuizChoices(next) };
+    }
+    next = rotateQuizCorrect(next);
+    next = enrichFlashcardText(next);
+  }
+
+  if (next.moduleId === "mod-cv") {
+    const teaching = cvTeaching(next.key);
     if (teaching) {
       next = {
         ...next,
