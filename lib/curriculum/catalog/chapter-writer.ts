@@ -8,6 +8,7 @@ import {
   seeAlsoForTopic,
   seeAlsoMarkdown,
 } from "@/lib/curriculum/catalog/see-also";
+import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
 
 function yearLabel(year: 1 | 2 | 3 | 4): string {
   if (year === 1) return "Year 1 — Mechanisms & Foundations";
@@ -35,6 +36,13 @@ function proseForPoint(
   const organ = topic.organSystem;
   const cat = topic.contentCategory;
   const clinical = isClinical(topic.year);
+  const taught = cellMolTeaching(topic.key)?.points[point];
+  if (taught) {
+    return `### ${n}. ${point}
+
+${taught}
+`;
+  }
   const localFacts = factualEnrichmentAligned(`${point} ${title}`, topic, 1);
   const factsBlock = localFacts
     ? `${localFacts}\n\n`
@@ -57,8 +65,21 @@ ${factsBlock}Failure at this node should predict a phenotype in **${organ}** car
 `;
 }
 
+function chapterObjectives(topic: CatalogTopic): string {
+  const teaching = cellMolTeaching(topic.key);
+  if (teaching) {
+    return topic.points
+      .slice(0, 4)
+      .map((point, index) => `${index + 1}. Explain ${point} and the finding that follows when it fails.`)
+      .join("\n");
+  }
+  if (isClinical(topic.year)) {
+    return `1. Recognize presentations of **${topic.title}** and triage acuity.\n2. Explain the physiologic basis for the first diagnostic and therapeutic moves.\n3. Sequence initial management and name can’t-miss alternatives.\n4. Anticipate complications and reassessment checkpoints.`;
+  }
+  return `1. Explain the core mechanism of **${topic.title}** without notes.\n2. Identify regulators and failure modes at each major control point.\n3. Predict clinical or laboratory consequences of pathway disruption.\n4. Discriminate this mechanism from its most important look-alike.`;
+}
+
 export function buildChapterFraming(topic: CatalogTopic): string {
-  const clinical = isClinical(topic.year);
   const pointList = topic.points.map((p, i) => `${i + 1}. ${p}`).join("\n");
 
   return `# ${topic.title}
@@ -73,11 +94,7 @@ ${pointList}
 
 ## Learning objectives
 
-${
-  clinical
-    ? `1. Recognize presentations of **${topic.title}** and triage acuity.\n2. Explain the physiologic basis for the first diagnostic and therapeutic moves.\n3. Sequence initial management and name can’t-miss alternatives.\n4. Anticipate complications and reassessment checkpoints.`
-    : `1. Explain the core mechanism of **${topic.title}** without notes.\n2. Identify regulators and failure modes at each major control point.\n3. Predict clinical or laboratory consequences of pathway disruption.\n4. Discriminate this mechanism from its most important look-alike.`
-}
+${chapterObjectives(topic)}
 
 > Original Online MD teaching aligned to USMLE Content Outline domains. Verify doses and guidelines with primary sources in clinical care.
 `;
@@ -129,13 +146,15 @@ ${topic.quizExplain}
 
 export function buildChapterClinical(topic: CatalogTopic): string {
   const clinical = isClinical(topic.year);
+  const teaching = cellMolTeaching(topic.key);
   const rows = topic.points
     .map(
       (p, i) =>
         `| ${i + 1} | ${p} | ${
-          clinical
+          teaching?.clinical[p] ??
+          (clinical
             ? "Decision-changing finding or next timed action"
-            : "Expected phenotype, lab, or drug effect"
+            : "Expected phenotype, lab, or drug effect")
         } |`,
     )
     .join("\n");
@@ -202,7 +221,7 @@ export function buildChapterSynthesis(topic: CatalogTopic): string {
 
 ### Summary
 
-**${topic.title}** (${yearLabel(topic.year)}; ${topic.contentCategory}; ${topic.organSystem}): ${topic.points.join("; ")}. ${topic.quizExplain}
+${cellMolTeaching(topic.key)?.summary ?? `**${topic.title}** (${yearLabel(topic.year)}; ${topic.contentCategory}; ${topic.organSystem}): ${topic.points.join("; ")}. ${topic.quizExplain}`}
 
 ### Common pitfalls
 
@@ -280,7 +299,12 @@ ${topic.quizExplain}`;
 export function buildChapterVignette(topic: CatalogTopic): string {
   const clinical = isClinical(topic.year);
   const raw = topic.vignette?.trim() ?? "";
-  const stem = isThinVignette(raw) ? synthesizeVignetteStem(topic) : raw;
+  const taughtVignette = cellMolTeaching(topic.key)?.vignette;
+  const stem = taughtVignette
+    ? taughtVignette
+    : isThinVignette(raw)
+      ? synthesizeVignetteStem(topic)
+      : raw;
 
   if (clinical) {
     return `## Case conference — ${topic.title}

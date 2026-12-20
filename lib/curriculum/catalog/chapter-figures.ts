@@ -479,6 +479,22 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     `, "Decision-making capacity elements"),
   },
   {
+    id: "neoplasia-grade-stage",
+    title: "Grade versus stage",
+    caption: "Grade is differentiation. Stage is anatomic extent. Invasion through the basement membrane separates in situ from invasive carcinoma.",
+    test: /neoplasia pathology|benign vs malignant|grading\/staging/i,
+    titleTest: /neoplasia/i,
+    categories: /patholog|pathophysiol/i,
+    svg: svgShell(640, 240, `
+      ${title("Neoplasia — name the distinction")}
+      ${box(30, 85, 140, 55, "Benign\nlocalized", soft)}
+      ${box(180, 85, 140, 55, "In situ\nno invasion", soft)}
+      ${box(330, 85, 140, 55, "Invasive\nbasement\nmembrane", "#f3e8df")}
+      ${box(480, 85, 130, 55, "Metastasis\ndistant growth", soft)}
+      <text x="30" y="180" font-family="Georgia, serif" font-size="12" fill="${muted}">Grade = differentiation · Stage = anatomic extent</text>
+    `, "Grade versus stage"),
+  },
+  {
     id: "pathophys-insult",
     title: "Insult → adaptation → decompensation",
     caption: "Pathophysiology chapters should name the disrupted variable, the compensation, and when compensation becomes disease.",
@@ -546,8 +562,8 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     id: "inflammation-patterns",
     title: "Inflammation and necrosis patterns",
     caption: "Neutrophilic vs granulomatous vs coagulative patterns forecast tempo and complications.",
-    test: /inflammation pathology|necrosis patterns|granulomatous|hemostasis pathology|hemodynamic injury|hypersensitivity tissue|wound healing pathology|pathologic calcification|chronic inflammation/i,
-    titleTest: /inflammation|necrosis|granulomatous|hemostasis pathology|hemodynamic|hypersensitivity tissue|wound healing|calcification|cell death/i,
+    test: /inflammation pathology|necrosis patterns|granulomatous|hemostasis pathology|hemodynamic injury|hypersensitivity tissue|pathologic calcification|chronic inflammation/i,
+    titleTest: /inflammation|necrosis|granulomatous|hemostasis pathology|hemodynamic|hypersensitivity tissue|calcification|cell death/i,
     categories: /patholog|pathophysiol/i,
     svg: svgShell(640, 240, `
       ${title("Pathology patterns → clinical forecast")}

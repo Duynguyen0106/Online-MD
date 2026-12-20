@@ -752,12 +752,20 @@ GPCRs couple to G proteins and second messengers (cAMP, IP3/DAG, ion channels). 
 cAMP and cGMP pathways explain many autonomic and vasodilator drugs; phosphodiesterase inhibitors raise cyclic nucleotide tone. Pathology is wrong ligand, wrong receptor number, or downstream mutation (oncogenic kinases). Draw the cascade before memorizing drug lists.`,
   },
   {
-    test: /wound healing|pathologic calcification|psammoma|cellular aging|telomere|senescence|metastatic cascade|emt /i,
-    prose: `**Pathology mechanisms — healing, calcification, aging, metastasis.**
-
-Wound healing: hemostasis → inflammation → proliferation → remodeling; disruption yields dehiscence, hernia, or keloid. Dystrophic calcification occurs in damaged tissue with normal serum calcium; metastatic calcification follows systemic Ca/P imbalance. Psammoma bodies are laminated calcifications in specific tumors teaching.
-
-Cellular aging involves telomere attrition, senescence-associated secretory phenotype (SASP), and proteostasis failure. Metastatic cascade: EMT, invasion, intravasation, survival in transit, extravasation, colonization—each step is inefficient, which is why micrometastases matter clinically.`,
+    test: /wound healing|granulation tissue|keloid|hypertrophic scar/i,
+    prose: `**Wound healing.** Repair proceeds through hemostasis, inflammation, granulation tissue, and remodeling. Granulation tissue is new capillaries plus fibroblasts and loose matrix. Remodeling replaces type III collagen with stronger type I collagen and contracts the wound. A hypertrophic scar stays within the wound boundary; a keloid grows beyond it. Failed healing produces dehiscence.`,
+  },
+  {
+    test: /pathologic calcification|psammoma|dystrophic calcification|metastatic calcification/i,
+    prose: `**Pathologic calcification.** Dystrophic calcification deposits calcium in damaged tissue while serum calcium is normal. Metastatic calcification follows systemic calcium or phosphate imbalance and favors vessels, kidneys, lungs, and gastric mucosa. Psammoma bodies are laminated dystrophic calcifications in selected tumors.`,
+  },
+  {
+    test: /cellular aging|telomere|senescence-associated|replicative senescence/i,
+    prose: `**Cellular aging.** Telomere shortening limits replication in many somatic cells and triggers replicative senescence. Senescent cells can secrete inflammatory mediators, the senescence-associated secretory phenotype. Aging also impairs proteostasis and mitochondrial quality control.`,
+  },
+  {
+    test: /metastatic cascade|epithelial.mesenchymal|anoikis/i,
+    prose: `**Metastatic cascade.** Invasion, intravasation, survival in the circulation, extravasation, and colonization are sequential and inefficient. Epithelial–mesenchymal programs loosen adhesion and favor motility. Micrometastases matter because colonization, not mere arrival, determines a clinical metastasis.`,
   },
   {
     test: /bite wound|eikenella|micro lab|culture media|naat|dimorphic|histoplasma|blastomyces|sterilization|disinfection|parasitology|helminth|transplant infection|cmv |gram stain|peptidoglycan|dna virus|rna virus|herpes latency|prosthetic joint infection/i,

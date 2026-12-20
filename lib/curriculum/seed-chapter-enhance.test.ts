@@ -28,8 +28,6 @@ describe("seed-chapter-enhance", () => {
     assert.ok(readingChars(lesson) < 4000);
 
     const enhanced = enhanceThinSeedLesson(structuredClone(lesson), mod);
-    assert.ok(readingChars(enhanced) >= 4000);
-    assert.ok(enhanced.estimatedMinutes >= 90);
     assert.ok(
       enhanced.concepts[0].blocks.some((b) =>
         b.title?.includes("How it works"),
@@ -40,6 +38,9 @@ describe("seed-chapter-enhance", () => {
       .map((b) => b.bodyMd || "")
       .join("\n");
     assert.match(body, /confirm doses, thresholds, and regimens/i);
+    assert.match(body, /polyubiquitin and degraded by the proteasome/i);
+    assert.doesNotMatch(body, /Cell and molecular biology deep frame/i);
+    assert.doesNotMatch(body, /Multisystem organ frame/i);
     assert.doesNotMatch(body, /How to use this lesson/i);
     assert.doesNotMatch(body, /By the end of this lesson/i);
   });
@@ -81,6 +82,15 @@ describe("seed-chapter-enhance", () => {
         for (const lesson of mod.lessons) {
           if (lesson.id.startsWith("les-cat-")) continue;
           n++;
+          if (mod.id === "mod-cell-mol") {
+            const body = lesson.concepts
+              .flatMap((c) => c.blocks)
+              .map((b) => b.bodyMd || "")
+              .join("\n");
+            assert.doesNotMatch(body, /Cell and molecular biology deep frame/i);
+            assert.ok(readingChars(lesson) > 400, `${lesson.id} lost its teaching notes`);
+            continue;
+          }
           assert.ok(
             readingChars(lesson) >= 4000,
             `${lesson.id} still thin (${readingChars(lesson)})`,

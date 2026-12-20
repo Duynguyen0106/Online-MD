@@ -13,7 +13,7 @@ import {
 } from "@/lib/curriculum/catalog/chapter-writer";
 import { figuresForTopic } from "@/lib/curriculum/catalog/chapter-figures";
 import { catalogFlashcards } from "@/lib/curriculum/catalog/apply";
-import { getPhases } from "@/lib/curriculum/accessors";
+import { getObjectivesForLesson, getPhases } from "@/lib/curriculum/accessors";
 
 const ABSURD =
   /no clinical correlation exists|regulation never occurs|only surgical therapy is relevant|it occurs only extracellularly|it has no regulatory inputs|it is irrelevant to neoplasia/i;
@@ -108,6 +108,55 @@ describe("cell-mol catalog remediation", () => {
       assert.ok(topic, key);
       assert.ok(figuresForTopic(topic).length >= 1, `no figure for ${key}`);
     }
+  });
+
+  it("teaches cell-mol topics in mechanism order and keeps ADME in pharmacology", async () => {
+    const phases = await getPhases();
+    const cell = phases.flatMap((p) => p.modules).find((m) => m.id === "mod-cell-mol");
+    const pharm = phases.flatMap((p) => p.modules).find((m) => m.id === "mod-pharm");
+    assert.ok(cell && pharm);
+    assert.equal(cell.lessons[0]?.id, "les-cat-y1-cell-dna-rep");
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-translate") <
+        cell.lessons.findIndex((l) => l.id === "les-cell-1"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-cellcycle") <
+        cell.lessons.findIndex((l) => l.id === "les-cell-6"),
+    );
+    assert.equal(
+      cell.lessons.some((l) => l.id === "les-cell-8"),
+      false,
+    );
+    assert.equal(pharm.lessons[0]?.id, "les-cell-8");
+    assert.ok(cell.exam?.questionIds.includes("qq-cell-3"));
+    assert.ok(cell.exam?.questionIds.includes("qq-cell-inflam"));
+    assert.equal(cell.exam?.questionIds.includes("qq-cell-8"), false);
+
+    const dna = cell.lessons.find((l) => l.id === "les-cat-y1-cell-dna-rep");
+    const dnaBody = dna?.concepts.flatMap((c) => c.blocks).map((b) => b.bodyMd || "").join("\n") ?? "";
+    assert.match(dnaBody, /Helicase unwinds the duplex/);
+    assert.doesNotMatch(dnaBody, /DNA replication & repair — textbook chapter\.\*\*\n\nFailure/);
+    assert.doesNotMatch(dnaBody, /major control point/);
+    assert.match(dnaBody, /Explain Helicase\/pol\/ligase coordination/);
+    const dnaObjectives = getObjectivesForLesson("les-cat-y1-cell-dna-rep");
+    assert.ok(dnaObjectives.length >= 1);
+    assert.match(dnaObjectives[0].statement, /Helicase\/pol\/ligase coordination/);
+    assert.doesNotMatch(
+      dnaObjectives.map((o) => o.statement).join("\n"),
+      /control point/,
+    );
+
+    const neoplasia = cell.lessons.find((l) => l.id === "les-cat-y2-path-neoplasia-path");
+    const neoplasiaBody =
+      neoplasia?.concepts.flatMap((c) => c.blocks).map((b) => b.bodyMd || "").join("\n") ?? "";
+    assert.match(neoplasiaBody, /Grade describes histologic differentiation/);
+    assert.match(neoplasiaBody, /Stage describes anatomic extent/);
+
+    const injury = cell.lessons.find((l) => l.id === "les-cell-2");
+    const injuryBody = injury?.concepts.flatMap((c) => c.blocks).map((b) => b.bodyMd || "").join("\n") ?? "";
+    assert.match(injuryBody, /Failed autophagy contributes to storage/);
+    assert.doesNotMatch(injuryBody, /Multisystem organ frame/);
   });
 
   it("runtime module no longer hosts relocated organ pathology lessons", async () => {

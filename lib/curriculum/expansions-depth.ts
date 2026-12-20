@@ -262,7 +262,7 @@ export const depthQuizQuestions: QuizQuestion[] = [
     { lessonId: "les-gi-4", sequence: 1, objectiveId: "obj-gi-4" },
   ),
   q(
-    "qq-cell-3",
+    "qq-cell-inflam",
     "Histamine release early in acute inflammation primarily causes:",
     [
       "Transient arteriolar dilation and increased vascular permeability",
@@ -1069,7 +1069,7 @@ Ulcer, varices, Mallory–Weiss, malignancy, Dieulafoy — mechanism informs the
             estimatedMinutes: 40,
             status: "published",
             quizPassThreshold: 0.8,
-            quizQuestionIds: ["qq-cell-3"],
+            quizQuestionIds: ["qq-cell-inflam"],
             concepts: [
               {
                 id: "con-cell-3a",
@@ -1085,20 +1085,20 @@ Ulcer, varices, Mallory–Weiss, malignancy, Dieulafoy — mechanism informs the
                     "Mediator choreography",
                     1,
                     `## Vascular phase
-Histamine, NO, prostaglandins → arteriolar dilation (rubor/calor) and permeability (tumor). Bradykinin adds pain (dolor).
+Acute inflammation begins in vessels. Histamine from mast cells, nitric oxide, and prostaglandins dilate arterioles, which produces redness and warmth. The same mediators, with leukotrienes and others, open gaps between endothelial cells so plasma leaks into tissue and swelling follows. Bradykinin and prostaglandins sensitize nerves and produce pain.
 
 ## Cellular phase
-Margination → rolling (selectins) → firm adhesion (integrins) → transmigration → chemotaxis (chemokines, C5a, LTB4) → phagocytosis.
+Neutrophils leave the vessel in order: margination, rolling on selectins, firm adhesion by integrins, then transmigration. Chemokines, C5a, and leukotriene B4 guide them to the injury. Once there, neutrophils phagocytose microbes and debris. After the first day, macrophages become the dominant cleanup and repair cells if the stimulus is cleared.
 
 ## Outcomes
-Resolution, scarring, abscess, or chronic inflammation if the stimulus persists. Link each mediator to a *clinical* sign, not a flashcard list alone.`,
+If the cause is removed and tissue architecture is intact, inflammation resolves. Persistent injury leads to abscess, scarring, or chronic inflammation with lymphocytes and macrophages. Each cardinal sign maps to a vascular or neural mediator, and each leukocyte step maps to a specific adhesion molecule or chemoattractant.`,
                   ),
                   vignette(
                     "blk-cell-3a-x",
                     "con-cell-3a",
                     "Vignette: cellulitis cardinal signs",
                     2,
-                    `Map rubor, calor, tumor, dolor to specific mediator classes.`,
+                    `A patient has a warm, red, swollen, painful shin after a skin break. Rubor and calor follow arteriolar dilation. Tumor follows increased vascular permeability. Dolor follows bradykinin and prostaglandins acting on nerves. Neutrophils then leave the vessel by selectin rolling and integrin adhesion.`,
                   ),
                 ],
               },
@@ -1129,16 +1129,13 @@ Resolution, scarring, abscess, or chronic inflammation if the stimulus persists.
                     "Two arms, one host defense",
                     1,
                     `## Innate
-Barriers, neutrophils/macrophages, NK cells, complement, PRRs (TLRs) recognizing PAMPs/DAMPs — minutes to hours.
+Innate defense is immediate. Barriers, neutrophils, macrophages, natural killer cells, and complement act within minutes to hours. Pattern-recognition receptors, including Toll-like receptors, detect shared microbial patterns and host danger signals. The response is fast and does not generate lasting antigen-specific memory.
 
 ## Adaptive
-Clonal B and T lymphocytes with antigen receptors; affinity maturation and memory — days, then rapid recall.
+Adaptive defense takes days on first exposure. B cells and T cells carry clonally unique antigen receptors. After activation, clones expand, antibodies undergo affinity maturation, and memory cells remain. A later encounter with the same antigen is faster and stronger.
 
 ## Clinical hooks
-- Neutropenia → bacterial/fungal risk  
-- Antibody defects → extracellular pathogens  
-- T-cell defects → viruses/opportunists  
-Vaccines exploit adaptive memory while relying on innate adjuvant signals.`,
+Neutropenia raises the risk of bacterial and fungal infection because the early cellular response is missing. Antibody deficiency leaves extracellular bacteria and some toxins poorly controlled. T-cell deficiency impairs control of viruses and opportunistic organisms. Vaccines create adaptive memory and usually need an innate signal to start that response.`,
                   ),
                 ],
               },
@@ -1148,7 +1145,7 @@ Vaccines exploit adaptive memory while relying on innate adjuvant signals.`,
         if (mod.exam) {
           mod.exam.questionIds = [
             ...mod.exam.questionIds,
-            "qq-cell-3",
+            "qq-cell-inflam",
             "qq-cell-4",
           ];
         }

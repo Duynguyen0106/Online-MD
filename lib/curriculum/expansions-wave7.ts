@@ -155,7 +155,7 @@ export const wave7Objectives: Objective[] = [
     organSystem: "Multisystem",
     physicianTask: "Knowledge",
     contentCategory: "Pharmacology",
-    moduleId: IDS.modCell,
+    moduleId: "mod-pharm",
     lessonIds: ["les-cell-8"],
   },
   {
@@ -1027,12 +1027,12 @@ Match class to edema, HTN, hyperkalemia risk, and sulfa/allergy caveats under su
         "con-cell-7a",
         "Inheritance frameworks",
         1,
-        `**Autosomal dominant**: vertical transmission, 50% risk to offspring.  
-**Autosomal recessive**: horizontal sibships, carrier parents.  
-**X-linked**: no male-to-male; affected males transmit X to all daughters.  
-**Mitochondrial**: maternal transmission to all children.  
+        `**Autosomal dominant**: the trait appears in successive generations. With full penetrance, each child of an affected parent has a 50% chance of inheriting the allele.  
+**Autosomal recessive**: parents are usually unaffected carriers. Each sibling has a 25% chance of being affected if both parents are carriers.  
+**X-linked**: there is no male-to-male transmission, because a father gives his Y chromosome to sons. An affected male transmits his X to all daughters.  
+**Mitochondrial**: mothers transmit mitochondrial DNA to all children. Fathers do not transmit mitochondrial DNA.
 
-Penetrance, variable expressivity, and de novo mutations complicate real pedigrees — state assumptions explicitly.`,
+Penetrance, variable expressivity, and de novo mutation change these risks in real pedigrees. State those assumptions before quoting a number.`,
       ),
     ],
   );
@@ -1054,12 +1054,12 @@ Penetrance, variable expressivity, and de novo mutations complicate real pedigre
         "con-cell-8a",
         "ADME map",
         1,
-        `**A**bsorption (bioavailability, first-pass)  
-**D**istribution (Vd, protein binding)  
-**M**etabolism (CYP induction/inhibition — clinical interaction logic)  
-**E**xcretion (renal/hepatic clearance)
+        `**Absorption** determines how much of a dose reaches the systemic circulation. Oral bioavailability falls when gut or liver extraction removes drug before it arrives, the first-pass effect.  
+**Distribution** depends on tissue binding and plasma protein binding. A large volume of distribution means much of the drug is outside plasma.  
+**Metabolism**, often by CYP enzymes, can inactivate a drug or activate a prodrug. Induction speeds metabolism of other drugs; inhibition slows it.  
+**Excretion** is mainly renal or biliary. Reduced clearance raises exposure if the dose is unchanged.
 
-Half-life guides dosing interval conceptually. Never invent numeric regimens here — use ADME to reason about failure, toxicity, and interactions.`,
+Half-life guides the dosing interval and the time to steady state, about four to five half-lives. Use ADME to reason about route, organ failure, and interactions. Numeric regimens belong to current prescribing references.`,
       ),
     ],
   );
