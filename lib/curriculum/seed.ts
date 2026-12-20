@@ -882,7 +882,7 @@ Annotate where NMD, chaperones, and proteasomes intervene.`,
                   title: "Receptors and signal amplification",
                   sequence: 2,
                   summary:
-                    "GPCRs, RTKs, and nuclear receptors convert ligand binding into cascades with built-in amplification and termination.",
+                    "A mutation in a receptor, G protein, or kinase can silence a signaling pathway or leave it constitutively active.",
                   blocks: [
                     reading(
                       "blk-cell-1b-r",
@@ -1066,26 +1066,22 @@ A pressure–volume loop shows the same facts. End-diastolic volume reflects pre
                       "con-cv-2a",
                       "Coronary anatomy & ACS",
                       1,
-                      `## Territories (typical)
-- **LAD**: anterior wall, septum ± apex (V1–V4).
-- **LCx**: lateral wall (I, aVL, V5–V6).
-- **RCA**: inferior wall (II, III, aVF); often SA/AV nodal branches.
+                      `The coronary lesson already mapped arteries to walls. Use that map on the acute syndrome.
 
-## ACS spectrum
-Atherosclerotic plaque disruption → thrombosis.
-- **Unstable angina**: ischemia without troponin rise.
-- **NSTEMI**: troponin(+), no ST elevation meeting STEMI criteria.
-- **STEMI**: occlusive thrombus with ST elevation (or equivalent) → emergent reperfusion.
+Anterior ST elevation, often in V1–V4, points to the left anterior descending artery. Lateral changes point to the circumflex. Inferior ST elevation in II, III, and aVF points first to the right coronary artery, or to a dominant circumflex. The right coronary artery often supplies the sinus and AV nodes, so inferior infarction can cause bradycardia or AV block.
 
-Demand ischemia (type 2 MI) occurs when supply cannot meet increased demand without acute atherothrombosis as the primary event.`,
+Plaque disruption and thrombosis separate the acute syndromes. Unstable angina is ischemia without a troponin rise. NSTEMI has a troponin rise without ST elevation that meets STEMI criteria. STEMI is occlusion with ST elevation or an equivalent, and reperfusion cannot wait for a later biomarker.
+
+Demand ischemia, or type 2 infarction, occurs when supply cannot meet a rise in oxygen need. A fixed stenosis, anemia, or tachycardia can cause it without acute plaque thrombosis as the primary event.`,
                     ),
                     vignette(
                       "blk-cv-2a-x",
                       "con-cv-2a",
                       "Vignette: inferior STEMI",
                       2,
-                      `62M with diaphoresis; ECG shows ST elevation in II, III, aVF with reciprocal depression in aVL.  
-Localize the wall, anticipate RCA vs LCx, and list immediate goals. **Educational note:** MONA-BASH is historical teaching vocabulary only — contrast with contemporary ABC + dual antiplatelet + anticoagulation + reperfusion thinking (verify current ACLS/society pathways; REFERENCE_REVIEW_REQUIRED).`,
+                      `A 62-year-old man has crushing chest pain and diaphoresis. The ECG shows ST elevation in leads II, III, and aVF, with reciprocal ST depression in aVL.
+
+Name the ventricular wall. Name the artery that usually supplies it, and the artery that can do so when it is dominant. List the immediate goals: recognize occlusion, support the patient, and restore flow. Inferior infarction can also slow the sinus or AV node, so watch the rhythm. Exact drugs and time windows follow current pathways and supervised care.`,
                     ),
                   ],
                 },

@@ -53,11 +53,13 @@ Grade describes how closely the tumor resembles its tissue of origin. Stage desc
     synthesis: `Invasion of the basement membrane separates in situ carcinoma from invasive carcinoma. Metastasis is a sequence of detachment, breach, intravasation, survival, extravasation, and colonization. Grade and stage answer different questions.`,
   },
   "les-cell-7": {
-    clinical: `In clinic the pedigree is read before the gene is named. Successive affected generations fit autosomal dominant inheritance. With full penetrance, each child of an affected parent has a 50 percent chance of inheriting the allele. Unaffected carrier parents with an affected child fit autosomal recessive inheritance. If both parents are carriers, each sibling has a 25 percent chance of being affected.
+    clinical: `Work the pedigree before quoting a risk. A father with the trait has two daughters, both affected, and two sons, neither affected. That pattern fits X-linked dominant inheritance: he passed his X chromosome to each daughter and his Y chromosome to each son. It does not fit ordinary autosomal dominant inheritance as cleanly, because male-to-male transmission is absent and every daughter is affected.
 
-No male-to-male transmission fits X-linked inheritance, because a father gives his Y chromosome to his sons. An affected father transmits his X chromosome to all of his daughters. X-linked recessive disease appears mainly in males, who have one X chromosome. X-linked dominant disease appears in heterozygous females as well, and an affected father transmits it to every daughter and to no son.
+A different family has two unaffected parents and one affected child. That pattern fits autosomal recessive inheritance if both parents are carriers. Each later sibling then has a 25 percent chance of being affected, but only if both parents truly carry the allele.
 
-Mitochondrial DNA comes from the mother. All of her children can inherit it. Fathers do not transmit mitochondrial DNA. Reduced penetrance, variable expressivity, and a de novo mutation change the quoted risk, so those assumptions are stated before a number is given.`,
+A third family shows the trait in a grandmother, her daughter, and a grandson, with different severity. Autosomal dominant inheritance can do that when expressivity varies. If the grandmother's sons are unaffected and her daughters' sons are affected, reconsider X-linked inheritance. Mitochondrial inheritance is the pattern when an affected mother transmits the trait to every child and affected fathers transmit it to none.
+
+Do not quote 50 percent or 25 percent until penetrance, expressivity, and a possible de novo mutation have been stated.`,
     synthesis: `Read the pedigree first. Autosomal dominant disease appears across generations. Autosomal recessive disease appears among siblings of carrier parents. X-linked disease shows no male-to-male transmission. Mitochondrial disease is transmitted by mothers to all children. Penetrance, expressivity, and de novo mutation modify every ratio.`,
   },
   "les-cv-1": {

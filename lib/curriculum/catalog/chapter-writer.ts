@@ -27,7 +27,7 @@ export function objectiveForTaughtPoint(topic: CatalogTopic, point: string): str
   const mechanism = teaching?.points[point];
   const finding = teaching?.clinical[point];
   if (mechanism && finding) {
-    return `${firstSentence(mechanism)} Predict this finding: ${finding}`;
+    return `Predict this finding: ${finding} The mechanism is: ${firstSentence(mechanism)}`;
   }
   if (finding) return `Predict this finding: ${finding}`;
   if (mechanism) return firstSentence(mechanism);

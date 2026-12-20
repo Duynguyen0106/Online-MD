@@ -147,7 +147,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "PR/QRS/QT":
         "A long PR, a wide QRS, and a long QT name different conduction or recovery delays.",
       "AV blocks I–III":
-        "Mobitz II and complete heart block need pacing readiness more often than Mobitz I.",
+        "First-degree block still conducts every P wave. Mobitz II and complete heart block need pacing readiness more often than Mobitz I.",
       "Bundle branch blocks":
         "A new wide QRS with ischemic symptoms is not dismissed as an old bundle branch block without comparison.",
       "Ischemic ST changes":
@@ -187,7 +187,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
     },
     clinical: {
       "RCA/LAD/LCx distributions":
-        "Inferior ST elevation points first to the right coronary artery, with a dominant circumflex as the alternative.",
+        "Anterior ST elevation points to the left anterior descending artery. Inferior ST elevation points first to the right coronary artery, with a dominant circumflex as the alternative.",
       "Supply-demand mismatch":
         "Tachycardia or severe anemia can cause ischemia without a new plaque rupture.",
       "Stable vs acute plaque events":
@@ -229,7 +229,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
     },
     clinical: {
       "Chylomicron/VLDL/LDL/HDL roles":
-        "A high LDL, not a high HDL, is the lipoprotein pattern tied to plaque.",
+        "Chylomicrons carry meal triglyceride, while LDL is the particle that delivers cholesterol into plaque.",
       "LDL receptor pathway":
         "Failure to clear LDL leaves cholesterol available to enter the intima.",
       "Foam cells":

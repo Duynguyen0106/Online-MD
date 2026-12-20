@@ -142,6 +142,14 @@ describe("cell-mol catalog remediation", () => {
     assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-signaling"));
     assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-cellcycle"));
     assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-wound"));
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cell-4") <
+        cell.lessons.findIndex((l) => l.id === "les-cell-3"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-oncogenes") <
+        cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-ecm"),
+    );
     assert.equal(cell.exam?.questionIds.includes("qq-cell-8"), false);
 
     const dna = cell.lessons.find((l) => l.id === "les-cat-y1-cell-dna-rep");
@@ -155,6 +163,7 @@ describe("cell-mol catalog remediation", () => {
     const dnaObjectives = getObjectivesForLesson("les-cat-y1-cell-dna-rep");
     assert.ok(dnaObjectives.length >= 1);
     assert.match(dnaObjectives[0].statement, /Helicase unwinds the duplex/);
+    assert.match(dnaObjectives[0].statement, /Predict this finding/);
     assert.doesNotMatch(dnaObjectives[0].statement, /^Explain Helicase/);
     assert.doesNotMatch(
       dnaObjectives.map((o) => o.statement).join("\n"),

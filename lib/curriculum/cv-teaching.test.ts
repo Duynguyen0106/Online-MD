@@ -149,6 +149,18 @@ describe("cardiovascular teaching sequence", () => {
     assert.doesNotMatch(hfBody, /shock-phenotypes|Shock phenotype fork/);
     assert.doesNotMatch(hfBody, /Clinical threads/);
     assert.doesNotMatch(hfBody, /Explain ↑CO|Explain Chromosomal/);
+    const coronary = cv.lessons.find(
+      (lesson) => lesson.id === "les-cat-y2-cv-coronary",
+    );
+    const coronaryBody = coronary ? lessonBody(coronary) : "";
+    assert.match(coronaryBody, /Anterior ST elevation points to the left anterior descending/);
+    assert.doesNotMatch(coronaryBody, /inflammation-patterns/);
+    const calcify = (await getPhases())
+      .flatMap((phase) => phase.modules)
+      .find((mod) => mod.id === "mod-cell-mol")
+      ?.lessons.find((lesson) => lesson.id === "les-cat-y1-cell-calcify");
+    const calcifyBody = calcify ? lessonBody(calcify) : "";
+    assert.doesNotMatch(calcifyBody, /inflammation-patterns|Inflammation and necrosis patterns/);
 
     const venous = cv.lessons.find((lesson) => lesson.id === "les-cat-y2-cv-venous");
     const venousBody = venous ? lessonBody(venous) : "";

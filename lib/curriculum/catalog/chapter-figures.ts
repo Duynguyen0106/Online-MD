@@ -595,7 +595,7 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     title: "Inflammation and necrosis patterns",
     caption: "Neutrophilic vs granulomatous vs coagulative patterns forecast tempo and complications.",
     test: /inflammation pathology|necrosis patterns|granulomatous|hemostasis pathology|hemodynamic injury|hypersensitivity tissue|pathologic calcification|chronic inflammation/i,
-    titleTest: /inflammation|necrosis|granulomatous|hemostasis pathology|hemodynamic|hypersensitivity tissue|calcification|cell death/i,
+    titleTest: /inflammation|necrosis|granulomatous|hemostasis pathology|hypersensitivity tissue|cell death/i,
     categories: /patholog|pathophysiol/i,
     svg: svgShell(640, 240, `
       ${title("Pathology patterns → clinical forecast")}
