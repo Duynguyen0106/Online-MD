@@ -54,14 +54,16 @@ export const CLINICAL_PROBLEMS: ClinicalProblem[] = [
       "Classify shock by mechanism, link microcirculation and lactate thinking, then practice bedside differentiation.",
     lessonIds: [
       "les-cv-4",
+      "les-cv-8",
       "les-cat-y2-cv-shock-micro",
+      "les-cat-y2-cv-pericardium",
       "les-cat-y2-path-hemodynamic",
       "les-surg-1",
       "les-cat-y4-im-shock-types",
       "les-cat-y4-im-icu-shock",
       "les-cat-y4-im-septic-shock",
     ],
-    caseIds: ["case-cv-2"],
+    caseIds: ["case-cv-2", "case-cv-3"],
   },
   {
     slug: "syncope",

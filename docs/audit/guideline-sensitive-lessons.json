@@ -96,50 +96,8 @@
     "level": "PRECLINICAL"
   },
   {
-    "id": "les-cat-y2-path-environment-path",
-    "title": "Environmental Pathology",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
     "id": "les-cat-y2-path-genetic-path",
     "title": "Genetic Disorders Pathology Patterns",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
-    "id": "les-cat-y2-path-immuno-path",
-    "title": "Immunopathology Tissue Patterns",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
-    "id": "les-cat-y2-path-infectious-path",
-    "title": "Infectious Disease Pathology Patterns",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "STEP_1"
-  },
-  {
-    "id": "les-cat-y2-path-vascular-path",
-    "title": "Blood Vessel Pathology",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
-    "id": "les-cat-y2-path-heart-path",
-    "title": "Cardiac Pathology High-Yield",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
-    "id": "les-cat-y2-path-lung-path",
-    "title": "Pulmonary Pathology High-Yield",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
-    "id": "les-cat-y2-path-gi-path",
-    "title": "GI Pathology High-Yield",
     "module": "Cells, Molecules & Mechanisms of Disease",
     "level": "PRECLINICAL"
   },
@@ -218,24 +176,6 @@
   {
     "id": "les-cat-y1-cell-inflam2",
     "title": "Chronic Inflammation & Cancer Link",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
-    "id": "les-cat-y1-cell-hemostasis-path",
-    "title": "Hemostasis Pathology Overview",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
-    "id": "les-cat-y1-cell-immunopath2",
-    "title": "Hypersensitivity Tissue Examples",
-    "module": "Cells, Molecules & Mechanisms of Disease",
-    "level": "PRECLINICAL"
-  },
-  {
-    "id": "les-cat-y1-cell-environ2",
-    "title": "Chemical & Physical Injury Pathology",
     "module": "Cells, Molecules & Mechanisms of Disease",
     "level": "PRECLINICAL"
   },
@@ -356,6 +296,18 @@
   {
     "id": "les-cat-y2-cv-pulmonary-htn",
     "title": "Pulmonary Hypertension Groups",
+    "module": "Cardiovascular System",
+    "level": "PRECLINICAL"
+  },
+  {
+    "id": "les-cat-y2-path-vascular-path",
+    "title": "Blood Vessel Pathology",
+    "module": "Cardiovascular System",
+    "level": "PRECLINICAL"
+  },
+  {
+    "id": "les-cat-y2-path-heart-path",
+    "title": "Cardiac Pathology High-Yield",
     "module": "Cardiovascular System",
     "level": "PRECLINICAL"
   },
@@ -520,6 +472,12 @@
     "title": "Advanced Acid–Base with Mixed Disorders",
     "module": "Respiratory System",
     "level": "ADVANCED_CLINICAL"
+  },
+  {
+    "id": "les-cat-y2-path-lung-path",
+    "title": "Pulmonary Pathology High-Yield",
+    "module": "Respiratory System",
+    "level": "PRECLINICAL"
   },
   {
     "id": "les-cat-y2-pulm-alt",
@@ -828,6 +786,12 @@
     "level": "PRECLINICAL"
   },
   {
+    "id": "les-cat-y2-path-gi-path",
+    "title": "GI Pathology High-Yield",
+    "module": "Gastrointestinal & Hepatology",
+    "level": "PRECLINICAL"
+  },
+  {
     "id": "les-cat-y2-gi-swallow-phys",
     "title": "Swallowing Physiology & Dysphagia Localization",
     "module": "Gastrointestinal & Hepatology",
@@ -879,6 +843,12 @@
     "id": "les-cat-y2-gi-microbiome2",
     "title": "Short-Chain Fatty Acids & Barrier",
     "module": "Gastrointestinal & Hepatology",
+    "level": "PRECLINICAL"
+  },
+  {
+    "id": "les-endo-5",
+    "title": "Hypercalcemia — PTH Fork",
+    "module": "Endocrine & Reproductive",
     "level": "PRECLINICAL"
   },
   {
@@ -1186,6 +1156,12 @@
     "title": "Hypereosinophilic Clinical Frameworks",
     "module": "Hematology & Oncology Foundations",
     "level": "STEP_1"
+  },
+  {
+    "id": "les-cat-y1-cell-hemostasis-path",
+    "title": "Hemostasis Pathology Overview",
+    "module": "Hematology & Oncology Foundations",
+    "level": "PRECLINICAL"
   },
   {
     "id": "les-cat-y2-heme-transfusion2",
@@ -1680,6 +1656,18 @@
     "level": "STEP_1"
   },
   {
+    "id": "les-cat-y2-path-environment-path",
+    "title": "Environmental Pathology",
+    "module": "Host Defense, Microbiology & Infectious Disease",
+    "level": "PRECLINICAL"
+  },
+  {
+    "id": "les-cat-y2-path-infectious-path",
+    "title": "Infectious Disease Pathology Patterns",
+    "module": "Host Defense, Microbiology & Infectious Disease",
+    "level": "STEP_1"
+  },
+  {
     "id": "les-cat-y2-id-biofilm",
     "title": "Biofilm Infections",
     "module": "Host Defense, Microbiology & Infectious Disease",
@@ -1724,6 +1712,12 @@
   {
     "id": "les-cat-y2-id-emerging",
     "title": "Emerging Infections Framework",
+    "module": "Host Defense, Microbiology & Infectious Disease",
+    "level": "PRECLINICAL"
+  },
+  {
+    "id": "les-cat-y1-cell-environ2",
+    "title": "Chemical & Physical Injury Pathology",
     "module": "Host Defense, Microbiology & Infectious Disease",
     "level": "PRECLINICAL"
   },
@@ -2448,6 +2442,12 @@
     "level": "PRECLINICAL"
   },
   {
+    "id": "les-cat-y2-path-immuno-path",
+    "title": "Immunopathology Tissue Patterns",
+    "module": "Immunology",
+    "level": "PRECLINICAL"
+  },
+  {
     "id": "les-cat-y1-imm-inflam-cells",
     "title": "Leukocyte Migration Molecular Steps",
     "module": "Immunology",
@@ -2518,6 +2518,12 @@
     "title": "Flow Cytometry Clinical Uses",
     "module": "Immunology",
     "level": "STEP_1"
+  },
+  {
+    "id": "les-cat-y1-cell-immunopath2",
+    "title": "Hypersensitivity Tissue Examples",
+    "module": "Immunology",
+    "level": "PRECLINICAL"
   },
   {
     "id": "les-cat-y1-ph-pd",
@@ -2882,12 +2888,6 @@
   {
     "id": "les-im-1",
     "title": "Community-Acquired Pneumonia",
-    "module": "Internal Medicine Clerkship",
-    "level": "CLERKSHIP"
-  },
-  {
-    "id": "les-im-3",
-    "title": "Syncope — Cardiac vs Reflex",
     "module": "Internal Medicine Clerkship",
     "level": "CLERKSHIP"
   },

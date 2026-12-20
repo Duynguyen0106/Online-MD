@@ -42,22 +42,22 @@
   {
     "a": "les-cat-y2-path-heart-path",
     "aTitle": "Cardiac Pathology High-Yield",
-    "aModule": "Cells, Molecules & Mechanisms of Disease",
+    "aModule": "Cardiovascular System",
     "b": "les-cat-y2-path-gi-path",
     "bTitle": "GI Pathology High-Yield",
-    "bModule": "Cells, Molecules & Mechanisms of Disease",
+    "bModule": "Gastrointestinal & Hepatology",
     "score": 0.75,
-    "classificationHint": "SAME_MODULE_CONSOLIDATE?"
+    "classificationHint": "CROSS_MODULE_OVERLAP"
   },
   {
     "a": "les-cat-y2-path-lung-path",
     "aTitle": "Pulmonary Pathology High-Yield",
-    "aModule": "Cells, Molecules & Mechanisms of Disease",
+    "aModule": "Respiratory System",
     "b": "les-cat-y2-path-gi-path",
     "bTitle": "GI Pathology High-Yield",
-    "bModule": "Cells, Molecules & Mechanisms of Disease",
+    "bModule": "Gastrointestinal & Hepatology",
     "score": 0.75,
-    "classificationHint": "SAME_MODULE_CONSOLIDATE?"
+    "classificationHint": "CROSS_MODULE_OVERLAP"
   },
   {
     "a": "les-gi-3",
@@ -292,12 +292,12 @@
   {
     "a": "les-cat-y2-path-heart-path",
     "aTitle": "Cardiac Pathology High-Yield",
-    "aModule": "Cells, Molecules & Mechanisms of Disease",
+    "aModule": "Cardiovascular System",
     "b": "les-cat-y2-path-lung-path",
     "bTitle": "Pulmonary Pathology High-Yield",
-    "bModule": "Cells, Molecules & Mechanisms of Disease",
+    "bModule": "Respiratory System",
     "score": 0.6,
-    "classificationHint": "SAME_MODULE_CONSOLIDATE?"
+    "classificationHint": "CROSS_MODULE_OVERLAP"
   },
   {
     "a": "les-msk-3",
@@ -328,26 +328,6 @@
     "bModule": "Pediatrics Clerkship",
     "score": 0.6,
     "classificationHint": "SAME_MODULE_CONSOLIDATE?"
-  },
-  {
-    "a": "les-cat-y2-path-gi-path",
-    "aTitle": "GI Pathology High-Yield",
-    "aModule": "Cells, Molecules & Mechanisms of Disease",
-    "b": "les-cat-y2-id-zoonoses",
-    "bTitle": "Zoonoses High-Yield",
-    "bModule": "Host Defense, Microbiology & Infectious Disease",
-    "score": 0.5,
-    "classificationHint": "CROSS_MODULE_OVERLAP"
-  },
-  {
-    "a": "les-cat-y2-path-gi-path",
-    "aTitle": "GI Pathology High-Yield",
-    "aModule": "Cells, Molecules & Mechanisms of Disease",
-    "b": "les-cat-y1-ph-tox2",
-    "bTitle": "Antidote Map High-Yield",
-    "bModule": "Pharmacology Foundations",
-    "score": 0.5,
-    "classificationHint": "CROSS_MODULE_OVERLAP"
   },
   {
     "a": "les-cat-y2-cv-acs-path",
@@ -476,6 +456,26 @@
     "b": "les-cat-y2-id-sti",
     "bTitle": "STI Pathobiology",
     "bModule": "Host Defense, Microbiology & Infectious Disease",
+    "score": 0.5,
+    "classificationHint": "CROSS_MODULE_OVERLAP"
+  },
+  {
+    "a": "les-cat-y2-path-gi-path",
+    "aTitle": "GI Pathology High-Yield",
+    "aModule": "Gastrointestinal & Hepatology",
+    "b": "les-cat-y2-id-zoonoses",
+    "bTitle": "Zoonoses High-Yield",
+    "bModule": "Host Defense, Microbiology & Infectious Disease",
+    "score": 0.5,
+    "classificationHint": "CROSS_MODULE_OVERLAP"
+  },
+  {
+    "a": "les-cat-y2-path-gi-path",
+    "aTitle": "GI Pathology High-Yield",
+    "aModule": "Gastrointestinal & Hepatology",
+    "b": "les-cat-y1-ph-tox2",
+    "bTitle": "Antidote Map High-Yield",
+    "bModule": "Pharmacology Foundations",
     "score": 0.5,
     "classificationHint": "CROSS_MODULE_OVERLAP"
   },

@@ -71,6 +71,21 @@
     "hasPresentation": true
   },
   {
+    "id": "case-cv-3",
+    "title": "Hypotension After Malignant Effusion Signs",
+    "moduleId": "mod-cv",
+    "stageCount": 4,
+    "stages": [
+      "Name the shock category and the diastolic filling mechanism that explains hypote",
+      "Which competing shock categories still belong on the short differential in a hyp",
+      "List bedside clues that support tamponade physiology over primary pump failure (",
+      "State the management concept once tamponade physiology is the leading model (no "
+    ],
+    "objectiveCount": 1,
+    "teachingPointsLen": 111,
+    "hasPresentation": true
+  },
+  {
     "id": "case-im-2",
     "title": "Brief Loss of Consciousness on the Ward",
     "moduleId": "mod-im",
@@ -323,6 +338,21 @@
     ],
     "objectiveCount": 1,
     "teachingPointsLen": 73,
+    "hasPresentation": true
+  },
+  {
+    "id": "case-ami-1",
+    "title": "Pain Out of Proportion — Acute Mesenteric Ischemia",
+    "moduleId": "mod-surg",
+    "stageCount": 4,
+    "stages": [
+      "Based on the chief complaint and triage vitals alone, which leading diagnosis be",
+      "Given the HPI and exam, what is the highest-yield next diagnostic test?",
+      "CTA confirms the diagnosis. What is the definitive diagnosis and the primary man",
+      "Educational wrap-up — pathophysiology and board pearls (no additional gate)."
+    ],
+    "objectiveCount": 2,
+    "teachingPointsLen": 332,
     "hasPresentation": true
   }
 ]

@@ -11,8 +11,8 @@
     "objectives": 3422,
     "quizQuestions": 884,
     "qbankQuestions": 24,
-    "clinicalCases": 24,
-    "flashcards": 846,
+    "clinicalCases": 26,
+    "flashcards": 3930,
     "lessonsMissingObjectives": 0,
     "lessonsWithCompressedTitle": 0,
     "lessonsMissingReferenceSection": 0,
@@ -48,19 +48,19 @@
         {
           "id": "mod-cell-mol",
           "title": "Cells, Molecules & Mechanisms of Disease",
-          "lessons": 48,
+          "lessons": 38,
           "core": false
         },
         {
           "id": "mod-cv",
           "title": "Cardiovascular System",
-          "lessons": 33,
+          "lessons": 35,
           "core": false
         },
         {
           "id": "mod-pulm",
           "title": "Respiratory System",
-          "lessons": 32,
+          "lessons": 33,
           "core": false
         },
         {
@@ -72,7 +72,7 @@
         {
           "id": "mod-gi",
           "title": "Gastrointestinal & Hepatology",
-          "lessons": 31,
+          "lessons": 32,
           "core": false
         },
         {
@@ -84,7 +84,7 @@
         {
           "id": "mod-heme",
           "title": "Hematology & Oncology Foundations",
-          "lessons": 32,
+          "lessons": 33,
           "core": false
         },
         {
@@ -102,7 +102,7 @@
         {
           "id": "mod-id",
           "title": "Host Defense, Microbiology & Infectious Disease",
-          "lessons": 54,
+          "lessons": 57,
           "core": false
         },
         {
@@ -120,7 +120,7 @@
         {
           "id": "mod-immuno",
           "title": "Immunology",
-          "lessons": 32,
+          "lessons": 34,
           "core": false
         },
         {
