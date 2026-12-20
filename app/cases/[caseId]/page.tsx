@@ -17,11 +17,11 @@ export default async function CasePage({
   const studentCase = sanitizeCaseForStudent(clinical);
   return (
     <AppShell title={clinical.title}>
-      <p className="-mt-4 mb-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-        {progressive
-          ? "Progressive clinical case. Each answer unlocks the next disclosure—do not skip ahead."
-          : "Clinical case. Think through the presentation before revealing the answer."}
-      </p>
+      {progressive ? (
+        <p className="-mt-4 mb-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
+          Progressive case — each answer unlocks the next disclosure.
+        </p>
+      ) : null}
       <CasePlayer clinicalCase={studentCase} />
     </AppShell>
   );

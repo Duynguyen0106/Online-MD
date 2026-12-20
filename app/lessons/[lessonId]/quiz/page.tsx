@@ -40,9 +40,7 @@ export default async function LessonQuizPage({
         {lesson.title}
       </h2>
       <p className="mb-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-        Take this short quiz before moving on. Pass threshold:{" "}
-        {Math.round(lesson.quizPassThreshold * 100)}%. Review the lesson sections first if you
-        haven’t already.
+        Pass threshold: {Math.round(lesson.quizPassThreshold * 100)}%.
       </p>
       <QuizRunner
         lessonId={lessonId}

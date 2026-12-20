@@ -33,8 +33,7 @@ export function FlashcardDeck({
           No flashcards yet
         </h2>
         <p className="text-sm text-[var(--muted)]">
-          Cards appear as lessons are published. Start a lesson from your dashboard,
-          then return here to review key points.
+          Cards appear as lessons are published.
         </p>
       </div>
     );

@@ -22,17 +22,13 @@ export default async function PresentationsPage() {
 
   return (
     <AppShell title={STUDENT_COPY.presentationsTitle}>
-      <p className="-mt-4 mb-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-        {STUDENT_COPY.presentationsIntro}
-      </p>
       {problems.length === 0 ? (
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <h2 className="mb-2 font-[family-name:var(--font-display)] text-xl">
             No presentations linked yet
           </h2>
           <p className="text-sm text-[var(--muted)]">
-            Presentation pathways appear when lessons or cases are tagged. Browse
-            modules from your dashboard in the meantime.
+            No presentations are linked yet.
           </p>
         </div>
       ) : (

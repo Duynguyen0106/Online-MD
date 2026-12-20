@@ -30,30 +30,25 @@ export default async function FacultyPage() {
 
   return (
     <AppShell title="Faculty content library">
-      <p className="mb-6 max-w-3xl text-sm text-[var(--muted)]">
-        Curriculum mirrors integrated organ-system preclerkship + core
-        clerkships. Open a lesson to edit content blocks, manage{" "}
+      <p className="mb-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <Link
           className="text-[var(--brand-strong)] underline"
           href="/faculty/flashcards"
         >
-          flashcards
-        </Link>{" "}
-        /{" "}
+          Flashcards
+        </Link>
         <Link
           className="text-[var(--brand-strong)] underline"
           href="/faculty/questions"
         >
-          questions
+          Questions
         </Link>
-        , or open the{" "}
         <Link
           className="text-[var(--brand-strong)] underline"
           href="/faculty/medical-review"
         >
-          medical content review
-        </Link>{" "}
-        queue.
+          Medical content review
+        </Link>
       </p>
       <FacultyLibrary phases={library} />
 

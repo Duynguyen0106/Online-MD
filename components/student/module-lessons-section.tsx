@@ -161,16 +161,10 @@ export function ModuleLessonsSection({
       </div>
 
       <div className="min-w-0">
-        <h2 className="mb-1 font-[family-name:var(--font-display)] text-xl">
+        <h2 className="mb-4 font-[family-name:var(--font-display)] text-xl">
           Lessons
         </h2>
         {/* TODO: No topic/section field on Lesson — keep flat list until curriculum data adds one. */}
-        <p className="mb-4 max-w-3xl text-sm text-[var(--muted)]">
-          Work through the lessons in order. Each lesson covers the core
-          concepts, clinical connections, and a short check of your
-          understanding. Jump via the lesson list, or open a dedicated lesson
-          page.
-        </p>
 
         {query.trim() && filtered.length === 0 ? (
           <div

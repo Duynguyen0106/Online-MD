@@ -13,18 +13,6 @@ export default async function ModulesIndexPage() {
   return (
     <AppShell title="Curriculum modules" framing="preview">
       <PreviewModeBanner />
-      <p className="mb-8 max-w-3xl text-base leading-7 text-[var(--muted)]">
-        Browse every module in the program. Open a module for lessons,
-        assessments, and detailed progress. Direct links to{" "}
-        <code className="rounded bg-[var(--surface-2)] px-1 py-0.5 text-xs">
-          /modules
-        </code>{" "}
-        and{" "}
-        <code className="rounded bg-[var(--surface-2)] px-1 py-0.5 text-xs">
-          /modules/[id]
-        </code>{" "}
-        are supported.
-      </p>
       <ModuleCatalogBrowser cards={cards} />
       <ModuleCatalogTrustStrip />
     </AppShell>

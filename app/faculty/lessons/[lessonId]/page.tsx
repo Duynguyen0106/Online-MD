@@ -25,10 +25,6 @@ export default async function FacultyLessonEditorPage({
 
   return (
     <AppShell title={`Edit · ${lesson.title}`}>
-      <p className="mb-4 text-sm text-[var(--muted)]">
-        Zod-validated faculty editor. Saves to demo curriculum overrides (`.data/`) until Supabase
-        content tables are connected.
-      </p>
       <LessonEditorForm lesson={lesson} />
       <div className="mt-8">
         <h3 className="mb-2 font-medium">Tagged objectives</h3>

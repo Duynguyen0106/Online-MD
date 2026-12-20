@@ -13,9 +13,6 @@ export default async function FacultyFlashcardsPage() {
 
   return (
     <AppShell title="Faculty flashcards">
-      <p className="mb-6 text-sm text-[var(--muted)]">
-        Create spaced-repetition cards tied to lessons. Cards appear in the student flashcard deck.
-      </p>
       <FlashcardEditor
         cards={cards}
         lessons={lessons.map((l) => ({ id: l.id, title: l.title }))}

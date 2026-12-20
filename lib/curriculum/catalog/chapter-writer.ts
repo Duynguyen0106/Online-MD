@@ -38,38 +38,22 @@ function proseForPoint(
   const localFacts = factualEnrichmentAligned(`${point} ${title}`, topic, 1);
   const factsBlock = localFacts
     ? `${localFacts}\n\n`
-    : `**${point}** is a primary teaching node in **${title}**. State what increases or decreases its activity, what fails when it is lost, and what bedside or laboratory finding follows.\n\n`;
+    : `**${point}** is a control point in **${title}**. Regulators change its activity; loss or excess produces a bedside or laboratory finding.\n\n`;
 
   if (clinical) {
-    const openers = [
-      `**${point}.** This is often the first branch that sorts acuity in **${title}**. In ${cat} care focused on **${organ}**, treat it as a rule that changes orders in the first minutes—not as background reading.`,
-      `**${point}.** Once the syndrome of **${title}** is on the board, this rule decides which data are decision-changing versus decorative. Privilege findings that would alter the next action for a **${organ}** problem.`,
-      `**${point}.** Later in the encounter, this checkpoint prevents premature closure. Ask what look-alike in **${organ}** disease would be worsened by the same first move used for **${title}**.`,
-      `**${point}.** Use this rule at reassessment: if the trajectory after initial therapy is wrong, this is usually where the pathway was misidentified.`,
-    ];
-    const opener = openers[Math.min(index, openers.length - 1)];
-
     return `### ${n}. ${point}
 
-${opener}
+**${point}.** In ${cat} care focused on **${organ}**, this rule changes orders for **${title}**.
 
-${factsBlock}Translate the rule into a timed plan: stabilize what is unstable, obtain the two or three results that change the branch, start disease-directed therapy when delay harms, and name the finding that would force escalation. Exact doses belong to current guidelines; the chapter skill is the physiologic order of operations for **${title}**.
+${factsBlock}Stabilize what is unstable, obtain the results that change the branch, start disease-directed therapy when delay harms, and name the finding that would force escalation. Exact doses belong to current guidelines.
 `;
   }
 
-  const openers = [
-    `**${point}.** Begin here: this is a control point in the mechanism of **${title}** (${cat}; **${organ}**). Rate, direction, structure, or signaling can be increased, decreased, blocked, or driven constitutively at this node.`,
-    `**${point}.** Regulation decides whether this node supports homeostasis or produces disease in **${title}**. Physiologic “on” and “off” signals (substrates, hormones, energy charge, hypoxia, inflammatory mediators, drugs, variants) belong in the same paragraph as the definition.`,
-    `**${point}.** Failure at this node should predict a nameable phenotype—clinical finding, lab pattern, imaging clue, or drug effect—inside the **${organ}** map. If you cannot name the phenotype, the mechanism is still incomplete.`,
-    `**${point}.** Discriminate this node from its neighbor in **${title}** by compartment, cofactor, hormonal state (fed/fasting), or the syndrome that appears when only this step is hit.`,
-  ];
-  const opener = openers[Math.min(index, openers.length - 1)];
-
   return `### ${n}. ${point}
 
-${opener}
+**${point}.** Control point in **${title}** (${cat}; **${organ}**). Rate, direction, structure, or signaling can increase, decrease, block, or run constitutively at this node.
 
-${factsBlock}Toxins and therapeutics that act here are experiments on the pathway: name the target, the expected physiologic change, and the on-target toxicity. Hold the control point, its regulators, and one phenotype as a single teachable paragraph.
+${factsBlock}Failure at this node should predict a phenotype in **${organ}** care: a clinical finding, lab pattern, imaging clue, or drug effect.
 `;
 }
 
@@ -83,15 +67,7 @@ export function buildChapterFraming(topic: CatalogTopic): string {
     topic.physicianTask ? ` · ${topic.physicianTask}` : ""
   }
 
-## Chapter overview
-
-${
-  clinical
-    ? `This chapter develops **${topic.title}** the way a strong clerkship text would: syndrome recognition, physiologic rationale, sequenced evaluation, initial management, and the mistakes that cause harm. It belongs to **${topic.contentCategory}** with primary focus on the **${topic.organSystem}** system.`
-    : `This chapter develops **${topic.title}** the way a strong preclerkship text would: define the process, locate its control points, explain regulation, predict the phenotype of failure, and bridge to clinical findings. It belongs to **${topic.contentCategory}** within the **${topic.organSystem}** map.`
-}
-
-## What this chapter covers
+## Key points
 
 ${pointList}
 
@@ -102,10 +78,6 @@ ${
     ? `1. Recognize presentations of **${topic.title}** and triage acuity.\n2. Explain the physiologic basis for the first diagnostic and therapeutic moves.\n3. Sequence initial management and name can’t-miss alternatives.\n4. Anticipate complications and reassessment checkpoints.`
     : `1. Explain the core mechanism of **${topic.title}** without notes.\n2. Identify regulators and failure modes at each major control point.\n3. Predict clinical or laboratory consequences of pathway disruption.\n4. Discriminate this mechanism from its most important look-alike.`
 }
-
-## How the chapter is organized
-
-Section 2 is the main teaching content. Section 3 connects the science to patients. Section 4 reviews key points and common mistakes. The clinical case is a short teach-back before the quiz (≥80% to pass).
 
 > Original Online MD teaching aligned to USMLE Content Outline domains. Verify doses and guidelines with primary sources in clinical care.
 `;
@@ -125,13 +97,9 @@ export function buildChapterCore(topic: CatalogTopic): string {
 
   if (clinical) {
     const relatedClinical = bank
-      ? `\n### Related pathways (keyword-matched only)\n\n${bank}\n`
+      ? `\n### Related pathways\n\n${bank}\n`
       : "";
     return `## ${topic.title} — clinical approach
-
-### Opening physiologic frame
-
-Patients do not arrive labeled **${topic.title}**. They arrive with symptoms, vital-sign trajectories, and risk factors. Begin by naming the dominant physiologic problem inside the **${topic.organSystem}** domain of ${topic.contentCategory}. Acuity decides whether you stabilize in parallel with diagnosis or can gather data first.
 ${figuresBlock}
 ### Decision spine
 
@@ -141,32 +109,20 @@ ${figuresBlock}
 4. **Initial therapy** — What starts before perfect certainty when delay harms?  
 5. **Reassessment** — What finding says the pathway is working or wrong?
 
-### Chapter sections
-
 ${sections}
 ${relatedClinical}
-### Integrating the teaching point
-
 ${topic.quizExplain}
 `;
   }
 
   const related = bank
-    ? `\n### Related pathways (keyword-matched only)\n\n${bank}\n`
+    ? `\n### Related pathways\n\n${bank}\n`
     : "";
 
   return `## ${topic.title} — core mechanisms
-
-### Scientific frame
-
-A regulated process in **${topic.organSystem}** ${topic.contentCategory.toLowerCase()} maintains homeostasis; disease appears when the process is deficient, excessive, mistimed, or mislocalized. **${topic.title}** develops that arc in chapter form. Each heading below is a major control point.
 ${figuresBlock}
-### Chapter sections
-
 ${sections}
 ${related}
-### Synthesis line
-
 ${topic.quizExplain}
 `;
 }
@@ -191,7 +147,7 @@ export function buildChapterClinical(topic: CatalogTopic): string {
 
 Build the history around onset, severity, associated features, medications, prior episodes, and red-flag symptoms for **${topic.organSystem}** disease. The exam should be hypothesis-driven: every maneuver should support or weaken **${topic.title}** or a can’t-miss alternative.
 
-### Differential that stays honest
+### Differential
 
 Carry three lines on the board:
 
@@ -201,7 +157,7 @@ Carry three lines on the board:
 
 ### Data and therapy
 
-Choose tests that change management. For each major result, know the branch: *if A, do X; if B, do Y*. Start disease-directed therapy when waiting for certainty causes harm, then reassess on a short clock. Exact drug doses and institutional pathways belong to current guidelines—this chapter teaches the physiologic order of operations.
+Choose tests that change management. For each major result, know the branch: *if A, do X; if B, do Y*. Start disease-directed therapy when waiting for certainty causes harm, then reassess on a short clock. Exact drug doses and institutional pathways belong to current guidelines.
 
 ### Working table
 
@@ -211,17 +167,13 @@ ${rows}
 
 ### Disposition thinking
 
-Before leaving the case, state level of care, pending results, precautions, and what would force immediate return to the bedside. Reassessment literacy is part of the chapter, not an afterthought.
+Before leaving the case, state level of care, pending results, precautions, and what would force immediate return to the bedside.
 
 **Remember:** ${topic.quizExplain}
 `;
   }
 
   return `## Why it matters clinically — ${topic.title}
-
-### From mechanism to a person
-
-A preclerkship chapter is unfinished until the mechanism predicts a patient. For each control point in **${topic.title}**, name a symptom, exam finding, imaging pattern, lab disturbance, or drug effect inside **${topic.organSystem}** care.
 
 ### Clinical threads
 
@@ -236,11 +188,7 @@ A preclerkship chapter is unfinished until the mechanism predicts a patient. For
 | --- | --- | --- |
 ${rows}
 
-### Labs and imaging as experiments
-
-Do not memorize isolated test names. Ask which result must rise, fall, or redistribute if your mechanism story is correct—and which result would force revision. Therapy, when relevant, is the same experiment in reverse: target → expected physiologic change → clinical endpoint → on-target toxicity.
-
-**Chapter anchor:** ${topic.quizExplain}
+**${topic.quizExplain}**
 `;
 }
 
@@ -252,11 +200,11 @@ export function buildChapterSynthesis(topic: CatalogTopic): string {
 
   return `## Put it together
 
-### Chapter in one paragraph
+### Summary
 
-**${topic.title}** (${yearLabel(topic.year)}; ${topic.contentCategory}; ${topic.organSystem}) is mastered when you can tell a continuous story through these anchors: ${topic.points.join("; ")}. The chapter’s teaching emphasis is: ${topic.quizExplain}
+**${topic.title}** (${yearLabel(topic.year)}; ${topic.contentCategory}; ${topic.organSystem}): ${topic.points.join("; ")}. ${topic.quizExplain}
 
-### Pitfalls this chapter is designed to prevent
+### Common pitfalls
 
 1. Stopping at buzzwords without regulation or phenotype  
 2. Treating each bullet as unrelated trivia instead of one pathway  
@@ -276,9 +224,7 @@ ${checklist}
 - [ ] I can state the first action I would take if this appeared tonight.
 
 ${seeAlso}
-### Ready for quiz
-
-Pass threshold ≥80%. Afterward, add the flashcard (**${topic.cardFront}** → ${topic.cardBack}) to spaced repetition so the chapter does not collapse back into a summary.
+Pass threshold ≥80%.
 
 ### Sources
 
@@ -315,24 +261,20 @@ function synthesizeVignetteStem(topic: CatalogTopic): string {
   if (clinical) {
     return `A patient presents for care in the **${topic.organSystem}** domain with a problem that centers on **${topic.title}** (${topic.contentCategory}).
 
-Early clues align with this chapter rule: *${anchors[0]}*. As the encounter unfolds, a second decision point appears: *${anchors[1]}*.${
+Early clues align with: *${anchors[0]}*. A second decision point appears: *${anchors[1]}*.${
       anchors[2] ? ` A third checkpoint—*${anchors[2]}*—separates the leading diagnosis from a can’t-miss alternative.` : ""
     }
 
-Vital signs, focused exam, and the first labs/imaging must sort acuity from deferrable detail. Your task is to name the syndrome, the most dangerous mimic, the two or three data points that change the branch, and the first timed actions—before perfect certainty—consistent with: ${topic.quizExplain}
-
-Pocket emphasis while you work: **${topic.cardFront}** → ${topic.cardBack}.`;
+Name the syndrome, the most dangerous mimic, the data that change the branch, and the first timed actions, consistent with: ${topic.quizExplain}`;
   }
 
-  return `At the teaching board you must explain **${topic.title}** (${topic.contentCategory}; **${topic.organSystem}**) as a continuous mechanism story—not a buzzword list.
+  return `**${topic.title}** (${topic.contentCategory}; **${topic.organSystem}**).
 
-Start with this control point: *${anchors[0]}*. Show how it is regulated and what phenotype appears when it fails. Then connect the next node: *${anchors[1]}*.${
-    anchors[2] ? ` Close the pathway with: *${anchors[2]}*.` : ""
-  }
+Control points: *${anchors[0]}*; *${anchors[1]}*${
+    anchors[2] ? `; *${anchors[2]}*` : ""
+  }.
 
-End by stating one bedside or laboratory consequence and one misconception that would harm a patient if believed. The chapter’s emphasis is: ${topic.quizExplain}
-
-Memory hook: **${topic.cardFront}** → ${topic.cardBack}.`;
+${topic.quizExplain}`;
 }
 
 export function buildChapterVignette(topic: CatalogTopic): string {
@@ -347,19 +289,13 @@ export function buildChapterVignette(topic: CatalogTopic): string {
 
 ${stem}
 
-### Work the case
-
 1. Immediate priorities (ABCs / time-critical actions)  
 2. Working diagnosis and can’t-miss alternative  
 3. Two or three decision-changing data points  
 4. Initial management in order  
 5. One pitfall that commonly worsens care  
 
-### Chapter rules to use
-
 ${topic.points.map((p) => `- ${p}`).join("\n")}
-
-### Facilitator emphasis
 
 ${topic.quizExplain}
 
@@ -375,16 +311,7 @@ ${topic.quizExplain}
 
 ${stem}
 
-### Teach-back checklist
-
-1. Narrate or sketch the pathway/structure.  
-2. Mark each control point:  
-${topic.points.map((p) => `   - ${p}`).join("\n")}
-3. State one clinical or laboratory consequence.  
-4. Correct one dangerous misconception.  
-5. Link this chapter to a neighboring **${topic.organSystem}** or ${topic.contentCategory.toLowerCase()} lesson.
-
-### Model emphasis
+${topic.points.map((p) => `- ${p}`).join("\n")}
 
 ${topic.quizExplain}
 

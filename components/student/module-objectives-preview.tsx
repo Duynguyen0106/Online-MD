@@ -34,10 +34,6 @@ export function ModuleObjectivesPreview({
       >
         What you’ll learn in this module
       </h2>
-      <p className="mb-3 text-xs leading-5 text-[var(--muted)]">
-        Curriculum objectives tagged to this module (study targets from the
-        existing objective bank).
-      </p>
       <ul id={listId} className="list-disc space-y-1 pl-5 text-sm leading-6">
         {visible.map((o) => (
           <li key={o.id}>{o.statement}</li>

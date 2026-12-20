@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { getPhases } from "@/lib/curriculum/accessors";
 import { moduleDescription } from "@/lib/copy/student";
-import { STUDENT_COPY } from "@/lib/copy/student";
 
 export default async function HomePage() {
   const phases = await getPhases();
@@ -69,38 +68,14 @@ export default async function HomePage() {
             A structured medical curriculum you can study at your own pace.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-white/95 md:text-lg">
-            <strong className="font-semibold text-white">What this is:</strong>{" "}
-            lessons, quizzes, and practice banks organized like a medical-school
-            path—from basic science through organ systems to core clinical
-            rotations.
+            Lessons, quizzes, and practice banks from basic science through
+            organ systems to core clinical rotations.
           </p>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-white/95 md:text-lg">
-            <strong className="font-semibold text-white">Who it’s for:</strong>{" "}
-            medical students, trainees, and independent learners who want a
-            learn-first study sequence (not a substitute for supervised clinical
-            training).
-          </p>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-white/95 md:text-lg">
-            <strong className="font-semibold text-white">
-              What you’ll learn first:
-            </strong>{" "}
-            {firstModuleTitle}. {firstModuleBlurb}
-          </p>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/90 md:text-base">
-            <strong className="font-semibold text-white">
-              Medical review / who runs this:
-            </strong>{" "}
-            Content uses an in-app faculty review workflow; many items still
-            await human medical approval. Organization leadership is not
-            published yet—see our{" "}
-            <Link
-              href="/editorial-policy"
-              className="underline decoration-white/70 underline-offset-2 hover:decoration-white"
-            >
-              editorial &amp; medical review policy
-            </Link>
-            .
-          </p>
+          {firstModule ? (
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/90 md:text-base">
+              First module: {firstModuleTitle}. {firstModuleBlurb}
+            </p>
+          ) : null}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button
@@ -119,34 +94,6 @@ export default async function HomePage() {
               <Link href="/signup">Create account to track progress</Link>
             </Button>
           </div>
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-white/90">
-            <strong className="font-semibold text-white">Preview</strong> opens{" "}
-            {firstModule ? (
-              <>
-                <span className="text-white">{firstModuleTitle}</span> without
-                requiring an account.
-              </>
-            ) : (
-              <>the module catalog without requiring an account.</>
-            )}{" "}
-            <strong className="font-semibold text-white">Create account</strong>{" "}
-            stores a practice profile so progress can persist in this
-            environment. Demo mode is not a production medical record—see{" "}
-            <Link
-              href="/privacy"
-              className="underline decoration-white/70 underline-offset-2 hover:decoration-white"
-            >
-              Privacy
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/terms"
-              className="underline decoration-white/70 underline-offset-2 hover:decoration-white"
-            >
-              Terms
-            </Link>
-            .
-          </p>
         </div>
       </section>
 
@@ -158,12 +105,8 @@ export default async function HomePage() {
           id="landing-organize-title"
           className="font-[family-name:var(--font-display)] text-3xl tracking-tight"
         >
-          How the program is organized
+          Program structure
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-          {STUDENT_COPY.learnFirstPracticeSecond} Complete lessons and checks
-          before question banks unlock for that part of the curriculum.
-        </p>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           <div>
             <h3 className="text-lg font-semibold text-[var(--brand-strong)]">
@@ -204,17 +147,12 @@ export default async function HomePage() {
             id="landing-review-title"
             className="font-[family-name:var(--font-display)] text-3xl tracking-tight"
           >
-            How content is reviewed
+            Content review
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
-            Online MD includes a faculty medical-review queue and labels
-            unverified citations for follow-up. Automated audits can flag risky
-            wording; they do not replace a qualified human reviewer. Named
-            medical editors and organizational sponsors are{" "}
-            <strong className="font-medium text-[var(--foreground)]">
-              not listed yet
-            </strong>
-            .
+            Faculty medical review is still in progress on many lessons.
+            Unverified citations stay labeled. Named medical editors are not
+            listed yet.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="secondary" className="min-h-11">

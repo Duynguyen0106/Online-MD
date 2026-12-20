@@ -40,6 +40,8 @@ describe("seed-chapter-enhance", () => {
       .map((b) => b.bodyMd || "")
       .join("\n");
     assert.match(body, /confirm doses, thresholds, and regimens/i);
+    assert.doesNotMatch(body, /How to use this lesson/i);
+    assert.doesNotMatch(body, /By the end of this lesson/i);
   });
 
   it("leaves catalog lessons untouched", () => {

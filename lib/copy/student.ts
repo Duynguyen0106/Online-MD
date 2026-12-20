@@ -284,7 +284,6 @@ export const STUDENT_COPY = {
   productTagline: "Learn medicine from the ground up.",
   productSubhead:
     "A structured medical curriculum that takes you from basic science to organ systems and then into the core clinical rotations.",
-  learnFirstPracticeSecond: "Learn first. Practice second.",
   continueLearning: "Continue learning",
   continueLesson: "Continue lesson",
   startLesson: "Start lesson",
@@ -304,26 +303,17 @@ export const STUDENT_COPY = {
   nextSection: "Next section",
   curriculumComplete:
     "You’ve finished the available lessons. Practice with the question bank when you’re ready.",
-  qbankIntro:
-    "Complete the lessons and assessments before moving on to the question bank for that part of the curriculum.",
   qbankAvailable: "Questions are available for this module.",
-  qbankLockedModule: "Complete the module before starting the question bank.",
-  continueSupporting:
-    "Complete the lesson and check your understanding before moving on.",
   assessmentComplete: "Assessment complete",
   tryAgain: "Try again",
   notCompleted: "Not completed",
   moduleProgressHint: "Complete the lessons and assessment to finish this module.",
   competencyTitle: "Competency map",
-  competencyIntro:
-    "Evidence updates as you complete lesson sections and quizzes. Suggested focus highlights weaker skill domains from your recent study.",
   competencyDisclaimer:
     "Study evidence from your progress — not a clinical competency certificate.",
   competencyWidgetTitle: "Focus areas",
   competencyViewMap: "View competency map",
   presentationsTitle: "Approach by presentation",
-  presentationsIntro:
-    "Browse high-yield clinical presentations and jump into linked lessons and cases already in the curriculum.",
   presentationsDisclaimer:
     "Educational pathways only. Exact thresholds and regimens belong to supervised clinical care and current guidelines.",
 } as const;

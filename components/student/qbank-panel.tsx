@@ -169,12 +169,7 @@ export function QbankPanel({
             <p className="text-sm">Session score {percent(score)}</p>
           ) : null}
         </div>
-      ) : (
-        <p className="text-sm text-[var(--muted)]">
-          Complete the related lessons and assessments first. The question bank
-          is for practice after you’ve learned the material.
-        </p>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -197,7 +192,7 @@ function GateCard({
       <h3 className="font-medium">{title}</h3>
       <p className="mt-2 min-h-16 text-xs leading-5 text-[var(--muted)]">
         {unlocked
-          ? "Ready when you are."
+          ? "Available"
           : (reason ??
             "Complete the module before starting the question bank.")}
       </p>

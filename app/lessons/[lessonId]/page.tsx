@@ -108,10 +108,6 @@ export default async function LessonPage({
             </Badge>
           ) : null}
         </dl>
-        <p className="mt-2 text-xs text-[var(--muted)]">
-          Study-stage and difficulty labels are for planning—not board score
-          predictions or accreditation claims.
-        </p>
         {lastReviewed ? (
           <p className="mt-2 text-sm text-[var(--muted)]">
             Last reviewed: {lastReviewed}
@@ -135,9 +131,6 @@ export default async function LessonPage({
           >
             Learning objectives
           </h2>
-          <p className="mb-2 text-sm text-[var(--muted)]">
-            By the end of this lesson, you should be able to:
-          </p>
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-[var(--foreground)]">
             {objectives.map((o) => (
               <li key={o.id}>{o.statement}</li>

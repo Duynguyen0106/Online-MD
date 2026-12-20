@@ -233,14 +233,6 @@ export default async function ModulePage({
               <Button size="sm" disabled>
                 Question bank locked
               </Button>
-              <p className="text-xs text-[var(--muted)]">
-                Finish lessons and the module assessment first, then return here
-                or open the{" "}
-                <Link href="/qbank" className="underline text-[var(--brand-strong)]">
-                  question bank
-                </Link>
-                .
-              </p>
             </div>
           )}
         </div>
