@@ -306,7 +306,7 @@ Capacity is decision-specific and can fluctuate with delirium, intoxication, psy
 Involuntary psychiatric holds require jurisdictional criteria—typically danger to self, danger to others, or grave disability—supported by facts, not vibes. Document least restrictive alternatives attempted, collateral information, and medical clearance when indicated (toxidrome, head injury, metabolic crisis). Do not use holds as disposition convenience for homelessness or personality conflict when legal criteria are absent. Respect autonomy when thresholds are not met; continue voluntary engagement, safety planning, and outpatient linkage. Ethics chapters become clinical skills when the learner can write a capacity note and a hold narrative that would survive peer review.`,
   },
   {
-    test: /dna replication|dna repair|mismatch|nucleotide excision|base excision|brca|microsatellite/i,
+    test: /dna replication|dna repair|mismatch repair|nucleotide excision|base excision|brca|microsatellite/i,
     prose: `**DNA replication & repair — textbook chapter.**
 
 Replication fidelity depends on polymerase base selectivity, 3′→5′ proofreading exonuclease activity, and post-replicative repair. Helicases unwind; primase lays RNA primers; leading-strand synthesis is continuous while lagging-strand Okazaki fragments require ligase sealing. Topoisomerases relieve torsional strain—explaining why topoisomerase inhibitors create lethal DNA damage in dividing cells. Origins of replication and checkpoint control couple DNA synthesis to cell-cycle progression.
@@ -393,7 +393,7 @@ Exhaustion in chronic infection and cancer features sustained inhibitory-recepto
 
 Macro-hemodynamics (blood pressure, cardiac output) can look acceptable while capillary exchange fails. Microcirculatory dysfunction—heterogeneous perfusion, endothelial injury, and shunting—explains persistent lactate and organ failure after “normalization” of MAP. Lactate rises from anaerobic metabolism and from adrenergic aerobic glycolysis; clearance trends after resuscitation often matter more than a single value, but rising lactate always demands a mechanism search. Mottling, cool clammy skin, delayed capillary refill, oliguria, and altered mentation are bedside perfusion exams that complement numbers.
 
-Shock phenotype drives therapy. Hypovolemic shock needs volume and hemorrhage control. Distributive/septic shock needs early antimicrobials, source control, judicious fluids, and vasopressors titrated to perfusion—not endless crystalloid after venous congestion appears. Cardiogenic shock needs afterload/preload optimization and mechanical support pathways, not large fluid boluses. Obstructive shock (tamponade, tension pneumothorax, massive PE) needs relief of obstruction. Chasing a lactate number with fluids in cardiogenic or obstructive physiology worsens edema without restoring oxygen delivery.
+Shock phenotype drives therapy. Hypovolemic shock needs volume and hemorrhage control. Distributive/septic shock needs early antimicrobials, source control, judicious fluids, and vasopressors titrated to perfusion—not endless crystalloid after venous congestion appears. Cardiogenic shock needs afterload/preload optimization and mechanical support pathways, not large fluid boluses. Obstructive shock (tamponade, tension pneumothorax, high-risk PE) needs relief of obstruction. Chasing a lactate number with fluids in cardiogenic or obstructive physiology worsens edema without restoring oxygen delivery.
 
 Sepsis bundles emphasize early recognition, cultures before antibiotics when they do not delay therapy, lactate measurement, and reassessment. The educational endpoint is matching the resuscitation tool to the failure mode while watching the microcirculation respond.
 
@@ -416,7 +416,7 @@ Triple assessment means clinical exam + age-appropriate imaging + tissue diagnos
 Tissue diagnosis (core needle preferred over excisional biopsy for initial diagnosis in most modern pathways) anchors treatment planning for cancer and avoids unnecessary surgery for benign disease. Inflammatory signs raise mastitis versus inflammatory carcinoma questions. Male breast masses and axillary findings have their own differentials but the same systems logic. High-value care means timely tissue when risk is meaningful and restraint when imaging is definitively benign with concordant exam. Document family history and genetic risk when cancer is confirmed—the chapter continues into staging and adjuvant decisions.`,
   },
   {
-    test: /ventilator|assist control|pressure support|weaning|liberation/i,
+    test: /\bventilators?\b|assist control|pressure support|weaning|liberation/i,
     prose: `**Mechanical ventilation & liberation — textbook chapter.**
 
 Invasive ventilation supports gas exchange and work of breathing while risking ventilator-induced lung injury, pneumonia, and sedation-related delirium. Mode selection (volume- or pressure-targeted assist-control, pressure support, and others) serves oxygenation, ventilation, and comfort; PEEP and FiO₂ titrate against shunt and recruitment; tidal volume limitation protects the lung in ARDS pathways. Waveforms reveal dyssynchrony, air trapping, and circuit problems—look at the patient and the screen.
@@ -460,7 +460,7 @@ Management: restore perfusion if prerenal, stop nephrotoxins, relieve obstructio
 Cardiorenal and hepatorenal syndromes remind you that the kidney often fails secondarily—fix the parent organ while supporting filtration. Contrast exposure risk is multiplicative with GFR, diabetes, and volume depletion; hydration strategies and alternative imaging matter. Rhabdomyolysis AKI needs volume and monitoring for electrolyte storms. Post-obstructive diuresis can be profound after relief of chronic obstruction—replace thoughtfully. Never ignore anuria; it is obstruction, vascular catastrophe, or severe ATN until proven otherwise.`,
   },
   {
-    test: /\bstroke\b|\btia\b|nihss|thrombolysis|alteplase|large.?vessel|hemorrhag/i,
+    test: /\bstroke\b|\btia\b|nihss|thrombolysis|alteplase|large.?vessel|intracranial hemorrhag|subarachnoid hemorrhag|hemorrhagic stroke/i,
     prose: `**Acute stroke syndromes — textbook chapter.**
 
 Hyperacute focal neurologic deficits are vascular until proven otherwise. Time last known well, glucose, NIHSS, and noncontrast CT (to exclude hemorrhage) gate thrombolysis decisions; vascular imaging identifies large-vessel occlusion for thrombectomy pathways. Hemorrhagic stroke management prioritizes ABC, blood-pressure parameters, coagulopathy reversal, and neurosurgical consultation as indicated. Mimics include seizure with Todd paresis, migraine, hypoglycemia, and functional neurologic disorder—still treat as stroke until imaging and course declare otherwise when uncertainty is high.

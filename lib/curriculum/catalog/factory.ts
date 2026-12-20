@@ -15,6 +15,7 @@ import {
 import { objectiveForTaughtPoint } from "@/lib/curriculum/catalog/chapter-writer";
 import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
 import { cvTeaching } from "@/lib/curriculum/catalog/cv-teaching";
+import { pulmTeaching } from "@/lib/curriculum/catalog/pulm-teaching";
 
 function reading(
   id: string,
@@ -228,7 +229,7 @@ function measurableObjectivesForTopic(topic: CatalogTopic): string[] {
         : `Explain the core mechanism of ${topic.title} and predict one clinical consequence.`,
     ];
   }
-  if (cellMolTeaching(topic.key) || cvTeaching(topic.key)) {
+  if (cellMolTeaching(topic.key) || cvTeaching(topic.key) || pulmTeaching(topic.key)) {
     return points.map((point) => objectiveForTaughtPoint(topic, point));
   }
   return points.map((p, i) => {

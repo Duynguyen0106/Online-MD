@@ -63,6 +63,7 @@ import {
 } from "@/lib/curriculum/catalog/apply";
 import { finalizeCellMolecularCurriculum } from "@/lib/curriculum/cell-mol-sequence";
 import { finalizeCardiovascularCurriculum } from "@/lib/curriculum/cv-sequence";
+import { finalizeRespiratoryCurriculum } from "@/lib/curriculum/pulm-sequence";
 
 export {
   depthClinicalCases,
@@ -652,6 +653,7 @@ export function applyCurriculumExpansions(program: Program): Program {
   applyFourYearCatalog(program);
   finalizeCellMolecularCurriculum(program);
   finalizeCardiovascularCurriculum(program);
+  finalizeRespiratoryCurriculum(program);
   for (const phase of program.phases) {
     for (const mod of phase.modules) {
       if (mod.id === IDS.modEndo) {

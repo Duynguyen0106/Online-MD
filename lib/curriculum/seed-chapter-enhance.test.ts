@@ -83,7 +83,7 @@ describe("seed-chapter-enhance", () => {
         for (const lesson of mod.lessons) {
           if (lesson.id.startsWith("les-cat-")) continue;
           n++;
-          if (mod.id === "mod-cell-mol" || mod.id === "mod-cv") {
+          if (mod.id === "mod-cell-mol" || mod.id === "mod-cv" || mod.id === "mod-pulm") {
             const body = lesson.concepts
               .flatMap((c) => c.blocks)
               .map((b) => b.bodyMd || "")
@@ -92,7 +92,14 @@ describe("seed-chapter-enhance", () => {
             assert.doesNotMatch(body, /Acute stroke syndromes/i);
             assert.doesNotMatch(body, /Pathophysiology deep frame/i);
             assert.ok(readingChars(lesson) > 400, `${lesson.id} lost its teaching notes`);
-            if (lesson.id === "les-cell-7" || lesson.id === "les-cv-6" || lesson.id === "les-cv-7" || lesson.id === "les-cv-5") {
+            if (
+              lesson.id === "les-cell-7" ||
+              lesson.id === "les-cv-6" ||
+              lesson.id === "les-cv-7" ||
+              lesson.id === "les-cv-5" ||
+              lesson.id === "les-pulm-1" ||
+              lesson.id === "les-pulm-2"
+            ) {
               assert.ok(
                 readingChars(lesson) >= 2500,
                 `${lesson.id} is still a short bridge (${readingChars(lesson)})`,

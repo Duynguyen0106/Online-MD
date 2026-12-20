@@ -253,6 +253,7 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     title: "Acid–base first branch",
     caption: "pH → primary process → anion gap / compensation check before naming the cause list.",
     test: /acid.?base|anion gap|metabolic acidosis|respiratory alkalosis|winter/i,
+    titleTest: /acid.?base|anion gap|abg|winter/i,
     categories: /pathophysiol|clinical|internal|advanced|renal/i,
     svg: svgShell(640, 270, `
       ${title("Acid–base decision spine")}
@@ -1548,7 +1549,8 @@ export function figuresForTopic(topic: CatalogTopic): ChapterFigure[] {
   if (
     topic.moduleId === "mod-cv" ||
     topic.moduleId === "mod-cell-mol" ||
-    /cardiovascular/i.test(topic.organSystem ?? "")
+    topic.moduleId === "mod-pulm" ||
+    /cardiovascular|respiratory/i.test(topic.organSystem ?? "")
   ) {
     return [];
   }
@@ -1600,7 +1602,8 @@ export function auditTopicFigures(topic: CatalogTopic): {
   const framingSuppressed =
     topic.moduleId === "mod-cv" ||
     topic.moduleId === "mod-cell-mol" ||
-    /cardiovascular/i.test(topic.organSystem ?? "");
+    topic.moduleId === "mod-pulm" ||
+    /cardiovascular|respiratory/i.test(topic.organSystem ?? "");
   const needsFigure = CHAPTER_FIGURES.some((f) => {
     if (framingSuppressed && (f.id === "pathophys-insult" || f.id === "decision-spine")) {
       return false;
