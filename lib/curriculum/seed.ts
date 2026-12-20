@@ -1121,9 +1121,9 @@ Localize the wall, anticipate RCA vs LCx, and list immediate goals. **Educationa
                       "Heart failure frameworks",
                       1,
                       `## Phenotypes
-- **HFrEF** (heart failure with reduced ejection fraction): reduced EF, often eccentric remodeling; ischemic and nonischemic cardiomyopathies.
-- **HFmrEF** (mildly reduced EF): intermediate phenotype; management concepts overlap with HFrEF in many frameworks — verify current society guidance before applying regimens.
-- **HFpEF** (preserved EF): diastolic dysfunction, concentric remodeling; aging, hypertension, obesity, diabetes.
+- **HFrEF** (heart failure with reduced ejection fraction): ejection fraction 40% or less, often eccentric remodeling; ischemic and nonischemic cardiomyopathies.
+- **HFmrEF** (mildly reduced EF): ejection fraction 41% to 49%; management concepts overlap with HFrEF in many frameworks — verify current society guidance before applying regimens.
+- **HFpEF** (preserved EF): ejection fraction 50% or more, with diastolic dysfunction and concentric remodeling; aging, hypertension, obesity, diabetes.
 
 ## Neurohormonal model
 RAAS and sympathetic activation are initially compensatory then maladaptive → fibrosis, remodeling, arrhythmias.

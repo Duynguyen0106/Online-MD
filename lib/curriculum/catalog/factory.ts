@@ -13,6 +13,7 @@ import {
   buildChapterVignette,
 } from "@/lib/curriculum/catalog/chapter-writer";
 import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
+import { cvTeaching } from "@/lib/curriculum/catalog/cv-teaching";
 
 function reading(
   id: string,
@@ -222,7 +223,7 @@ function measurableObjectivesForTopic(topic: CatalogTopic): string[] {
         : `Explain the core mechanism of ${topic.title} and predict one clinical consequence.`,
     ];
   }
-  if (cellMolTeaching(topic.key)) {
+  if (cellMolTeaching(topic.key) || cvTeaching(topic.key)) {
     return points.map(
       (p) => `Explain ${p} and the finding that follows when it fails.`,
     );

@@ -9,6 +9,11 @@ import {
   seeAlsoMarkdown,
 } from "@/lib/curriculum/catalog/see-also";
 import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
+import { cvTeaching } from "@/lib/curriculum/catalog/cv-teaching";
+
+function topicTeaching(topicKey: string) {
+  return cellMolTeaching(topicKey) ?? cvTeaching(topicKey);
+}
 
 function yearLabel(year: 1 | 2 | 3 | 4): string {
   if (year === 1) return "Year 1 — Mechanisms & Foundations";
@@ -36,7 +41,7 @@ function proseForPoint(
   const organ = topic.organSystem;
   const cat = topic.contentCategory;
   const clinical = isClinical(topic.year);
-  const taught = cellMolTeaching(topic.key)?.points[point];
+  const taught = topicTeaching(topic.key)?.points[point];
   if (taught) {
     return `### ${n}. ${point}
 
@@ -66,7 +71,7 @@ ${factsBlock}Failure at this node should predict a phenotype in **${organ}** car
 }
 
 function chapterObjectives(topic: CatalogTopic): string {
-  const teaching = cellMolTeaching(topic.key);
+  const teaching = topicTeaching(topic.key);
   if (teaching) {
     return topic.points
       .slice(0, 4)
@@ -102,10 +107,12 @@ ${chapterObjectives(topic)}
 
 export function buildChapterCore(topic: CatalogTopic): string {
   const clinical = isClinical(topic.year);
-  const bank = factualEnrichmentForTopic(topic, {
-    keywordFirst: true,
-    maxHits: 2,
-  });
+  const bank = topicTeaching(topic.key)
+    ? ""
+    : factualEnrichmentForTopic(topic, {
+        keywordFirst: true,
+        maxHits: 2,
+      });
   const figures = figuresMarkdownForTopic(topic);
   const figuresBlock = figures ? `\n${figures}\n` : "";
   const sections = topic.points
@@ -146,7 +153,7 @@ ${topic.quizExplain}
 
 export function buildChapterClinical(topic: CatalogTopic): string {
   const clinical = isClinical(topic.year);
-  const teaching = cellMolTeaching(topic.key);
+  const teaching = topicTeaching(topic.key);
   const rows = topic.points
     .map(
       (p, i) =>
@@ -221,7 +228,7 @@ export function buildChapterSynthesis(topic: CatalogTopic): string {
 
 ### Summary
 
-${cellMolTeaching(topic.key)?.summary ?? `**${topic.title}** (${yearLabel(topic.year)}; ${topic.contentCategory}; ${topic.organSystem}): ${topic.points.join("; ")}. ${topic.quizExplain}`}
+${topicTeaching(topic.key)?.summary ?? `**${topic.title}** (${yearLabel(topic.year)}; ${topic.contentCategory}; ${topic.organSystem}): ${topic.points.join("; ")}. ${topic.quizExplain}`}
 
 ### Common pitfalls
 
@@ -299,7 +306,7 @@ ${topic.quizExplain}`;
 export function buildChapterVignette(topic: CatalogTopic): string {
   const clinical = isClinical(topic.year);
   const raw = topic.vignette?.trim() ?? "";
-  const taughtVignette = cellMolTeaching(topic.key)?.vignette;
+  const taughtVignette = topicTeaching(topic.key)?.vignette;
   const stem = taughtVignette
     ? taughtVignette
     : isThinVignette(raw)

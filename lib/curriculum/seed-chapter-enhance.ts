@@ -250,7 +250,9 @@ export function enhanceThinSeedLesson(
   if (
     lesson.id === "les-cell-8" ||
     module.id === "mod-cell-mol" ||
-    lesson.moduleId === "mod-cell-mol"
+    lesson.moduleId === "mod-cell-mol" ||
+    module.id === "mod-cv" ||
+    lesson.moduleId === "mod-cv"
   ) {
     return enhanceCellMolSeedLesson(lesson);
   }

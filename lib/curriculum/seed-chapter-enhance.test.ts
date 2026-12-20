@@ -82,12 +82,14 @@ describe("seed-chapter-enhance", () => {
         for (const lesson of mod.lessons) {
           if (lesson.id.startsWith("les-cat-")) continue;
           n++;
-          if (mod.id === "mod-cell-mol") {
+          if (mod.id === "mod-cell-mol" || mod.id === "mod-cv") {
             const body = lesson.concepts
               .flatMap((c) => c.blocks)
               .map((b) => b.bodyMd || "")
               .join("\n");
             assert.doesNotMatch(body, /Cell and molecular biology deep frame/i);
+            assert.doesNotMatch(body, /Acute stroke syndromes/i);
+            assert.doesNotMatch(body, /Pathophysiology deep frame/i);
             assert.ok(readingChars(lesson) > 400, `${lesson.id} lost its teaching notes`);
             continue;
           }

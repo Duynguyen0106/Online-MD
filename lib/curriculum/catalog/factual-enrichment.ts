@@ -523,6 +523,13 @@ export function factualEnrichmentSnippets(text: string): string[] {
   const hits: string[] = [];
   for (const snip of [...SNIPPETS, ...DEEP_SNIPPETS]) {
     if (snip.test.test(text) && !hits.includes(snip.prose)) {
+      if (
+        snip.prose.startsWith("**Respiratory mechanics.**") &&
+        /cardiovascular|heart|hemodynamic/i.test(text) &&
+        !/respirat|lung|airway|asthma|copd/i.test(text)
+      ) {
+        continue;
+      }
       hits.push(snip.prose);
     }
   }
@@ -622,6 +629,13 @@ export function factualEnrichmentForTopic(
   for (const snip of [...SNIPPETS, ...DEEP_SNIPPETS]) {
     if (snip.test.test(keywordFirst ? titleBlob : fullBlob)) {
       if (keywordFirst && !proseOverlapsTopic(snip.prose, topic)) continue;
+      if (
+        snip.prose.startsWith("**Respiratory mechanics.**") &&
+        /cardiovascular|heart|hemodynamic/i.test(`${topic.title} ${organ}`) &&
+        !/respirat|lung|airway|asthma|copd/i.test(`${topic.title} ${organ}`)
+      ) {
+        continue;
+      }
       pushUnique(hits, snip.prose);
     }
   }
