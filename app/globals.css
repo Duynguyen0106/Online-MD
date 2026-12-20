@@ -143,10 +143,76 @@ body {
   animation: drift 4s ease-in-out infinite alternate;
 }
 
+.mascot-interactive {
+  --mascot-lean: 0deg;
+}
+
+.mascot-lean {
+  transform: rotate(var(--mascot-lean));
+  transform-origin: 50% 92%;
+  transition: transform 180ms ease-out;
+}
+
+@keyframes mascot-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+.mascot-bob {
+  animation: mascot-bob 4s ease-in-out infinite alternate;
+}
+
+@keyframes mascot-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-10px) scale(1.03);
+  }
+  70% {
+    transform: translateY(2px) scale(0.99);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mascot-bounce {
+  animation: mascot-bounce 0.48s ease-out;
+}
+
+@keyframes mascot-settle {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  40% {
+    transform: translateY(4px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.mascot-settle {
+  animation: mascot-settle 0.5s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
-  .animate-drift {
+  .animate-drift,
+  .mascot-bob,
+  .mascot-bounce,
+  .mascot-settle {
     animation: none !important;
+  }
+
+  .mascot-lean {
+    transform: none !important;
+    transition: none !important;
   }
 
   .animate-pulse {

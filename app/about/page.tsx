@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/shared/legal-page";
+import { Mascot } from "@/components/shared/mascot";
 import { LEGAL_COPY } from "@/lib/copy/legal";
 
 export const metadata: Metadata = {
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <LegalPage title={LEGAL_COPY.aboutTitle}>
+    <LegalPage
+      title={LEGAL_COPY.aboutTitle}
+      lead={<Mascot className="mx-auto h-64 w-auto" />}
+    >
       <p>
         Online MD is a content-first curriculum product for medical students,
         trainees, and independent learners. It organizes study around

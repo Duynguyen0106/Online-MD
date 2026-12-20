@@ -49,16 +49,14 @@ export function AppNav({ links }: { links: AppNavLink[] }) {
               />
             ) : null}
             {g.name ? (
-              <span className="mr-1 hidden text-xs uppercase tracking-wide text-[var(--muted)] lg:inline">
-                {g.name}
-              </span>
+              <span className="sr-only">{g.name}</span>
             ) : null}
             {g.items.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 className={cn(
-                  "inline-flex min-h-11 items-center rounded-md px-2 hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
+                  "inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
                   isActive(pathname, l.href) &&
                     "bg-[var(--brand-soft)] font-medium text-[var(--brand-strong)]",
                 )}
