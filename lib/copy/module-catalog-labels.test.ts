@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   BOARD_RELEVANCE_FIELD_LABEL,
   BOARD_RELEVANCE_LEGEND,
+  formatActiveProgressState,
   formatDifficultyBand,
   markRecommendedStartingPoints,
   moduleActionLabel,
@@ -19,6 +20,14 @@ describe("module catalog labels", () => {
     assert.equal(formatDifficultyBand(3), "Intermediate");
     assert.equal(formatDifficultyBand(4), "Advanced");
     assert.equal(formatDifficultyBand(5), "Advanced");
+  });
+
+  it("omits the default not-started label and keeps later progress", () => {
+    assert.equal(formatActiveProgressState(undefined), null);
+    assert.equal(formatActiveProgressState("not_started"), null);
+    assert.equal(formatActiveProgressState("in_progress"), "In progress");
+    assert.equal(formatActiveProgressState("completed"), "Complete");
+    assert.equal(formatActiveProgressState("mastered"), "Complete");
   });
 
   it("uses Start / Resume / Review for module CTAs", () => {

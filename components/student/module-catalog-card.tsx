@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Badge, ProgressBar } from "@/components/ui/badge";
 import {
   BOARD_RELEVANCE_FIELD_LABEL,
+  formatActiveProgressState,
   formatEstimatedStudyDuration,
-  formatProgressState,
   moduleActionLabel,
 } from "@/lib/copy/student";
 import { percent } from "@/lib/utils";
@@ -28,6 +28,7 @@ export function ModuleCatalogCardView({
     mod.progressState === "completed" ||
     mod.progressState === "mastered" ||
     mod.percentComplete > 0;
+  const progressLabel = formatActiveProgressState(mod.progressState);
   const prereqs = mod.prerequisiteIds?.filter(Boolean) ?? [];
 
   return (
@@ -47,14 +48,16 @@ export function ModuleCatalogCardView({
           >
             {mod.title}
           </h3>
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
-            {mod.isRecommendedStart ? (
-              <Badge className="bg-[var(--surface-2)] text-[var(--brand-strong)]">
-                Recommended starting point
-              </Badge>
-            ) : null}
-            <Badge>{formatProgressState(mod.progressState)}</Badge>
-          </div>
+          {mod.isRecommendedStart || progressLabel ? (
+            <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+              {mod.isRecommendedStart ? (
+                <Badge className="bg-[var(--surface-2)] text-[var(--brand-strong)]">
+                  Recommended starting point
+                </Badge>
+              ) : null}
+              {progressLabel ? <Badge>{progressLabel}</Badge> : null}
+            </div>
+          ) : null}
         </div>
         <p className="text-base leading-7 text-[var(--muted)]">{mod.objective}</p>
         <dl className="mt-3 grid gap-1.5 text-sm leading-6 text-[var(--muted)]">
@@ -108,25 +111,24 @@ export function ModuleCatalogCardView({
             </div>
           ) : null}
         </dl>
-        <div className="mt-3">
-          {started ? (
-            <>
-              <ProgressBar
-                value={mod.percentComplete}
-                label={`${mod.title} module progress`}
-              />
-              <p className="mt-2 text-sm text-[var(--muted)]">
-                {percent(mod.percentComplete)} complete
-                {mod.isCoreClerkship ? " · clinical rotation" : ""}
-              </p>
-            </>
-          ) : (
-            <p className="text-sm text-[var(--muted)]">
-              Not started
-              {mod.isCoreClerkship ? " · clinical rotation" : ""}
-            </p>
-          )}
-        </div>
+        {started || mod.isCoreClerkship ? (
+          <div className="mt-3">
+            {started ? (
+              <>
+                <ProgressBar
+                  value={mod.percentComplete}
+                  label={`${mod.title} module progress`}
+                />
+                <p className="mt-2 text-sm text-[var(--muted)]">
+                  {percent(mod.percentComplete)} complete
+                  {mod.isCoreClerkship ? " · clinical rotation" : ""}
+                </p>
+              </>
+            ) : (
+              <p className="text-sm text-[var(--muted)]">Clinical rotation</p>
+            )}
+          </div>
+        ) : null}
         <div className="mt-4 pt-1">
           <span
             aria-hidden

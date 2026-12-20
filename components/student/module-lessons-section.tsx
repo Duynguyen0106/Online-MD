@@ -9,13 +9,11 @@ import { Label } from "@/components/ui/label";
 import {
   LESSON_QUIZ_FUNCTION_LABEL,
   formatLessonDurationWithSections,
+  formatActiveProgressState,
   formatLessonQuizTrackedState,
-  formatProgressState,
   formatSectionProgress,
   lessonActionLabel,
 } from "@/lib/copy/student";
-import { formatLearnerLevel } from "@/lib/curriculum/content-metadata";
-import type { LearnerLevel } from "@/lib/curriculum/content-metadata";
 
 export type ModuleLessonListItem = {
   id: string;
@@ -32,7 +30,6 @@ export type ModuleLessonListItem = {
   quizPass: boolean;
   allBlocksViewed: boolean;
   viewedBlockIds?: string[];
-  learnerLevel: LearnerLevel;
   educationalRole?: string;
 };
 
@@ -148,9 +145,11 @@ export function ModuleLessonsSection({
                       <span className="min-w-0 flex-1 break-words">
                         {lesson.title}
                       </span>
-                      <span className="shrink-0 text-xs">
-                        {formatProgressState(lesson.progressState)}
-                      </span>
+                      {formatActiveProgressState(lesson.progressState) ? (
+                        <span className="shrink-0 text-xs">
+                          {formatActiveProgressState(lesson.progressState)}
+                        </span>
+                      ) : null}
                     </a>
                   </li>
                 );
@@ -195,6 +194,11 @@ export function ModuleLessonsSection({
             {lessons.map((row) => {
               if (!filteredIds.has(row.id)) return null;
               const highlighted = row.id === highlightLessonId;
+              const progressLabel = formatActiveProgressState(row.progressState);
+              const quizState = formatLessonQuizTrackedState(
+                row.quizScore,
+                row.quizPass,
+              );
               return (
                 <article
                   key={row.id}
@@ -238,23 +242,20 @@ export function ModuleLessonsSection({
                         <li>
                           {row.quizPass ? "✓" : "○"}{" "}
                           {LESSON_QUIZ_FUNCTION_LABEL}
-                          {" · "}
-                          {formatLessonQuizTrackedState(
-                            row.quizScore,
-                            row.quizPass,
-                          )}
+                          {quizState ? ` · ${quizState}` : null}
                         </li>
                       </ul>
                     </div>
                     <div className="flex flex-col items-end gap-2">
-                      <Badge>{formatProgressState(row.progressState)}</Badge>
-                      <Badge className="border-[var(--border)] bg-transparent">
-                        {formatLearnerLevel(row.learnerLevel)}
-                      </Badge>
-                      {row.educationalRole === "ADVANCED" ? (
-                        <Badge className="border-amber-300 bg-amber-50 text-amber-900">
-                          Advanced
-                        </Badge>
+                      {progressLabel || row.educationalRole === "ADVANCED" ? (
+                        <div className="flex flex-wrap justify-end gap-1.5">
+                          {progressLabel ? <Badge>{progressLabel}</Badge> : null}
+                          {row.educationalRole === "ADVANCED" ? (
+                            <Badge className="border-amber-300 bg-amber-50 text-amber-900">
+                              Advanced
+                            </Badge>
+                          ) : null}
+                        </div>
                       ) : null}
                       <Button asChild size="sm" className="min-h-11">
                         <Link href={`/lessons/${row.id}`}>

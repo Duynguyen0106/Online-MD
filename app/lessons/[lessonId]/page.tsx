@@ -6,7 +6,6 @@ import { LessonPlayer } from "@/components/student/lesson-player";
 import {
   buildLessonMeta,
   formatEducationalRole,
-  formatLearnerLevel,
 } from "@/lib/curriculum/content-metadata";
 import {
   getAdjacentLessonsInModule,
@@ -83,7 +82,6 @@ export default async function LessonPage({
           ) : null}
         </p>
         <dl className="mt-3 flex flex-wrap gap-2">
-          <Badge>{formatLearnerLevel(meta.learnerLevel)}</Badge>
           {meta.difficulty != null ? (
             <Badge className="border-[var(--border)] bg-transparent">
               Difficulty {meta.difficulty}/5 (internal estimate)
@@ -109,7 +107,7 @@ export default async function LessonPage({
           ) : null}
         </dl>
         <p className="mt-2 text-xs text-[var(--muted)]">
-          Study-stage and difficulty labels are for planning—not board score
+          Difficulty and time labels are for planning—not board score
           predictions or accreditation claims.
         </p>
         {lastReviewed ? (
