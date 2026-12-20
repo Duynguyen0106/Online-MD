@@ -142,6 +142,26 @@ describe("cell-mol catalog remediation", () => {
     assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-signaling"));
     assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-cellcycle"));
     assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-wound"));
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cell-4") <
+        cell.lessons.findIndex((l) => l.id === "les-cell-3"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-wound") <
+        cell.lessons.findIndex((l) => l.id === "les-cat-y2-path-hemodynamic"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y2-path-thrombosis-path") <
+        cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-oncogenes"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-oncogenes") <
+        cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-ecm"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y2-path-neoplasia-path") <
+        cell.lessons.findIndex((l) => l.id === "les-cell-6"),
+    );
     assert.equal(cell.exam?.questionIds.includes("qq-cell-8"), false);
 
     const dna = cell.lessons.find((l) => l.id === "les-cat-y1-cell-dna-rep");
@@ -154,7 +174,18 @@ describe("cell-mol catalog remediation", () => {
     assert.doesNotMatch(dnaBody, /Why not the others: they contradict the pathway/);
     const dnaObjectives = getObjectivesForLesson("les-cat-y1-cell-dna-rep");
     assert.ok(dnaObjectives.length >= 1);
-    assert.match(dnaObjectives[0].statement, /Helicase unwinds the duplex/);
+    assert.match(dnaObjectives[0].statement, /fork stalls|fork stalls or the new strand/);
+    const suppressorObjectives = getObjectivesForLesson("les-cat-y1-cell-tsg2");
+    assert.match(
+      suppressorObjectives.map((objective) => objective.statement).join("\n"),
+      /PTEN loss removes that brake/,
+    );
+    const signalingObjectives = getObjectivesForLesson("les-cat-y1-cell-signaling");
+    assert.match(
+      signalingObjectives.map((objective) => objective.statement).join("\n"),
+      /constitutive growth signaling/,
+    );
+    assert.match(dnaObjectives[0].statement, /Predict this finding/);
     assert.doesNotMatch(dnaObjectives[0].statement, /^Explain Helicase/);
     assert.doesNotMatch(
       dnaObjectives.map((o) => o.statement).join("\n"),

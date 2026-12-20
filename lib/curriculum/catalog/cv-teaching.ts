@@ -49,7 +49,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
   "y2-cv-cardiac-cycle": {
     points: {
       "Isovolumetric contraction/relaxation":
-        "Isovolumetric contraction begins when the mitral valve closes and ends when the aortic valve opens. Volume is constant while pressure rises. Isovolumetric relaxation begins when the aortic valve closes and ends when the mitral valve opens. Volume is constant while pressure falls.",
+        "Isovolumetric contraction begins when the mitral valve closes and ends when the aortic valve opens. Volume is constant while pressure rises. Isovolumetric relaxation begins when the aortic valve closes and ends when the mitral valve opens. Volume is constant while pressure falls. While all four valves are closed, there is no ejection and no filling.",
       "Valve opening rules":
         "A valve opens when pressure upstream exceeds pressure downstream. The aortic valve opens when left-ventricular pressure exceeds aortic pressure. The mitral valve opens when left-atrial pressure exceeds left-ventricular pressure.",
       "JVP waveforms":
@@ -93,7 +93,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "Phase 0–4 ventricular AP":
         "The previous lesson mapped ventricular phases 0 through 4 to sodium, calcium, and potassium currents, and linked phase 0 to the QRS and phase 3 to the T wave. Use that map here. Phase 0 sodium entry sets conduction speed, so slow or asynchronous ventricular depolarization widens the QRS. This chapter adds what the phase table alone does not explain: pacemaker currents, refractory periods, cell-to-cell coupling, and the drug classes that act on those currents.",
       "Pacemaker If funny current":
-        "Sinoatrial and atrioventricular nodal cells lack a robust fast sodium upstroke. Their phase 0 is calcium-dependent. Pacemaker phase 4 slowly depolarizes, driven in part by the funny current If, until the calcium threshold is reached.",
+        "Sinoatrial and atrioventricular nodal cells lack a robust fast sodium upstroke. Nodal phase 0 is calcium-dependent, which is why nondihydropyridine calcium-channel blockers slow AV nodal conduction. Pacemaker phase 4 slowly depolarizes, driven in part by the funny current If, until the calcium threshold is reached.",
       "Refractory periods":
         "During the absolute refractory period a second action potential cannot be triggered. During the relative refractory period a stronger stimulus can trigger one. A premature beat that lands on the T wave can start a ventricular arrhythmia because recovery is incomplete.",
       "Gap junctions":
@@ -147,7 +147,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "PR/QRS/QT":
         "A long PR, a wide QRS, and a long QT name different conduction or recovery delays.",
       "AV blocks I–III":
-        "Mobitz II and complete heart block need pacing readiness more often than Mobitz I.",
+        "First-degree block still conducts every P wave. Mobitz II and complete heart block need pacing readiness more often than Mobitz I.",
       "Bundle branch blocks":
         "A new wide QRS with ischemic symptoms is not dismissed as an old bundle branch block without comparison.",
       "Ischemic ST changes":
@@ -187,7 +187,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
     },
     clinical: {
       "RCA/LAD/LCx distributions":
-        "Inferior ST elevation points first to the right coronary artery, with a dominant circumflex as the alternative.",
+        "Anterior ST elevation points to the left anterior descending artery. Inferior ST elevation points first to the right coronary artery, with a dominant circumflex as the alternative.",
       "Supply-demand mismatch":
         "Tachycardia or severe anemia can cause ischemia without a new plaque rupture.",
       "Stable vs acute plaque events":
@@ -229,7 +229,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
     },
     clinical: {
       "Chylomicron/VLDL/LDL/HDL roles":
-        "A high LDL, not a high HDL, is the lipoprotein pattern tied to plaque.",
+        "Chylomicrons carry meal triglyceride, while LDL is the particle that delivers cholesterol into plaque.",
       "LDL receptor pathway":
         "Failure to clear LDL leaves cholesterol available to enter the intima.",
       "Foam cells":
@@ -265,7 +265,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "Vasculitis histology":
         "Vasculitis is inflammation of the vessel wall. The histologic pattern and vessel size narrow the diagnosis: fibrinoid necrosis in small vessels, granulomas in some medium and large vessels, and giant cells in temporal arteritis. The name of the syndrome follows the vessel and the clinical pattern.",
       Aneurysms:
-        "A true aneurysm is a dilation of all three wall layers. An abdominal aortic aneurysm is usually atherosclerotic and grows in the infrarenal aorta. Rupture risk rises with diameter. A false aneurysm is a contained rupture walled off by surrounding tissue.",
+        "A true aneurysm is a dilation of all three wall layers. An abdominal aortic aneurysm is usually atherosclerotic and grows in the infrarenal aorta. Rupture risk rises with diameter, and symptoms raise the same concern. A false aneurysm is a contained rupture walled off by surrounding tissue.",
       Dissection:
         "Dissection starts with an intimal tear and blood entering the media, creating a false lumen. It can occlude branch arteries, cause aortic regurgitation, or rupture into the pericardium. Cystic medial degeneration weakens the media and predisposes to dissection.",
     },
@@ -347,9 +347,9 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "Rheumatic heart":
         "Acute rheumatic fever can cause pancarditis after group A streptococcal pharyngitis. Aschoff bodies and Anitschkow cells are the histologic markers. Chronic rheumatic disease scars the mitral valve, with commissural fusion and stenosis.",
       "Endocarditis vegetations":
-        "Infective endocarditis produces vegetations of fibrin, platelets, organisms, and inflammatory cells on a valve. Acute disease can destroy a previously normal valve. Subacute disease more often infects a previously abnormal valve and destroys tissue more slowly.",
+        "Infective endocarditis produces vegetations of fibrin, platelets, organisms, and inflammatory cells on a valve. Acute disease can destroy a previously normal valve. Subacute disease more often infects a previously abnormal valve and destroys tissue more slowly. A vegetation can embolize and can destroy valve tissue.",
       Cardiomyopathies:
-        "Dilated cardiomyopathy enlarges the chambers and reduces systolic function. Hypertrophic cardiomyopathy thickens the wall, often the septum, and can obstruct outflow. Restrictive cardiomyopathy stiffens the ventricle and impairs filling. Each pattern has a different failure mode.",
+        "Dilated cardiomyopathy enlarges the chambers and reduces systolic function. Hypertrophic cardiomyopathy thickens the wall, often the septum, and can obstruct outflow. Restrictive cardiomyopathy stiffens the ventricle and impairs filling. Dilation fails by weak emptying, hypertrophy can fail by obstruction, and restriction fails by poor filling.",
       Pericarditis:
         "Acute pericarditis is inflammation of the pericardium and can produce fibrinous exudate. A large effusion can progress to tamponade if pericardial pressure limits filling. Healing with fibrosis can produce constriction.",
     },
@@ -775,7 +775,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
     },
     clinical: {
       "Virchow triad":
-        "Name which of stasis, injury, or hypercoagulability is present.",
+        "A venous thrombus is explained by stasis, endothelial injury, hypercoagulability, or more than one of these.",
       "Proximal DVT risk":
         "Popliteal or more proximal clot has a higher embolic risk than isolated calf clot.",
       "PE downstream":
@@ -849,7 +849,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "ASD/VSD/PDA shunts":
         "Atrial septal defect, ventricular septal defect, and patent ductus arteriosus usually shunt left to right because systemic pressure exceeds pulmonary pressure. The extra pulmonary flow volume-loads the right heart or the left heart, depending on the lesion. A large shunt can cause heart failure in infancy.",
       Eisenmenger:
-        "A long-standing left-to-right shunt can raise pulmonary vascular resistance. When pulmonary resistance exceeds systemic resistance, the shunt reverses and becomes right to left. Cyanosis and clubbing follow. This is Eisenmenger physiology.",
+        "A long-standing left-to-right shunt can raise pulmonary vascular resistance. When pulmonary resistance exceeds systemic resistance, the shunt reverses and becomes right to left. Cyanosis appearing years after a known shunt suggests that reversal. This is Eisenmenger physiology.",
       Coarctation:
         "Coarctation is a narrowing of the aorta, usually just after the ductal insertion. Blood pressure is higher in the arms than in the legs, and femoral pulses are weak or delayed. Rib notching can appear from collateral flow.",
       "Tetralogy components":
@@ -891,7 +891,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       Automaticity:
         "Automaticity is spontaneous phase-4 depolarization. Sinus automaticity is normal. Enhanced automaticity in atrial or ventricular tissue can cause ectopic tachycardia. Escape rhythms are automaticity appearing when the sinus node fails.",
       "Triggered activity afterdepolarizations":
-        "Early afterdepolarizations occur during repolarization and are promoted by a long QT. Delayed afterdepolarizations occur after repolarization and are promoted by calcium overload, as in digoxin toxicity. Either can trigger an extra beat.",
+        "Early afterdepolarizations occur during repolarization and are promoted by a long QT. Delayed afterdepolarizations occur after repolarization and are promoted by calcium overload, as in digoxin toxicity. A long QT or a digoxin effect therefore points to triggered beats.",
       Reentry:
         "Reentry needs two pathways, unidirectional block in one pathway, and slow conduction so the blocked pathway recovers in time to be reentered. Most sustained tachycardias use a reentrant circuit.",
       "WPW accessory":
@@ -1059,7 +1059,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "Arterial stiffness":
         "Aging arteries lose elastic recoil. Systolic pressure rises and diastolic pressure often falls, so pulse pressure widens. The left ventricle ejects into a stiffer aorta.",
       "Diastolic dysfunction":
-        "The older ventricle relaxes more slowly and is less compliant. Filling pressure rises, especially with tachycardia that shortens diastole. HFpEF becomes more common with age.",
+        "The older ventricle relaxes more slowly and is less compliant. Filling pressure rises, especially with tachycardia that shortens diastole. Pulmonary congestion with a preserved ejection fraction fits this diastolic failure. HFpEF becomes more common with age.",
       "Sick sinus":
         "Sinus-node fibrosis makes bradycardia and pauses more common. Tachycardia-bradycardia syndrome combines atrial tachyarrhythmia with slow sinus recovery. Symptoms are fatigue, pauses, or syncope.",
       "Aortic sclerosis":

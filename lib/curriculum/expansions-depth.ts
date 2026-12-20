@@ -779,20 +779,27 @@ export function applyDepthExpansions(program: Program): Program {
                     "con-cv-4a",
                     "Four-bucket shock map",
                     1,
-                    `## Definition
-Shock = inadequate oxygen delivery relative to demand → tissue hypoxia and organ dysfunction. BP is a *clue*, not the definition.
+                    `## What shock is
 
-## Mechanistic buckets
-1. **Cardiogenic (pump)**: MI, myocarditis, end-stage cardiomyopathy → high filling pressures, cool extremities, pulmonary congestion.
-2. **Hypovolemic (volume)**: hemorrhage, GI losses, burns → flat veins, cool skin, clear or dry lungs.
-3. **Distributive (tone)**: sepsis, anaphylaxis, neurogenic → low SVR; septic often warm early.
-4. **Obstructive**: tamponade, tension pneumothorax, massive PE → impaired venous return or RV outflow.
+Shock is oxygen delivery that cannot meet tissue demand. Cells shift toward anaerobic metabolism, lactate rises, and organs fail. Blood pressure is a clue. A patient can be in shock with a pressure that is still near normal if compensatory vasoconstriction is holding it up. Hypotension without tissue hypoperfusion is not the same diagnosis.
 
-## Bedside integration
-Combine skin temperature, JVP/neck veins, lung exam, lactate, and (when available) echo/invasive hemodynamics. Treat the mechanism while supporting ABCs.
+Delivery depends on cardiac output and arterial oxygen content. Output depends on heart rate and stroke volume. Stroke volume depends on preload, contractility, and afterload. Shock is classified by which of those links has failed.
 
-### Educational caution
-Exact fluid/pressor protocols are institutional. Learn *why* a therapy matches physiology.`,
+## Four mechanisms
+
+**Cardiogenic shock** is pump failure: infarction, myocarditis, or end-stage cardiomyopathy. Filling pressures are high, the skin is often cool, and the lungs may be congested. Extra fluid raises the filling pressure further.
+
+**Hypovolemic shock** is lost circulating volume from hemorrhage, gastrointestinal loss, or burns. Veins are flat, the skin is cool, and the lungs are usually clear. The first physiologic need is to restore volume, while the bleeding or loss is stopped.
+
+**Distributive shock** is lost vascular tone. Sepsis, anaphylaxis, and neurogenic shock lower systemic vascular resistance. Early septic shock is often warm. The tank may be relatively empty because vessels are dilated, so volume support and restoration of tone address different parts of the same state.
+
+**Obstructive shock** blocks venous return or right-ventricular outflow. Tamponade, tension pneumothorax, and massive pulmonary embolism do this. The ventricle may be capable of contracting, but it cannot fill or cannot eject into the pulmonary artery. Relieving the obstruction is the treatment. Fluid can help filling only while that relief is arranged.
+
+## Bedside separation
+
+Cool skin suggests low flow. Warm skin early suggests low tone. Flat neck veins suggest low filling. High neck veins with clear lungs and a quiet left heart suggest obstruction or isolated right-heart failure. High neck veins with wet lungs suggest a failing left heart. Lactate supports the diagnosis of hypoperfusion. It does not name the bucket. Bedside ultrasound, when available, shows an empty ventricle, a failing ventricle, a dilated right ventricle, or pericardial fluid.
+
+Treat the mechanism while supporting airway, breathing, and circulation. Exact fluid and vasopressor protocols are institutional. The reason a therapy matches the physiology is the part to learn here.`,
                   ),
                   diagram(
                     "blk-cv-4a-d",

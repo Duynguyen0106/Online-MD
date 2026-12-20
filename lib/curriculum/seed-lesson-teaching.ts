@@ -7,93 +7,107 @@ export type SeedLessonTeaching = {
 
 export const SEED_LESSON_TEACHING: Record<string, SeedLessonTeaching> = {
   "les-cell-1": {
-    clinical: `A missense change is harmful when the new amino acid cannot fold, insert into a membrane, or sit in a catalytic site. Cystic fibrosis is a trafficking failure of CFTR. Sickle cell disease is polymerization of hemoglobin S. Osteogenesis imperfecta is a collagen glycine substitution that weakens the triple helix.
+    clinical: `A newborn screen suggests cystic fibrosis, and the CFTR protein never reaches the apical membrane. The gene change may be small, but the failed step is trafficking. Giving a drug aimed at a missing catalytic residue would miss that step.
 
-A nonsense or frameshift allele often never becomes a full protein, because nonsense-mediated decay removes the transcript or the truncated chain cannot function. A splice-site change can skip an exon or retain an intron, so the protein is the wrong length even though the coding exons look intact.
+A child with recurrent fractures has a collagen glycine substitution. The triple helix cannot form normally, so bone is fragile even though the cell still makes collagen protein. The clinical problem is structure, not absent synthesis.
 
-After translation, chaperones help the chain fold. A protein that stays misfolded is tagged with polyubiquitin and degraded by the proteasome. When that clearance fails, the abnormal protein accumulates and injures the cell.
+An adult with recurrent painful crises has hemoglobin that polymerizes when deoxygenated. The missense change altered the surface of the molecule. Translation happened. Folding into a working oxygen carrier did not.
 
-Receptor signaling was taught before this lesson. Use that map here: a mutation in a receptor, G protein, or kinase can silence the pathway or leave it on. One ligand-bound GPCR can still activate many G proteins, which is why a small receptor change can alter a large cellular response.`,
+If the laboratory reports a nonsense allele and no protein, ask whether nonsense-mediated decay removed the transcript. If it reports a splice-site allele, ask whether an exon was skipped. The counseling statement is incomplete until the failed step is named.`,
     synthesis: `Phenotype follows the molecule and the step that failed: synthesis, splicing, folding, trafficking, function, or clearance. Name the mutation class, then name the protein consequence, then name the clinical finding. Receptor class matters only after the protein change is known.`,
   },
   "les-cell-2": {
-    clinical: `Coagulative necrosis in a completed myocardial infarct kills myocytes and ruptures their membranes. Structural proteins such as troponin enter the blood. That rise is a laboratory sign of irreversible injury, not of apoptosis.
+    clinical: `A completed myocardial infarct shows coagulative necrosis. The myocyte membranes have ruptured, so troponin is in the blood. Early ischemia can swell the same cells and still be reversible. Swelling alone does not prove death. The enzyme rise does.
 
-Apoptosis is energy-dependent and quiet. Intrinsic apoptosis releases cytochrome c and activates caspase-9. Extrinsic apoptosis uses death receptors and caspase-8. Macrophages clear apoptotic bodies, so inflammation is minimal.
+A lymph node that is deleting useless lymphocytes shows apoptotic bodies and little inflammation. Those cells used caspases and were cleared by macrophages. Calling that process coagulative necrosis would predict the wrong tissue reaction.
 
-Autophagy recycles organelles under nutrient stress and is usually protective. Failed autophagy leaves material that should have been cleared and contributes to storage and degenerative disease.
-
-Reversible hypoxic injury produces cell swelling and fatty change. Irreversible injury means membrane damage, mitochondrial permeability transition, calcium influx, and enzyme leak.`,
+A storage disease can begin when autophagy fails to recycle material the lysosome should have cleared. The cell is not necessarily necrotic. The finding is accumulated substrate, not an enzyme leak.`,
     synthesis: `Name the death pathway before naming the disease. Necrosis inflames and leaks enzymes. Apoptosis is programmed and cleared quietly. Autophagy is a survival recycle until it fails. Membrane rupture, not swelling alone, marks irreversible injury.`,
   },
   "les-cell-3": {
-    clinical: `A warm, red, swollen, painful shin after a skin break is acute inflammation. Redness and warmth follow arteriolar dilation from histamine, nitric oxide, and prostaglandins. Swelling follows plasma leak through endothelial gaps. Pain follows bradykinin and prostaglandins acting on nerves.
+    clinical: `The same shin can be red for two different reasons. If the redness blanches and the skin is warm, arterioles have dilated. If the shin is also swollen, plasma has left through endothelial gaps. Pain means nerves have been sensitized. Naming the cardinal sign tells you which vascular event has already happened.
 
-Neutrophils leave the vessel in order: margination, selectin rolling, integrin adhesion, then transmigration. Chemokines, C5a, and leukotriene B4 guide them. After the first day, macrophages clear debris and start repair if the stimulus is gone.
+If neutrophils cannot leave the vessel, the tissue can be injured and still look quiet early, because the cellular phase never arrives. Leukocyte-adhesion failure is that problem: rolling or firm adhesion fails, so pus does not form normally.
 
-If the cause remains, the result is an abscess, a scar, or chronic inflammation with lymphocytes and macrophages.`,
+If the skin break is closed and the architecture is intact, the inflammation can resolve. If bacteria remain walled off, the outcome is an abscess. If the tissue cannot be restored, the outcome is a scar. The later cell is a macrophage or a lymphocyte only after the neutrophil wave.`,
     synthesis: `Each cardinal sign maps to a mediator. Each leukocyte step maps to an adhesion molecule or chemoattractant. Resolution requires removal of the stimulus and intact tissue architecture. Persistence of the stimulus changes the cell type and the outcome.`,
   },
   "les-cell-4": {
-    clinical: `Neutropenia removes the early cellular response, so bacterial and fungal infection risk rises within hours. Antibody deficiency leaves extracellular bacteria and some toxins poorly controlled. T-cell deficiency impairs control of viruses and opportunistic organisms.
+    clinical: `A patient receiving chemotherapy becomes febrile with an absolute neutrophil count near zero. The infection risk is immediate, because innate cellular defense is missing. Waiting for an antibody titer does not replace that missing first response.
 
-Innate defense is immediate and does not make antigen-specific memory. Adaptive defense takes days on first exposure, then memory makes the next encounter faster. Vaccines create that adaptive memory and usually need an innate signal to start the response.`,
+A child with absent B cells has recurrent infections with encapsulated bacteria. T-cell help and innate barriers may still be present. The missing product is antibody.
+
+A patient with advanced T-cell deficiency develops a viral or opportunistic infection that antibody alone does not clear. The adaptive arm that recognizes infected cells is missing.
+
+A vaccine works only if antigen reaches an adaptive clone and that clone leaves memory. The first dose is slow. The later dose is fast because memory already exists. Innate signals start the response. They do not themselves remember the antigen.`,
     synthesis: `Innate speed and adaptive specificity work together. The missing arm predicts the infection: neutrophils for early bacteria and fungi, antibody for extracellular organisms, T cells for viruses and opportunistic pathogens.`,
   },
   "les-cell-5": {
-    clinical: `Pressure overload enlarges cardiac myocytes: that is hypertrophy. Estrogen drive increases endometrial gland number: that is hyperplasia. Disuse, denervation, ischemia, or malnutrition shrink tissue: that is atrophy, largely by less protein synthesis and more ubiquitin–proteasome breakdown.
+    clinical: `Aortic stenosis thickens the left ventricle. The myocytes are larger. That is hypertrophy. The same word does not fit an endometrium that has grown more glands under unopposed estrogen. That is hyperplasia.
 
-Bronchial squamous metaplasia in a smoker replaces one differentiated epithelium with another. It can reverse if smoking stops, and it can precede dysplasia. Barrett esophagus is intestinal metaplasia after long reflux. Dysplasia is disordered growth with atypia and is not yet invasion. Neoplasia is clonal and no longer under physiologic control.`,
+A limb in a cast loses muscle bulk. The cells are smaller, mainly because protein synthesis falls and proteasome breakdown rises. That is atrophy.
+
+A smoker’s bronchus lined by squamous epithelium has changed cell type. That is metaplasia, and it can reverse if the smoke stops. If the new epithelium then shows disordered maturation and atypia, the word becomes dysplasia. Invasion has still not occurred. A clone that grows without the original stimulus is neoplasia, even if the mass is small.`,
     synthesis: `Use the precise word. Hypertrophy is larger cells. Hyperplasia is more cells. Atrophy is shrinkage. Metaplasia is a change of differentiated type. Dysplasia is atypia without invasion. Adaptation stays controlled. Neoplasia does not.`,
   },
   "les-cell-6": {
-    clinical: `Carcinoma in situ stays above an intact basement membrane. Invasion through that membrane is the histologic step to invasive carcinoma. Most tumor cells then fail later in the cascade: they do not survive the circulation, or they cannot colonize a distant niche.
+    clinical: `A biopsy that shows carcinoma above an intact basement membrane is carcinoma in situ. The same tumor becomes invasive carcinoma once cells cross that membrane. That single histologic step changes stage and opens the route to nodes and distant organs.
 
-Grade describes how closely the tumor resembles its tissue of origin. Stage describes anatomic extent. For many carcinomas stage is the stronger prognosticator, but grade dominates in some tumors, including many central-nervous-system tumors and prostate Grade Group.`,
+Most cells that enter the circulation never form a metastasis. They die from shear, immune attack, or loss of anchorage. A distant colony means the cell survived every earlier step and found tissue that supports growth. Finding tumor cells in a node or a distant organ is therefore evidence of completed invasion and spread, not only of a large primary tumor.
+
+Grade and stage answer different questions. A well-differentiated tumor can still be high stage if it has invaded and spread. A poorly differentiated tumor can be low stage if it is still localized. For many carcinomas stage is the stronger prognosticator. Grade dominates in some tumors, including many central-nervous-system tumors and prostate Grade Group.`,
     synthesis: `Invasion of the basement membrane separates in situ carcinoma from invasive carcinoma. Metastasis is a sequence of detachment, breach, intravasation, survival, extravasation, and colonization. Grade and stage answer different questions.`,
   },
   "les-cell-7": {
-    clinical: `In clinic the pedigree is read before the gene is named. Successive affected generations fit autosomal dominant inheritance. With full penetrance, each child of an affected parent has a 50 percent chance of inheriting the allele. Unaffected carrier parents with an affected child fit autosomal recessive inheritance. If both parents are carriers, each sibling has a 25 percent chance of being affected.
+    clinical: `Work the pedigree before quoting a risk. A father with the trait has two daughters, both affected, and two sons, neither affected. That pattern fits X-linked dominant inheritance: he passed his X chromosome to each daughter and his Y chromosome to each son. It does not fit ordinary autosomal dominant inheritance as cleanly, because male-to-male transmission is absent and every daughter is affected.
 
-No male-to-male transmission fits X-linked inheritance, because a father gives his Y chromosome to his sons. An affected father transmits his X chromosome to all of his daughters. X-linked recessive disease appears mainly in males, who have one X chromosome. X-linked dominant disease appears in heterozygous females as well, and an affected father transmits it to every daughter and to no son.
+A different family has two unaffected parents and one affected child. That pattern fits autosomal recessive inheritance if both parents are carriers. Each later sibling then has a 25 percent chance of being affected, but only if both parents truly carry the allele.
 
-Mitochondrial DNA comes from the mother. All of her children can inherit it. Fathers do not transmit mitochondrial DNA. Reduced penetrance, variable expressivity, and a de novo mutation change the quoted risk, so those assumptions are stated before a number is given.`,
+A third family shows the trait in a grandmother, her daughter, and a grandson, with different severity. Autosomal dominant inheritance can do that when expressivity varies. If the grandmother's sons are unaffected and her daughters' sons are affected, reconsider X-linked inheritance. Mitochondrial inheritance is the pattern when an affected mother transmits the trait to every child and affected fathers transmit it to none.
+
+Do not quote 50 percent or 25 percent until penetrance, expressivity, and a possible de novo mutation have been stated.`,
     synthesis: `Read the pedigree first. Autosomal dominant disease appears across generations. Autosomal recessive disease appears among siblings of carrier parents. X-linked disease shows no male-to-male transmission. Mitochondrial disease is transmitted by mothers to all children. Penetrance, expressivity, and de novo mutation modify every ratio.`,
   },
   "les-cv-1": {
-    clinical: `Phase 0 of the ventricular action potential is rapid sodium entry. That upstroke sets how quickly the impulse conducts, so a wide QRS means ventricular depolarization is slow or out of step. Phase 2 is the plateau, when calcium entry is balanced by potassium exit. Phase 3 is potassium-driven repolarization and corresponds to the T wave. Nodal cells use a calcium upstroke, which is why nondihydropyridine calcium-channel blockers slow atrioventricular conduction.
+    clinical: `A QRS of 160 milliseconds means ventricular muscle took too long to depolarize, or the two ventricles did not depolarize together. The upstroke that should have been fast sodium entry was slow or the impulse left the His–Purkinje path. The T wave is still the surface sign of repolarization, not of the QRS.
 
-Preload and afterload were defined in the hemodynamics lesson. Here they are used. More venous return increases end-diastolic stretch and, within limits, raises stroke volume. Higher aortic pressure raises the wall stress required to eject, so stroke volume falls unless contractility rises. On a pressure–volume loop, the width of the loop is stroke volume. In decompensated heart failure with reduced ejection fraction, extra volume raises filling pressure more than it raises stroke volume.`,
+A patient in atrial fibrillation with a fast ventricular response is conducting through the AV node. Nodal phase 0 depends on calcium, which is why a nondihydropyridine calcium-channel blocker can slow that conduction. The same drug logic does not apply to ventricular phase 0.
+
+On the ward, a patient with decompensated reduced ejection fraction receives a fluid bolus. End-diastolic volume rises, filling pressure rises, and the lungs congest. Stroke volume barely changes because the Starling curve is flat. The same bolus in a volume-depleted patient with a steep curve would raise stroke volume. Preload helped only while the ventricle could still use the stretch.`,
     synthesis: `The ventricular action potential explains the QRS and the T wave. Nodal calcium upstrokes explain why some blockers slow atrioventricular conduction. Stroke volume follows preload, afterload, and contractility. A flat Starling curve turns extra volume into congestion.`,
   },
   "les-cv-2": {
-    clinical: `ST elevation in leads II, III, and aVF with reciprocal depression in aVL localizes to the inferior wall. The right coronary artery is the usual culprit, and the left circumflex is the alternative when that artery is dominant. Inferior infarction can involve nodal branches, so bradycardia and atrioventricular block are watched for.
+    clinical: `The inferior STEMI vignette is the application. Leads II, III, and aVF look at the inferior wall. Reciprocal depression in aVL supports that localization. The usual artery is the right coronary artery. A dominant circumflex can supply the same wall. Because nodal branches often arise from the right coronary artery, the rhythm strip matters as much as the ST segments.
 
-Unstable angina is ischemia without a troponin rise. NSTEMI has a troponin rise without ST elevation that meets STEMI criteria. STEMI is occlusion with ST elevation or an equivalent, and reperfusion cannot wait for a later biomarker. Demand ischemia occurs when supply cannot meet a rise in oxygen need, without acute plaque thrombosis as the primary event.
+A different patient has ischemic pain, a troponin rise, and ST depression without STEMI criteria. That is NSTEMI. Reperfusion is still urgent, but the pathway is not the same as immediate STEMI reperfusion. A third patient has ischemic pain and no troponin rise: unstable angina, until proven otherwise. A fourth has demand ischemia during sepsis and anemia, without a new plaque thrombosis as the main event.
 
-Immediate goals are to recognize occlusion, relieve ischemia, and restore flow. Exact drug choices and time windows follow current pathways and supervised care.`,
+In every case the first clinical job is to decide whether the artery is occluded now. Drug names and minute windows follow current pathways.`,
     synthesis: `Name the wall from the leads, then name the artery that usually supplies it. Separate unstable angina, NSTEMI, and STEMI by troponin and the ECG. STEMI is a reperfusion emergency. Type 2 infarction is a supply-demand mismatch rather than primary plaque thrombosis.`,
   },
   "les-cv-3": {
-    clinical: `Heart failure with reduced ejection fraction is an ejection fraction of 40 percent or less, often with a dilated ventricle. The mildly reduced band is 41 to 49 percent. Preserved ejection fraction is 50 percent or more, often with a stiff ventricle and hypertension, obesity, diabetes, or older age. These bands are teaching thresholds; confirm the current society cutoffs before applying a regimen.
+    clinical: `One patient has an ejection fraction of 30 percent, a dilated ventricle, and pulmonary edema. The band is reduced ejection fraction. A diuretic can relieve the congestion. It does not replace the drugs that interrupt remodeling.
 
-Early sympathetic and renin–angiotensin activation supports output, then becomes harmful: fibrosis, remodeling, and arrhythmia follow. Disease-modifying therapy aims at that remodeling. Diuretics treat congestion. They are not the whole of foundational therapy.
+Another patient has an ejection fraction of 60 percent, long-standing hypertension, and the same pulmonary edema. The band is preserved ejection fraction. The ventricle is stiff. Calling this a normal heart because the ejection fraction is normal misses the filling problem.
 
-The mechanism lesson before this one explained why a failing ventricle cannot use extra volume. This lesson places the phenotype bands and the treatment classes on that mechanism.`,
+A third patient has an ejection fraction of 45 percent. That is the mildly reduced band. Do not force this patient into either neighboring label. Confirm the current cutoff and the current regimen before choosing therapy.
+
+In each case, name the band, then name whether the ventricle is weak or stiff, then separate a congestion drug from a remodeling drug.`,
     synthesis: `Name the ejection-fraction band, then name whether the problem is a weak dilated pump or a stiff ventricle. Neurohormonal activation remodels the heart. Foundational therapy targets remodeling and congestion. Confirm current regimens rather than memorizing a dose from this lesson.`,
   },
   "les-cv-4": {
-    clinical: `Shock is inadequate oxygen delivery relative to demand. Blood pressure is a clue, not the definition. Cardiogenic shock has a failing pump, high filling pressure, cool skin, and pulmonary congestion. Hypovolemic shock has lost volume, flat veins, and usually clear lungs. Distributive shock, including early sepsis, has low vascular tone and may start with warm skin. Obstructive shock, from tamponade, tension pneumothorax, or massive pulmonary embolism, blocks venous return or right-ventricular outflow.
+    clinical: `A patient with pneumonia has warm skin, a low blood pressure, and a rising lactate. The bucket is distributive shock. Fluid may be needed because dilated vessels have emptied the effective volume, and tone may need support after that. The same fluid bolus in a patient with a new anterior infarct, cool skin, high neck veins, and wet lungs worsens cardiogenic shock.
 
-A patient with pneumonia, warm skin, low blood pressure, and rising lactate fits distributive shock. Airway, breathing, and circulation are supported while the mechanism is treated. Fluid helps some of these states and harms others. Pressor names come after the bucket is named. Exact protocols are institutional.`,
+A patient stabbed in the chest has high neck veins, muffled sounds, and falling pressure. That is obstructive shock from tamponade until proven otherwise. Fluid can buy a short time. Drainage treats the obstruction.
+
+Name the bucket from skin, veins, lungs, and the setting before naming a pressor. Lactate says tissues are underperfused. It does not choose the bucket.`,
     synthesis: `Classify shock by the broken physiology: pump, volume, tone, or obstruction. Skin temperature, neck veins, lung findings, lactate, and bedside ultrasound separate the buckets. Treat the mechanism. The wrong first fluid or pressor worsens a different phenotype.`,
   },
   "les-cv-5": {
-    clinical: `The first question is stability. Hypotension, shock, ischemic chest pain, acute heart failure, or altered mentation means perfusion is already failing. The next move is urgent electrical therapy, not a long search for an uncommon mechanism name.
+    clinical: `The vignette at the end of this lesson is the unstable case: rate 190, wide regular QRS, blood pressure 70/40. Perfusion has already failed. The first priority is the synchronized cardioversion pathway. A longer rhythm differential comes after the pressure is supported.
 
-A wide regular tachycardia with a heart rate of 190 and a blood pressure of 70/40 is treated as ventricular tachycardia until proved otherwise. Do not send that patient for outpatient monitoring, and do not assume sinus tachycardia because the history is incomplete.
+A different patient has the same wide tachycardia and a blood pressure of 128/76, is talking, and has no chest pain. That patient is stable enough for a recorded ECG and expert review before electricity. Width still matters. Stability decides urgency.
 
-If the patient is stable, QRS width and regularity narrow the differential. A stable narrow-complex tachycardia may respond to vagal maneuvers and, when appropriate, an atrioventricular-nodal agent. Accessory-pathway concerns need expert review. Drug doses and energy settings follow current resuscitation guidance.`,
+A stable narrow regular tachycardia may stop with a vagal maneuver. An irregular wide tachycardia may be preexcited atrial fibrillation. A nodal blocker can be dangerous in that setting. Drug doses and shock energy follow current resuscitation guidance.`,
     synthesis: `Stability comes before the rhythm label. Unstable wide-complex tachycardia is a resuscitation priority and is treated as ventricular tachycardia until proved otherwise. Stable rhythms can be sorted by QRS width and regularity after perfusion is secure.`,
   },
   "les-cv-6": {
@@ -105,15 +119,19 @@ Physiology comes first. Echocardiography confirms severity in clinical care. A d
     synthesis: `Time the murmur against systole and diastole, then name the load. Stenosis is pressure overload behind the valve. Regurgitation is volume overload of the chamber that receives the leak. A delayed carotid upstroke belongs to aortic stenosis.`,
   },
   "les-cv-7": {
-    clinical: `Most acute coronary syndromes begin when a plaque ruptures or erodes and thrombus occludes the artery. A stable plaque can narrow the lumen for years and still not cause sudden infarction. The dangerous plaque has a thin fibrous cap and a lipid-rich core. After disruption, platelets adhere and activate, fibrin stabilizes the plug, and flow falls.
+    clinical: `A patient with months of exertional angina has a stable plaque that narrows the lumen. Pain appears when demand rises and eases when demand falls. The plaque has not necessarily ruptured.
 
-Endothelial injury from lipids, smoking, hypertension, and diabetes lets monocytes enter the intima. Macrophages take up lipid and become foam cells. A fatty streak can progress to a fibrous plaque. Prevention acts on the injury and the lipids. Acute care acts on thrombosis and ischemia. Those two clocks are different, which is why a patient can have only moderate stenosis and still present with ST elevation.`,
+The same patient wakes with crushing pain and ST elevation. The new event is disruption plus thrombosis, not a sudden increase in the old stenosis percent. Angiography may later show only moderate narrowing at the culprit site, because the dangerous feature was cap rupture, not the tightest chronic stenosis.
+
+Prevention lowers the chance that endothelium and lipids keep building plaque. Emergency care treats the thrombus and the ischemic muscle. A statin does not open an artery that is already occluded by fresh thrombus.`,
     synthesis: `Atherosclerosis starts with endothelial injury, monocyte entry, and foam cells, then a fibrous plaque. Acute coronary thrombosis usually follows rupture or erosion of a vulnerable plaque, not gradual narrowing alone. Prevention and emergency reperfusion answer different parts of that sequence.`,
   },
   "les-cv-8": {
-    clinical: `Pericardial fluid raises intrapericardial pressure. Once that pressure exceeds diastolic filling pressure, the chambers cannot fill. Stroke volume falls, cardiac output falls, and the result is obstructive shock. Diastolic pressures equalize when intrapericardial pressure dominates filling.
+    clinical: `After a stab wound, the blood pressure is 88/70, the neck veins are high, and the heart sounds are quiet. The pulse pressure is narrow because stroke volume has fallen. This is tamponade until the pericardium is shown to be empty. Drainage is the treatment of the obstruction.
 
-After penetrating chest trauma, hypotension, elevated jugular venous pressure, and muffled heart sounds raise tamponade. Pulsus paradoxus may be present. Tachycardia and vasoconstriction can hold the blood pressure up for a time, so a still-normal pressure does not exclude early tamponade. Relief of the pericardial pressure is the treatment of the obstruction. Fluids may support filling only while that relief is arranged.`,
+A different patient has a large pericardial effusion, a blood pressure of 118/74, and new dyspnea. Compensation is still holding the pressure up. Equalization may already be present on catheter study even though frank hypotension has not arrived. Watching only for a low number misses early tamponade.
+
+Pulsus paradoxus, when present, is an inspiratory fall in systolic pressure greater than 10 mm Hg. It supports the diagnosis. Its absence does not empty the pericardium. Fluid is a bridge only while drainage is arranged.`,
     synthesis: `Tamponade is diastolic filling failure from high intrapericardial pressure. Output falls because the heart cannot fill, not because the muscle suddenly lost contractility. Beck’s triad is a bedside clue. Equalized diastolic pressures are the hemodynamic consequence.`,
   },
 };

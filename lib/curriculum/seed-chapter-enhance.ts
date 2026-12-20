@@ -188,7 +188,7 @@ ${prior}`;
       sequence: 1,
       bodyMd: `# ${lesson.title}
 
-${(points.length ? points : [lesson.title]).map((p, i) => `${i + 1}. ${p}`).join("\n")}
+${(summaries.length ? summaries : [lesson.title]).join("\n\n")}
 `,
     },
     {

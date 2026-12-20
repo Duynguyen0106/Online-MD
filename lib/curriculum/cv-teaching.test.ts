@@ -56,6 +56,22 @@ describe("cardiovascular teaching sequence", () => {
         cv.lessons.findIndex((lesson) => lesson.id === "les-cv-2"),
     );
     assert.ok(
+      cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-coronary") <
+        cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-ecg-intervals"),
+    );
+    assert.ok(
+      cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-ecg-intervals") <
+        cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-arrhythmia-mech"),
+    );
+    assert.ok(
+      cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-htn-path") <
+        cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-hf-mechanisms"),
+    );
+    assert.ok(
+      cv.lessons.findIndex((lesson) => lesson.id === "les-cv-5") <
+        cv.lessons.findIndex((lesson) => lesson.id === "les-cv-2"),
+    );
+    assert.ok(
       cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-lipids-ath") <
         cv.lessons.findIndex((lesson) => lesson.id === "les-cv-2"),
     );
@@ -99,7 +115,7 @@ describe("cardiovascular teaching sequence", () => {
 
     const seedHf = cv.lessons.find((lesson) => lesson.id === "les-cv-3");
     const seedHfBody = seedHf ? lessonBody(seedHf) : "";
-    assert.match(seedHfBody, /ejection fraction 40% or less/);
+    assert.match(seedHfBody, /ejection fraction of 40% or less/);
     assert.doesNotMatch(seedHfBody, /Acute stroke syndromes/);
     assert.doesNotMatch(seedHfBody, /OXPHOS/);
 
@@ -149,6 +165,18 @@ describe("cardiovascular teaching sequence", () => {
     assert.doesNotMatch(hfBody, /shock-phenotypes|Shock phenotype fork/);
     assert.doesNotMatch(hfBody, /Clinical threads/);
     assert.doesNotMatch(hfBody, /Explain ↑CO|Explain Chromosomal/);
+    const coronary = cv.lessons.find(
+      (lesson) => lesson.id === "les-cat-y2-cv-coronary",
+    );
+    const coronaryBody = coronary ? lessonBody(coronary) : "";
+    assert.match(coronaryBody, /Anterior ST elevation points to the left anterior descending/);
+    assert.doesNotMatch(coronaryBody, /inflammation-patterns/);
+    const calcify = (await getPhases())
+      .flatMap((phase) => phase.modules)
+      .find((mod) => mod.id === "mod-cell-mol")
+      ?.lessons.find((lesson) => lesson.id === "les-cat-y1-cell-calcify");
+    const calcifyBody = calcify ? lessonBody(calcify) : "";
+    assert.doesNotMatch(calcifyBody, /inflammation-patterns|Inflammation and necrosis patterns/);
 
     const venous = cv.lessons.find((lesson) => lesson.id === "les-cat-y2-cv-venous");
     const venousBody = venous ? lessonBody(venous) : "";

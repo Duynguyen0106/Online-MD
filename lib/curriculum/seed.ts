@@ -837,23 +837,13 @@ export const program: Program = {
                       "con-cell-1a",
                       "Core reading: mutation → structure → function",
                       1,
-                      `## Learning focus
+                      `The clinical finding follows the molecule and the step that failed.
 
-Medical genetics in the preclerkship curriculum connects **genotype** to **molecular phenotype** before organ-specific disease.
+A silent change alters a codon but keeps the same amino acid. It can still change splicing or expression, so “silent” does not always mean harmless. A missense change substitutes one amino acid. Severity depends on the chemical change and on where that residue sits: a catalytic site, a transmembrane helix, or a trafficking motif. A nonsense change creates a stop codon, and a frameshift changes every later codon. Either often triggers nonsense-mediated decay, or it leaves a truncated protein. A splice-site change can skip an exon or retain an intron, so the protein is the wrong length even when the coding exons look intact.
 
-### Mutation spectrum
-- **Silent**: codon change, same amino acid (may still affect splicing/expression).
-- **Missense**: amino acid substitution — severity depends on chemical class change and protein context.
-- **Nonsense / frameshift**: often trigger nonsense-mediated decay or truncated proteins.
-- **Splice-site**: exon skip or intron retention.
+Cystic fibrosis is a trafficking failure of CFTR. Sickle cell disease is polymerization of hemoglobin S after a missense change. Osteogenesis imperfecta is often a collagen glycine substitution that weakens the triple helix. Each disease names a failed step, not only a gene.
 
-### Clinical bridge
-Cystic fibrosis (CFTR folding/trafficking), sickle cell (HbS polymerization), and osteogenesis imperfecta (collagen glycine substitutions) illustrate how biophysical failure becomes disease.
-
-### Quality control after translation
-Chaperones help a new protein fold. Proteins that remain misfolded are tagged with polyubiquitin and degraded by the proteasome. When clearance fails, abnormal protein can accumulate and injure the cell.
-
-> Study tip: for each disease you meet later, ask *what molecule failed, and at which step (synthesis, folding, trafficking, function, clearance)?*`,
+After translation, chaperones help a new protein fold. A protein that remains misfolded is tagged with polyubiquitin and degraded by the proteasome. When clearance fails, the abnormal protein accumulates and injures the cell.`,
                     ),
                     video(
                       "blk-cell-1a-v",
@@ -872,7 +862,7 @@ DNA --(transcription)--> RNA --(splicing/export)--> mRNA --(translation)--> poly
          ^ mutations can hit any arrow
 \`\`\`
 
-Annotate where NMD, chaperones, and proteasomes intervene.`,
+NMD removes transcripts with a premature stop. Chaperones fold the new chain. Misfolded proteins are tagged and degraded by the proteasome.`,
                     ),
                   ],
                 },
@@ -882,7 +872,7 @@ Annotate where NMD, chaperones, and proteasomes intervene.`,
                   title: "Receptors and signal amplification",
                   sequence: 2,
                   summary:
-                    "GPCRs, RTKs, and nuclear receptors convert ligand binding into cascades with built-in amplification and termination.",
+                    "A mutation in a receptor, G protein, or kinase can silence a signaling pathway or leave it constitutively active.",
                   blocks: [
                     reading(
                       "blk-cell-1b-r",
@@ -925,27 +915,22 @@ Beta-blockers act on β-adrenergic GPCRs. Tyrosine-kinase inhibitors act on RTK 
                       "con-cell-2a",
                       "Modes of cell death",
                       1,
-                      `## Necrosis
-Unregulated death after severe injury (ischemia, toxins). Membrane rupture → inflammation. Patterns: coagulative (infarcts in solid organs), liquefactive (brain, abscess), caseous (TB), fat (pancreas), fibrinoid (vessels).
+                      `Hypoxia first injures the cell in ways that can reverse. The cell swells and may accumulate fat because ATP-dependent pumps and metabolism fail. Irreversible injury begins when membranes are damaged, mitochondria undergo permeability transition, calcium floods the cytosol, and enzymes leak. Those leaked enzymes are the laboratory sign that the cell has died.
 
-## Apoptosis
-Programmed, energy-dependent. **Intrinsic** (mitochondrial cytochrome c → apoptosome → caspase-9) vs **extrinsic** (Fas/TNF → caspase-8). Minimal inflammation; apoptotic bodies cleared by macrophages.
+Necrosis is unregulated death after severe injury such as ischemia or a toxin. The membrane ruptures, cell contents spill, and inflammation follows. The histologic pattern follows the tissue. Coagulative necrosis is the pattern of infarcts in solid organs, including myocardium. Liquefactive necrosis is the pattern in brain and abscess. Caseous necrosis is the pattern of tuberculosis. Fat necrosis follows pancreatic enzyme release. Fibrinoid necrosis is the pattern in injured vessel walls.
 
-## Autophagy
-Lysosomal recycling of organelles and proteins under nutrient stress. It is usually adaptive. Failed autophagy contributes to storage and degenerative phenotypes.
+Apoptosis is programmed and energy-dependent. The intrinsic path releases cytochrome c from mitochondria, forms the apoptosome, and activates caspase-9. The extrinsic path uses death receptors such as Fas or TNF signaling and activates caspase-8. Apoptotic bodies are cleared by macrophages, so inflammation is minimal.
 
-### Hypoxia pearl
-Reversible injury: cellular swelling, fatty change. Irreversible: membrane damage, mitochondrial permeability transition, calcium influx, enzyme leak (clinical biomarkers).`,
+Autophagy is lysosomal recycling of organelles and proteins under nutrient stress. It is usually adaptive. Failed autophagy contributes to storage and degenerative phenotypes.
+
+The next apoptosis lesson separates the intrinsic and extrinsic paths in more detail. This lesson is the map: name the death pathway, then name the tissue pattern and the laboratory finding.`,
                     ),
                     vignette(
                       "blk-cell-2a-v",
                       "con-cell-2a",
                       "Vignette: chest pain and troponin",
                       2,
-                      `A 58-year-old with crushing chest pain has elevated troponin I.  
-**Question to self:** which death pathway dominates in a completed myocardial infarct core, and why do biomarkers rise?
-
-**Teaching point:** coagulative necrosis of myocytes releases structural proteins (troponin, CK-MB) into blood — a clinical readout of irreversible membrane injury.`,
+                      `A 58-year-old has crushing chest pain and an elevated troponin I. In the completed infarct core, myocytes die by coagulative necrosis. Membrane rupture releases structural proteins, including troponin, into the blood. That rise marks irreversible membrane injury. Apoptosis does not produce this enzyme leak.`,
                     ),
                   ],
                 },
@@ -1066,26 +1051,22 @@ A pressure–volume loop shows the same facts. End-diastolic volume reflects pre
                       "con-cv-2a",
                       "Coronary anatomy & ACS",
                       1,
-                      `## Territories (typical)
-- **LAD**: anterior wall, septum ± apex (V1–V4).
-- **LCx**: lateral wall (I, aVL, V5–V6).
-- **RCA**: inferior wall (II, III, aVF); often SA/AV nodal branches.
+                      `The coronary lesson already mapped arteries to walls. Use that map on the acute syndrome.
 
-## ACS spectrum
-Atherosclerotic plaque disruption → thrombosis.
-- **Unstable angina**: ischemia without troponin rise.
-- **NSTEMI**: troponin(+), no ST elevation meeting STEMI criteria.
-- **STEMI**: occlusive thrombus with ST elevation (or equivalent) → emergent reperfusion.
+Anterior ST elevation, often in V1–V4, points to the left anterior descending artery. Lateral changes point to the circumflex. Inferior ST elevation in II, III, and aVF points first to the right coronary artery, or to a dominant circumflex. The right coronary artery often supplies the sinus and AV nodes, so inferior infarction can cause bradycardia or AV block.
 
-Demand ischemia (type 2 MI) occurs when supply cannot meet increased demand without acute atherothrombosis as the primary event.`,
+Plaque disruption and thrombosis separate the acute syndromes. Unstable angina is ischemia without a troponin rise. NSTEMI has a troponin rise without ST elevation that meets STEMI criteria. STEMI is occlusion with ST elevation or an equivalent, and reperfusion cannot wait for a later biomarker.
+
+Demand ischemia, or type 2 infarction, occurs when supply cannot meet a rise in oxygen need. A fixed stenosis, anemia, or tachycardia can cause it without acute plaque thrombosis as the primary event.`,
                     ),
                     vignette(
                       "blk-cv-2a-x",
                       "con-cv-2a",
                       "Vignette: inferior STEMI",
                       2,
-                      `62M with diaphoresis; ECG shows ST elevation in II, III, aVF with reciprocal depression in aVL.  
-Localize the wall, anticipate RCA vs LCx, and list immediate goals. **Educational note:** MONA-BASH is historical teaching vocabulary only — contrast with contemporary ABC + dual antiplatelet + anticoagulation + reperfusion thinking (verify current ACLS/society pathways; REFERENCE_REVIEW_REQUIRED).`,
+                      `A 62-year-old man has crushing chest pain and diaphoresis. The ECG shows ST elevation in leads II, III, and aVF, with reciprocal ST depression in aVL.
+
+Name the ventricular wall. Name the artery that usually supplies it, and the artery that can do so when it is dominant. List the immediate goals: recognize occlusion, support the patient, and restore flow. Inferior infarction can also slow the sinus or AV node, so watch the rhythm. Exact drugs and time windows follow current pathways and supervised care.`,
                     ),
                   ],
                 },
@@ -1116,18 +1097,29 @@ Localize the wall, anticipate RCA vs LCx, and list immediate goals. **Educationa
                       "Heart failure frameworks",
                       1,
                       `## Phenotypes
-- **HFrEF** (heart failure with reduced ejection fraction): ejection fraction 40% or less, often eccentric remodeling; ischemic and nonischemic cardiomyopathies.
-- **HFmrEF** (mildly reduced EF): ejection fraction 41% to 49%; management concepts overlap with HFrEF in many frameworks — verify current society guidance before applying regimens.
-- **HFpEF** (preserved EF): ejection fraction 50% or more, with diastolic dysfunction and concentric remodeling; aging, hypertension, obesity, diabetes.
 
-## Neurohormonal model
-RAAS and sympathetic activation are initially compensatory then maladaptive → fibrosis, remodeling, arrhythmias.
+Ejection fraction is the fraction of end-diastolic volume ejected in one beat. It describes the pump. Symptoms and filling pressure are separate facts.
 
-## Foundational HFrEF therapy (conceptual pillars)
-Contemporary teaching centers on disease-modifying classes — ARNI/ACEI/ARB, evidence-based beta-blockers, mineralocorticoid receptor antagonists, and SGLT2 inhibitors — with diuretics for congestion. This is **not** an outdated “ACE inhibitor + beta blocker + diuretic only” frame. Exact regimens, sequencing, and HFpEF-directed options evolve with guidelines; learn *mechanisms* and *why remodeling and congestion control matter for outcomes*.
+Heart failure with reduced ejection fraction is an ejection fraction of 40% or less. The ventricle is often dilated, from ischemic or nonischemic cardiomyopathy. Stroke volume falls because contractility is weak.
+
+Heart failure with mildly reduced ejection fraction is an ejection fraction of 41% to 49%. Teaching frameworks often overlap this band with reduced ejection fraction. Confirm current society guidance before applying a regimen.
+
+Heart failure with preserved ejection fraction is an ejection fraction of 50% or more. The ventricle fills poorly. Aging, hypertension, obesity, and diabetes are common associations. The ejection fraction can look normal while filling pressure and pulmonary congestion are high.
+
+These bands are teaching thresholds. Confirm the current cutoffs before using a band to choose therapy. A later rise from a previously reduced ejection fraction is improved ejection fraction; the earlier phenotype still guides follow-up.
+
+## Why the neurohormonal response becomes harmful
+
+A fall in output activates the sympathetic system and the renin–angiotensin–aldosterone system. At first this supports pressure and volume. Over time the same signals drive fibrosis, ventricular remodeling, sodium retention, and arrhythmia.
+
+## What foundational therapy is for
+
+In reduced ejection fraction, disease-modifying classes interrupt that remodeling: an angiotensin-receptor–neprilysin inhibitor, an ACE inhibitor, or an angiotensin-receptor blocker; an evidence-based beta-blocker; a mineralocorticoid-receptor antagonist; and an SGLT2 inhibitor. Diuretics treat congestion. They do not replace the remodeling drugs. This is not an older frame of an ACE inhibitor, a beta-blocker, and a diuretic alone.
+
+Regimens for preserved ejection fraction, and the sequence of these classes, change with guidelines. Learn why remodeling and congestion control matter. Do not memorize a dose from this lesson.
 
 ### Sources
-- Heart failure guideline-directed medical therapy — \`REFERENCE_REVIEW_REQUIRED\` (attach current AHA/ACC/HFSA or equivalent after faculty review).
+- Heart failure guideline-directed medical therapy — confirm current AHA/ACC/HFSA or equivalent guidance.
 - Educational material — confirm doses, thresholds, and regimens with current guidelines and supervised clinical care.`,
                     ),
                   ],

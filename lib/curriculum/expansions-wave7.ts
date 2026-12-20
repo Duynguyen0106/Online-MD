@@ -1090,15 +1090,19 @@ Half-life guides the dosing interval and the time to steady state, about four to
         "con-cv-8a",
         "Tamponade",
         1,
-        `Fluid (or other material) in the pericardial sac raises **intrapericardial pressure**.  
-As pressure rises, chambers are compressed in **diastole**, ventricular filling falls, stroke volume falls, and cardiac output falls — an **obstructive shock** physiology. Diastolic pressures equalize across chambers when intrapericardial pressure dominates filling pressures.
+        `## Why filling fails
 
-Compensatory tachycardia and vasoconstriction may temporarily support blood pressure before frank hypotension.
+Fluid, blood, or other material in the pericardial sac raises intrapericardial pressure. The pericardium stretches a little when fluid collects slowly, and almost not at all when blood collects quickly. Once intrapericardial pressure exceeds the diastolic pressure inside a chamber, that chamber cannot fill.
 
-Classic teaching signs: hypotension, elevated JVP, muffled heart sounds (Beck triad); pulsus paradoxus may be present.  
+Ventricular filling falls. Stroke volume falls. Cardiac output falls. This is obstructive shock: the muscle may still contract, but the heart cannot accept the venous return. Diastolic pressures in the chambers equalize because intrapericardial pressure, not the chambers' own compliance, sets the filling limit.
 
-Contexts: trauma, post-MI rupture, malignancy, uremia, complications of pericarditis.  
-Management concept: urgent drainage (pericardiocentesis or surgical window) — exact technique/setting is clinical and guideline-sensitive.`,
+## Compensation and bedside signs
+
+Tachycardia and vasoconstriction can hold the blood pressure up for a time. A pressure that is still near normal does not exclude early tamponade.
+
+The classic bedside cluster is hypotension, elevated jugular venous pressure, and muffled heart sounds. Pulsus paradoxus is an exaggerated inspiratory fall in systolic pressure, taught as a drop greater than 10 mm Hg. Inspiration increases right-heart filling inside the fixed sac and reduces left-heart filling, so left ventricular stroke volume falls.
+
+Tamponade follows penetrating trauma, free-wall rupture after infarction, malignancy, uremia, and some cases of pericarditis. The treatment of the obstruction is drainage, by pericardiocentesis or a surgical window. Technique and setting belong to supervised clinical care. Fluid may support filling only while drainage is arranged.`,
       ),
     ],
   );

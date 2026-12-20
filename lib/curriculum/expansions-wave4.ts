@@ -672,15 +672,19 @@ Neoplasia is clonal autonomous growth and may be benign or malignant. Adaptation
               "con-cell-6a",
               "Metastatic cascade (teaching map)",
               1,
-              `Metastasis is a sequence, and most cells fail at one of the steps.
+              `The neoplasia lesson already separated benign from malignant growth and defined grade and stage. Use those words here, then follow one carcinoma cell.
 
-1. Tumor cells loosen adhesion, often with epithelial–mesenchymal programs.  
-2. Proteases breach the basement membrane.  
-3. Cells enter vessels or lymphatics.  
-4. A few survive shear, immunity, and loss of anchorage in the circulation.  
-5. Survivors exit at a distant site and colonize a niche that supports growth.
+Carcinoma in situ remains above an intact basement membrane. Invasion through that membrane is the histologic step to invasive carcinoma. Invasion is what lets the cell reach vessels and lymphatics.
 
-Carcinoma in situ remains above an intact basement membrane. Invasion through that membrane is the histologic step to invasive carcinoma. Grade describes how closely the tumor resembles its tissue of origin. Stage describes anatomic extent. For many carcinomas, stage is the stronger prognosticator, but grade dominates in some tumors, including many CNS tumors and prostate Grade Group.`,
+Metastasis is a sequence, and most cells fail at one step.
+
+1. Tumor cells loosen adhesion, often with epithelial–mesenchymal programs. Integrins that held the cell to the matrix are downregulated, and the cell can move.
+2. Proteases, including matrix metalloproteinases taught with the extracellular matrix, breach the basement membrane and interstitial matrix.
+3. Cells enter vessels or lymphatics. Carcinomas often reach a regional node first. Sarcomas more often travel in blood.
+4. A few cells survive shear, immunity, and loss of anchorage in the circulation. Anoikis resistance, taught with integrins, is why some detached cells do not die.
+5. Survivors exit at a distant site and colonize a niche that supports growth. Arrival is not the same as a growing metastasis. Most circulating cells never form a colony.
+
+Grade still describes differentiation. Stage still describes anatomic extent, including nodes and distant spread. Invasion changes the stage even when the primary tumor is small.`,
             ),
           ],
         },
