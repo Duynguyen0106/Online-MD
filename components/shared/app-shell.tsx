@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getSessionUser } from "@/lib/demo/store";
 import { AppNav, type AppNavLink } from "@/components/shared/app-nav";
 import { RoleSwitcher } from "@/components/shared/role-switcher";
+import { BrandLockup } from "@/components/shared/brand-lockup";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { Button } from "@/components/ui/button";
 import { LEGAL_COPY } from "@/lib/copy/legal";
@@ -65,12 +66,7 @@ export async function AppShell({
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[color-mix(in_oklab,var(--background)_88%,transparent)] backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-6">
-            <Link
-              href="/"
-              className="shrink-0 font-[family-name:var(--font-display)] text-xl tracking-tight text-[var(--brand-strong)]"
-            >
-              Online MD
-            </Link>
+            <BrandLockup size="sm" wordmark="compact" />
             <AppNav links={links} />
           </div>
           <div className="flex shrink-0 items-center gap-2">
