@@ -25,10 +25,7 @@ export default async function CompetencyPage() {
 
   return (
     <AppShell title={STUDENT_COPY.competencyTitle}>
-      <p className="-mt-4 mb-2 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-        {STUDENT_COPY.competencyIntro}
-      </p>
-      <p className="mb-6 max-w-3xl text-xs text-[var(--muted)]">
+      <p className="-mt-4 mb-6 max-w-3xl text-xs text-[var(--muted)]">
         {STUDENT_COPY.competencyDisclaimer}
       </p>
 

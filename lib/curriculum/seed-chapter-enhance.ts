@@ -202,18 +202,7 @@ export function enhanceThinSeedLesson(
 
 **Module:** ${module.title}
 
-## What you’ll learn
-
-By the end of this lesson, you should be able to:
-
-1. Explain the core ideas of **${lesson.title}** without notes.
-2. Connect each major control point to a bedside or laboratory finding.
-3. Distinguish look-alike mechanisms or diagnoses.
-4. Walk through a short clinical vignette before the quiz.
-
-## How to use this lesson
-
-Start with the basics, work through the mechanism, connect it to patients, then review the key points and take the quiz.
+${(points.length ? points : [lesson.title]).map((p, i) => `${i + 1}. ${p}`).join("\n")}
 `,
     },
     {
@@ -226,17 +215,15 @@ Start with the basics, work through the mechanism, connect it to patients, then 
 
 ### Key points
 
-${enrichment || `Rebuild **${lesson.title}** from first principles: definition → regulation → failure mode → clinical bridge.`}
+${enrichment || `${lesson.title} in ${module.title}.`}
 
 ### Teaching notes from this lesson
 
-${prior || `Use the module objectives and quiz stems to reconstruct the pathway for **${lesson.title}**.`}
-
-### Control-point checklist
+${prior || lesson.title}
 
 ${(points.length ? points : [lesson.title]).map((p, i) => `### ${i + 1}. ${p}
 
-**${p}.** Place this node in the pathway for **${lesson.title}**, state what increases/decreases its activity, and name the phenotype when it fails. Tie the finding back to **${module.title}** so the mechanism predicts disease rather than remaining abstract.
+**${p}.** Control point in **${lesson.title}** (${module.title}).
 `).join("\n")}
 `,
     },
@@ -247,8 +234,6 @@ ${(points.length ? points : [lesson.title]).map((p, i) => `### ${i + 1}. ${p}
       title: "3. Why it matters clinically",
       sequence: 3,
       bodyMd: `## Why it matters clinically — ${lesson.title}
-
-Translate each control point into something you can observe in a patient: a symptom, exam finding, lab pattern, imaging clue, or drug effect.
 
 ### Clinical threads
 
@@ -274,14 +259,13 @@ ${(points.length ? points : [lesson.title]).map((p, i) => `| ${i + 1} | ${p} | P
 
 ### Summary
 
-**${lesson.title}** (module: ${module.title}) comes together when you can teach a continuous story through: ${(points.length ? points : [lesson.title]).join("; ")}.
+**${lesson.title}** (module: ${module.title}): ${(points.length ? points : [lesson.title]).join("; ")}.
 
 ### Common mistakes
 
-1. Reading summaries without understanding regulation and phenotype  
-2. Memorizing isolated facts without pathway links  
-3. Missing the look-alike diagnosis  
-4. Skipping a quick teach-back before the quiz  
+1. Stopping at isolated facts without regulation or phenotype  
+2. Missing the look-alike diagnosis  
+3. Stating a mechanism without a clinical consequence  
 
 ### Self-check
 
@@ -289,7 +273,7 @@ ${(points.length ? points : [lesson.title]).map((p, i) => `- [ ] ${i + 1}. I can
 - [ ] I can state one clinical consequence and one common misconception.
 
 ${seeAlsoMarkdown(SEED_SEE_ALSO[lesson.id] ?? [])}
-Then check your understanding with the quiz (≥80%), and review the flashcards later.
+Pass threshold ≥80%.
 ${SOURCES_FOOTER}
 `,
     },

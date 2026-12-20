@@ -220,14 +220,9 @@ export default async function DashboardPage() {
 
       {/* Below the fold */}
       <section className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <h2 className="font-[family-name:var(--font-display)] text-lg">
+        <h2 className="mb-4 font-[family-name:var(--font-display)] text-lg">
           {STUDENT_COPY.presentationsTitle}
         </h2>
-        <p className="mb-4 mt-2 text-sm leading-6 text-[var(--muted)]">
-          Jump into clerkship reasoning by clinical presentation — chest pain,
-          shock, AKI, and more — using lessons and cases already in the
-          curriculum.
-        </p>
         <Button asChild variant="secondary" size="sm" className="min-h-11">
           <Link href="/presentations">Browse presentations</Link>
         </Button>
@@ -253,7 +248,7 @@ export default async function DashboardPage() {
         </div>
         {gaps.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">
-            Complete a few lessons to see recently opened modules here.
+            No recently opened modules yet.
           </p>
         ) : (
           <ul className="space-y-3 text-sm">

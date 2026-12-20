@@ -72,10 +72,8 @@ export default async function MedicalReviewPage() {
   return (
     <AppShell title="Medical content review">
       <p className="mb-2 max-w-3xl text-sm text-[var(--muted)]">
-        Faculty/admin only. Queue for lessons needing medical review,
-        guideline-sensitive topics, missing verified references, and recently
-        changed content. Approving here records reviewer metadata — it does not
-        invent citations or change student scoring.
+        Approving a lesson records reviewer metadata. It does not invent
+        citations or change student scoring.
       </p>
       <p className="mb-6 text-sm">
         <Link className="text-[var(--brand-strong)] underline" href="/faculty">

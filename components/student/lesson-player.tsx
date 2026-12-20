@@ -174,11 +174,6 @@ export function LessonPlayer({
         <h2 className="mb-2 break-words font-[family-name:var(--font-display)] text-2xl">
           {active?.title}
         </h2>
-        {isVideo ? (
-          <p className="mb-4 text-sm text-[var(--muted)]">
-            A short external video that reviews the key concept for this lesson.
-          </p>
-        ) : null}
         {active?.mediaUrl ? (
           <figure className="mb-4 overflow-hidden rounded-lg border border-[var(--border)] bg-black/5">
             <div className="aspect-video w-full">

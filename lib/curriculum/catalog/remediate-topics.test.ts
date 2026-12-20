@@ -8,6 +8,7 @@ import {
 } from "@/lib/curriculum/catalog/remediate-topics";
 import {
   buildChapterCore,
+  buildChapterFraming,
   buildChapterSynthesis,
 } from "@/lib/curriculum/catalog/chapter-writer";
 import { figuresForTopic } from "@/lib/curriculum/catalog/chapter-figures";
@@ -55,9 +56,13 @@ describe("cell-mol catalog remediation", () => {
     const apoptosis = remediated.find((t) => t.key === "y1-cell-apoptosis");
     assert.ok(apoptosis);
     const core = buildChapterCore(apoptosis);
+    const framing = buildChapterFraming(apoptosis);
     const apoAt = core.indexOf("Apoptosis");
     const etcAt = core.indexOf("ETC / OXPHOS");
     assert.ok(apoAt >= 0);
+    assert.doesNotMatch(framing, /How the chapter is organized/);
+    assert.doesNotMatch(framing, /Chapter overview/);
+    assert.doesNotMatch(core, /A regulated process in/);
     // Overlap filter should drop unrelated ETC dumps from apoptosis related bank.
     assert.equal(etcAt, -1);
   });

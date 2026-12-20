@@ -13,10 +13,6 @@ export default async function FacultyQuestionsPage() {
 
   return (
     <AppShell title="Faculty question bank">
-      <p className="mb-6 text-sm text-[var(--muted)]">
-        Add formative items to lessons. Mark the correct choice with the radio. Zod-validated;
-        appears on the student quiz immediately.
-      </p>
       <QuestionEditor
         questions={questions}
         lessons={lessons.map((l) => ({ id: l.id, title: l.title }))}

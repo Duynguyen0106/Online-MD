@@ -48,8 +48,7 @@ export function QuizRunner({
           Quiz not ready yet
         </h2>
         <p className="mb-4 text-sm text-[var(--muted)]">
-          This lesson does not have quiz questions yet. Continue with the
-          reading, then check back after the next content update.
+          This lesson does not have quiz questions yet.
         </p>
         <Button asChild variant="secondary" className="min-h-11">
           <Link href={`/lessons/${lessonId}`}>Back to lesson</Link>

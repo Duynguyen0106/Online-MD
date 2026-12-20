@@ -28,7 +28,7 @@ Role constraints:
 function offlineTutor(message: string, context: string): TutorOutput {
   const excerpt = context.slice(0, 1200);
   return tutorOutputSchema.parse({
-    reply: `**Study help (offline)**\n\nYou asked: “${message.trim()}”\n\nWork through it this way:\n1. Name the core mechanism\n2. Link the mechanism to bedside findings\n3. Build a short differential\n4. Separate what is urgent now from what can wait\n5. Return to the related lesson before practicing questions\n\nLesson context:\n${excerpt}\n\nThis is an offline study aid. Verify important decisions with your faculty and primary sources.`,
+    reply: `**Study help (offline)**\n\nYou asked: “${message.trim()}”\n\nLesson context:\n${excerpt}\n\nVerify important decisions with faculty and primary sources.`,
     relatedObjectiveIds: [],
     keyTeachingPoints: [
       "Mechanism before memorization",
@@ -72,7 +72,7 @@ function offlineCaseFeedback(responses: Record<string, string>): CaseFeedback {
     safetyFlags: [],
     disclaimers: [
       "Educational feedback only",
-      "Offline fallback — enable AI for full expert rubric",
+      "Offline feedback",
     ],
   });
 }
@@ -121,7 +121,7 @@ export async function generateTutorReply(opts: {
     );
     return tutorOutputSchema.parse(JSON.parse(content));
   } catch {
-    return offlineTutor(opts.message, enriched);
+    return offlineTutor(opts.message, opts.curriculumContext);
   }
 }
 

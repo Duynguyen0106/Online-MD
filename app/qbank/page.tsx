@@ -26,9 +26,6 @@ export default async function QbankPage() {
 
   return (
     <AppShell title={STUDENT_COPY.questionBank}>
-      <p className="mb-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-        {STUDENT_COPY.learnFirstPracticeSecond} {STUDENT_COPY.qbankIntro}
-      </p>
       <QbankPanel
         modules={modules.map((m) => ({ id: m.id, title: m.title }))}
         moduleGates={moduleGates}

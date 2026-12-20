@@ -40,8 +40,7 @@ export default async function ModuleExamPage({
       />
       <p className="mb-2 text-sm text-[var(--muted)]">{mod.title}</p>
       <p className="mb-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-        You’ve reached the end of this module. Use the assessment to check whether you’re ready to
-        move on. Pass threshold: {Math.round(mod.exam.passThreshold * 100)}%.
+        Pass threshold: {Math.round(mod.exam.passThreshold * 100)}%.
       </p>
       <ExamRunner
         moduleId={moduleId}

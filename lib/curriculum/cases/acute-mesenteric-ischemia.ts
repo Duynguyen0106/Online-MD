@@ -17,9 +17,7 @@ export const acuteMesentericIschemiaCase: ClinicalCase = {
   format: "progressive",
   presentationMd: `## Emergency triage — opening frame
 
-You are the admitting intern. EMS brings a **72-year-old** from home for sudden abdominal pain. Before the full history arrives, you get the **chief complaint** and **triage vitals** only.
-
-Work this case in four locked steps. Do not skip ahead—each answer unlocks the next disclosure.`,
+You are the admitting intern. EMS brings a **72-year-old** from home for sudden abdominal pain. Before the full history arrives, you get the **chief complaint** and **triage vitals** only.`,
   stages: [
     {
       id: "ami-step-1",

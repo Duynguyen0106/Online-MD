@@ -6,18 +6,13 @@ export default function CasesIndexPage() {
   const cases = getClinicalCases();
   return (
     <AppShell title="Clinical cases">
-      <p className="mb-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
-        Think through the presentation before revealing the answer. Use these after the related
-        lessons when you can. Progressive cases unlock history, exam, and imaging step by step.
-      </p>
       {cases.length === 0 ? (
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <h2 className="mb-2 font-[family-name:var(--font-display)] text-xl">
             No clinical cases yet
           </h2>
           <p className="text-sm text-[var(--muted)]">
-            Cases appear as modules publish clinical practice material. Continue with
-            lessons from your dashboard in the meantime.
+            No cases are published yet.
           </p>
         </div>
       ) : (

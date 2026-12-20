@@ -93,9 +93,6 @@ export function ModuleCatalogBrowser({ cards }: { cards: ModuleCatalogCard[] }) 
               <option value="1-2">Years 1–2</option>
               <option value="3-4">Years 3–4</option>
             </select>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              Mapped from curriculum phase (foundations vs clerkship).
-            </p>
           </div>
           <div className="min-w-0">
             <Label htmlFor={topicId}>Topic</Label>
