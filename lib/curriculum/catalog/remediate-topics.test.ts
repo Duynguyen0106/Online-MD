@@ -175,6 +175,11 @@ describe("cell-mol catalog remediation", () => {
     const dnaObjectives = getObjectivesForLesson("les-cat-y1-cell-dna-rep");
     assert.ok(dnaObjectives.length >= 1);
     assert.match(dnaObjectives[0].statement, /fork stalls|fork stalls or the new strand/);
+    const suppressorObjectives = getObjectivesForLesson("les-cat-y1-cell-tsg2");
+    assert.match(
+      suppressorObjectives.map((objective) => objective.statement).join("\n"),
+      /PTEN loss removes that brake/,
+    );
     const signalingObjectives = getObjectivesForLesson("les-cat-y1-cell-signaling");
     assert.match(
       signalingObjectives.map((objective) => objective.statement).join("\n"),

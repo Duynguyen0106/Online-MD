@@ -49,7 +49,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
   "y2-cv-cardiac-cycle": {
     points: {
       "Isovolumetric contraction/relaxation":
-        "Isovolumetric contraction begins when the mitral valve closes and ends when the aortic valve opens. Volume is constant while pressure rises. Isovolumetric relaxation begins when the aortic valve closes and ends when the mitral valve opens. Volume is constant while pressure falls.",
+        "Isovolumetric contraction begins when the mitral valve closes and ends when the aortic valve opens. Volume is constant while pressure rises. Isovolumetric relaxation begins when the aortic valve closes and ends when the mitral valve opens. Volume is constant while pressure falls. While all four valves are closed, there is no ejection and no filling.",
       "Valve opening rules":
         "A valve opens when pressure upstream exceeds pressure downstream. The aortic valve opens when left-ventricular pressure exceeds aortic pressure. The mitral valve opens when left-atrial pressure exceeds left-ventricular pressure.",
       "JVP waveforms":
@@ -93,7 +93,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "Phase 0–4 ventricular AP":
         "The previous lesson mapped ventricular phases 0 through 4 to sodium, calcium, and potassium currents, and linked phase 0 to the QRS and phase 3 to the T wave. Use that map here. Phase 0 sodium entry sets conduction speed, so slow or asynchronous ventricular depolarization widens the QRS. This chapter adds what the phase table alone does not explain: pacemaker currents, refractory periods, cell-to-cell coupling, and the drug classes that act on those currents.",
       "Pacemaker If funny current":
-        "Sinoatrial and atrioventricular nodal cells lack a robust fast sodium upstroke. Their phase 0 is calcium-dependent. Pacemaker phase 4 slowly depolarizes, driven in part by the funny current If, until the calcium threshold is reached.",
+        "Sinoatrial and atrioventricular nodal cells lack a robust fast sodium upstroke. Nodal phase 0 is calcium-dependent, which is why nondihydropyridine calcium-channel blockers slow AV nodal conduction. Pacemaker phase 4 slowly depolarizes, driven in part by the funny current If, until the calcium threshold is reached.",
       "Refractory periods":
         "During the absolute refractory period a second action potential cannot be triggered. During the relative refractory period a stronger stimulus can trigger one. A premature beat that lands on the T wave can start a ventricular arrhythmia because recovery is incomplete.",
       "Gap junctions":
@@ -265,7 +265,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "Vasculitis histology":
         "Vasculitis is inflammation of the vessel wall. The histologic pattern and vessel size narrow the diagnosis: fibrinoid necrosis in small vessels, granulomas in some medium and large vessels, and giant cells in temporal arteritis. The name of the syndrome follows the vessel and the clinical pattern.",
       Aneurysms:
-        "A true aneurysm is a dilation of all three wall layers. An abdominal aortic aneurysm is usually atherosclerotic and grows in the infrarenal aorta. Rupture risk rises with diameter. A false aneurysm is a contained rupture walled off by surrounding tissue.",
+        "A true aneurysm is a dilation of all three wall layers. An abdominal aortic aneurysm is usually atherosclerotic and grows in the infrarenal aorta. Rupture risk rises with diameter, and symptoms raise the same concern. A false aneurysm is a contained rupture walled off by surrounding tissue.",
       Dissection:
         "Dissection starts with an intimal tear and blood entering the media, creating a false lumen. It can occlude branch arteries, cause aortic regurgitation, or rupture into the pericardium. Cystic medial degeneration weakens the media and predisposes to dissection.",
     },
@@ -849,7 +849,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "ASD/VSD/PDA shunts":
         "Atrial septal defect, ventricular septal defect, and patent ductus arteriosus usually shunt left to right because systemic pressure exceeds pulmonary pressure. The extra pulmonary flow volume-loads the right heart or the left heart, depending on the lesion. A large shunt can cause heart failure in infancy.",
       Eisenmenger:
-        "A long-standing left-to-right shunt can raise pulmonary vascular resistance. When pulmonary resistance exceeds systemic resistance, the shunt reverses and becomes right to left. Cyanosis and clubbing follow. This is Eisenmenger physiology.",
+        "A long-standing left-to-right shunt can raise pulmonary vascular resistance. When pulmonary resistance exceeds systemic resistance, the shunt reverses and becomes right to left. Cyanosis appearing years after a known shunt suggests that reversal. This is Eisenmenger physiology.",
       Coarctation:
         "Coarctation is a narrowing of the aorta, usually just after the ductal insertion. Blood pressure is higher in the arms than in the legs, and femoral pulses are weak or delayed. Rib notching can appear from collateral flow.",
       "Tetralogy components":
@@ -1059,7 +1059,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
       "Arterial stiffness":
         "Aging arteries lose elastic recoil. Systolic pressure rises and diastolic pressure often falls, so pulse pressure widens. The left ventricle ejects into a stiffer aorta.",
       "Diastolic dysfunction":
-        "The older ventricle relaxes more slowly and is less compliant. Filling pressure rises, especially with tachycardia that shortens diastole. HFpEF becomes more common with age.",
+        "The older ventricle relaxes more slowly and is less compliant. Filling pressure rises, especially with tachycardia that shortens diastole. Pulmonary congestion with a preserved ejection fraction fits this diastolic failure. HFpEF becomes more common with age.",
       "Sick sinus":
         "Sinus-node fibrosis makes bradycardia and pauses more common. Tachycardia-bradycardia syndrome combines atrial tachyarrhythmia with slow sinus recovery. Symptoms are fatigue, pauses, or syncope.",
       "Aortic sclerosis":

@@ -107,7 +107,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
       "Signal recognition particle":
         "The signal recognition particle binds a hydrophobic signal sequence as it emerges from the ribosome and docks the complex at the rough endoplasmic reticulum. Without that docking, secretory and membrane proteins are not delivered to the secretory path.",
       "ER vs cytosolic destinies":
-        "Cytosolic proteins are finished on free ribosomes. Secreted proteins, membrane proteins, and lysosomal enzymes enter the endoplasmic reticulum co-translationally and then move through the Golgi.",
+        "Cytosolic proteins are finished on free ribosomes. Secreted proteins, membrane proteins, and lysosomal enzymes enter the endoplasmic reticulum co-translationally and then move through the Golgi. The destination is decided by the signal sequence and by which ribosome translates the protein.",
       "Antibiotics targeting bacterial ribosomes conceptually":
         "Bacterial ribosomes differ enough from cytosolic human ribosomes that several antibiotics can block bacterial initiation, elongation, or peptide-bond formation. The same principle explains selective toxicity and why mitochondrial ribosomes can be an off-target.",
     },
@@ -143,7 +143,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
   "y1-cell-collagen": {
     points: {
       "Gly-X-Y repeats":
-        "Collagen chains repeat Gly-X-Y. Glycine is small enough to sit inside the triple helix. Every third residue must be glycine for the helix to pack.",
+        "Collagen chains repeat Gly-X-Y. Glycine is small enough to sit inside the triple helix. Every third residue must be glycine for the helix to pack. A break in that Gly-X-Y repeat prevents a stable triple helix.",
       "Hydroxylation needs vitamin C":
         "Prolyl and lysyl hydroxylases need vitamin C. Hydroxyproline stabilizes the triple helix. In scurvy, under-hydroxylated collagen is weak, so vessels and wounds fail.",
       "Crosslinking lysyl oxidase":
@@ -227,7 +227,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
   "y1-cell-apoptosis": {
     points: {
       "Intrinsic Bcl-2/cytochrome c/Apaf-1":
-        "The intrinsic pathway starts inside the cell. Bax and Bak open the mitochondrial outer membrane, cytochrome c enters the cytosol, and cytochrome c with Apaf-1 activates caspase-9. Bcl-2 opposes that release.",
+        "The intrinsic pathway starts inside the cell. Bax and Bak open the mitochondrial outer membrane, cytochrome c enters the cytosol, and cytochrome c with Apaf-1 activates caspase-9. Bcl-2 opposes that release. Failure to release cytochrome c lets a damaged cell survive.",
       "Extrinsic Fas/TRAIL":
         "The extrinsic pathway starts at death receptors such as Fas. Ligand binding recruits adaptor proteins and activates caspase-8, which then activates effector caspases.",
       "Caspase cascades":
@@ -273,7 +273,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
       "Rb/E2F axis":
         "Hypophosphorylated Rb binds E2F and blocks S-phase genes. CDK phosphorylation releases E2F, and the cell enters S. Loss of Rb removes this brake.",
       "p53/p21 DNA damage halt":
-        "DNA damage stabilizes p53. p53 induces p21, which inhibits cyclin–CDK complexes and holds the cycle, often at G1/S, so repair can occur or apoptosis can follow.",
+        "DNA damage stabilizes p53. p53 induces p21, which inhibits cyclin–CDK complexes and holds the cycle, often at G1/S, so repair can occur or apoptosis can follow. A cell that cannot halt after DNA damage accumulates mutations.",
       "G2/M checkpoint":
         "The G2/M checkpoint stops a cell from entering mitosis with unreplicated or broken DNA. If the damage is repaired, the cell proceeds. If not, it arrests or dies.",
       "Oncogene/tumor suppressor classification":
@@ -353,7 +353,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
   "y1-cell-signaling": {
     points: {
       "GPCR→G protein→second messengers":
-        "A ligand-bound GPCR activates a G protein. The G protein then changes an effector enzyme or channel. The receptor does not itself act as the second messenger.",
+        "A ligand-bound GPCR activates a G protein. The G protein then changes an effector enzyme or channel. The receptor does not itself act as the second messenger. A GPCR drug therefore changes the G protein and the second messenger, not DNA directly.",
       "RTK dimerization/autophosphorylation":
         "Ligand binding brings receptor tyrosine kinases together. They phosphorylate each other, and those phosphotyrosines recruit adaptors for RAS–MAPK and PI3K–AKT signaling. A mutation that keeps the receptor active without ligand produces constitutive growth signaling.",
       "cAMP/PKA, IP3/DAG/Ca":
@@ -605,11 +605,11 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
   "y2-path-inflammation-path": {
     points: {
       "Cardinal signs":
-        "Rubor and calor follow arteriolar dilation. Tumor follows increased vascular permeability. Dolor follows mediators such as bradykinin and prostaglandins. Loss of function follows pain and swelling.",
+        "Rubor and calor follow arteriolar dilation. Tumor follows increased vascular permeability. Dolor follows mediators such as bradykinin and prostaglandins. Loss of function follows pain and swelling. The cardinal signs therefore map to dilation, leak, and mediator-driven pain.",
       "Cells over time":
         "Neutrophils dominate the first hours of acute inflammation. Macrophages arrive later, clear debris, and coordinate repair or chronic inflammation. Lymphocytes and plasma cells mark chronic inflammation.",
       Granulomas:
-        "A granuloma is a collection of activated macrophages, often with lymphocytes and giant cells. It forms when a stimulus is hard to digest, as in tuberculosis or some foreign bodies. Caseous necrosis is the classic center of a tuberculous granuloma.",
+        "A granuloma is a collection of activated macrophages, often with lymphocytes and giant cells. It forms when a stimulus is hard to digest, as in tuberculosis or some foreign bodies. Granulomatous inflammation therefore points to a persistent, poorly digested stimulus. Caseous necrosis is the classic center of a tuberculous granuloma.",
       Ulcer:
         "An ulcer is a local defect where surface epithelium has been lost. Acute ulcers have a neutrophilic base. Chronic ulcers add granulation tissue, fibrosis, and ongoing inflammation.",
       "Fistula/sinus":
@@ -733,7 +733,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
       Hemostasis:
         "Repair starts with hemostasis. Platelets and fibrin form a provisional plug. That plug stops bleeding and supplies the first matrix for incoming cells.",
       Inflammation:
-        "Neutrophils then macrophages enter the wound. They clear microbes and debris. Macrophages also release growth factors that call in fibroblasts and vessels.",
+        "Neutrophils then macrophages enter the wound. They clear microbes and debris. Macrophages also release growth factors that call in fibroblasts and vessels. Infection or persistent debris prolongs inflammation and delays repair.",
       Granulation:
         "Granulation tissue is the proliferative phase: new capillaries, fibroblasts, and loose matrix. It fills the defect and looks pink and granular because of the vessels.",
       Remodeling:
@@ -1157,7 +1157,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
       "APC WNT":
         "APC helps degrade beta-catenin. Loss of APC leaves Wnt signaling on, and beta-catenin drives proliferation. Familial adenomatous polyposis is the germline APC syndrome.",
       "PTEN PI3K":
-        "PTEN removes the lipid signal that activates PI3K–AKT survival signaling. Loss of PTEN leaves that pathway on.",
+        "PTEN removes the lipid signal that activates PI3K–AKT survival signaling. PTEN loss removes that brake, so PI3K–AKT signaling stays on.",
       "VHL HIF":
         "VHL targets hypoxia-inducible factor for degradation when oxygen is present. Loss of VHL stabilizes HIF and drives a hypoxia program, including VEGF, even in normal oxygen.",
     },

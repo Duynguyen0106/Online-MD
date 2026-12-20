@@ -40,7 +40,7 @@ function mechanismForFinding(mechanism: string, finding: string): string {
   let best = sentences[sentences.length - 1] ?? mechanism.trim();
   let bestScore = -1;
   sentences.forEach((sentence, index) => {
-    if (/^(that|they|this|these|it|their|those)\b/i.test(sentence)) return;
+    if (/^(that|they|this|these|those)\b/i.test(sentence) && contentWords(sentence).size < 4) return;
     const words = contentWords(sentence);
     let score = 0;
     for (const word of words) {
