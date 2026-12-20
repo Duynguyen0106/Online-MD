@@ -174,7 +174,12 @@ describe("cell-mol catalog remediation", () => {
     assert.doesNotMatch(dnaBody, /Why not the others: they contradict the pathway/);
     const dnaObjectives = getObjectivesForLesson("les-cat-y1-cell-dna-rep");
     assert.ok(dnaObjectives.length >= 1);
-    assert.match(dnaObjectives[0].statement, /fork stalls/);
+    assert.match(dnaObjectives[0].statement, /fork stalls|fork stalls or the new strand/);
+    const signalingObjectives = getObjectivesForLesson("les-cat-y1-cell-signaling");
+    assert.match(
+      signalingObjectives.map((objective) => objective.statement).join("\n"),
+      /constitutive growth signaling/,
+    );
     assert.match(dnaObjectives[0].statement, /Predict this finding/);
     assert.doesNotMatch(dnaObjectives[0].statement, /^Explain Helicase/);
     assert.doesNotMatch(

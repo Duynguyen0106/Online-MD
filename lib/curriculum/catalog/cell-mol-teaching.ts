@@ -61,7 +61,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
       "Promoters/enhancers":
         "A promoter positions RNA polymerase at the start of a gene. Enhancers raise transcription from a distance by looping to the promoter. Loss or misuse of either element changes how much RNA is made without changing the coding sequence.",
       "RNA pol II CTD":
-        "The C-terminal domain of RNA polymerase II is phosphorylated as the enzyme moves from initiation to elongation. That phosphorylation coordinates capping, splicing, and polyadenylation with transcription.",
+        "The C-terminal domain of RNA polymerase II is phosphorylated as the enzyme moves from initiation to elongation. That phosphorylation coordinates capping, splicing, and polyadenylation with transcription. If that coupling fails, the transcript is processed poorly and cannot be translated faithfully.",
       "Splicing snRNPs":
         "Spliceosomal snRNPs recognize splice sites and remove introns. A splice-site mutation can skip an exon or retain an intron, so the protein is shortened or frameshifted even though the exons themselves look intact.",
       Polyadenylation:
@@ -355,7 +355,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
       "GPCR→G protein→second messengers":
         "A ligand-bound GPCR activates a G protein. The G protein then changes an effector enzyme or channel. The receptor does not itself act as the second messenger.",
       "RTK dimerization/autophosphorylation":
-        "Ligand binding brings receptor tyrosine kinases together. They phosphorylate each other, and those phosphotyrosines recruit adaptors for RAS–MAPK and PI3K–AKT signaling.",
+        "Ligand binding brings receptor tyrosine kinases together. They phosphorylate each other, and those phosphotyrosines recruit adaptors for RAS–MAPK and PI3K–AKT signaling. A mutation that keeps the receptor active without ligand produces constitutive growth signaling.",
       "cAMP/PKA, IP3/DAG/Ca":
         "Gs raises cAMP and activates protein kinase A. Gq activates phospholipase C, which makes IP3 and DAG. IP3 releases calcium; DAG activates protein kinase C.",
       "Nuclear receptors as transcription factors":
@@ -815,7 +815,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
   "y1-cell-aging": {
     points: {
       Telomeres:
-        "Telomeres shorten with replication in most somatic cells. Critically short telomeres trigger a DNA-damage response and replicative senescence. Germ cells and many stem cells maintain telomeres with telomerase.",
+        "Telomeres shorten with replication in most somatic cells. Critically short telomeres trigger a DNA-damage response and replicative senescence. Telomere shortening therefore limits the replicative lifespan of many somatic cells. Germ cells and many stem cells maintain telomeres with telomerase.",
       "Senescence SASP":
         "Senescent cells stop dividing and remain metabolically active. Many secrete inflammatory mediators, the senescence-associated secretory phenotype, which can alter nearby tissue.",
       "Proteostasis loss":

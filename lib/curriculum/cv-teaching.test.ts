@@ -56,8 +56,16 @@ describe("cardiovascular teaching sequence", () => {
         cv.lessons.findIndex((lesson) => lesson.id === "les-cv-2"),
     );
     assert.ok(
+      cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-coronary") <
+        cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-ecg-intervals"),
+    );
+    assert.ok(
       cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-ecg-intervals") <
         cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-arrhythmia-mech"),
+    );
+    assert.ok(
+      cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-htn-path") <
+        cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-hf-mechanisms"),
     );
     assert.ok(
       cv.lessons.findIndex((lesson) => lesson.id === "les-cv-5") <

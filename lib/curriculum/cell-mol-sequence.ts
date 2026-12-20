@@ -58,10 +58,10 @@ export const CELL_MOL_EXAM_QUESTION_IDS = [
   "qq-cell-inflam",
   "qq-cat-y1-cell-apoptosis",
   "qq-cat-y1-cell-wound",
-  "qq-cat-y1-cell-oncogenes",
-  "qq-cell-6",
   "qq-cat-y2-path-hemodynamic",
   "qq-cat-y2-path-thrombosis-path",
+  "qq-cat-y1-cell-oncogenes",
+  "qq-cell-6",
 ] as const;
 
 const PHARM_MODULE_ID = "mod-pharm";

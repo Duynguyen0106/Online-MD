@@ -23,23 +23,34 @@ function sentencesOf(text: string): string[] {
     .filter(Boolean);
 }
 
+function contentWords(text: string): Set<string> {
+  const words = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return new Set(
+    words
+      .filter((word) => word.length > 3)
+      .map((word) => (word.endsWith("s") && word.length > 4 ? word.slice(0, -1) : word)),
+  );
+}
+
 /** Prefer the mechanism sentence that actually explains the clinical finding. */
 function mechanismForFinding(mechanism: string, finding: string): string {
   const sentences = sentencesOf(mechanism);
   if (sentences.length === 0) return mechanism.trim();
-  const findingWords = new Set(
-    (finding.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((word) => word.length > 3),
-  );
+  const findingWords = contentWords(finding);
   let best = sentences[sentences.length - 1] ?? mechanism.trim();
   let bestScore = -1;
-  for (const sentence of sentences) {
-    const words = sentence.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-    const score = words.filter((word) => word.length > 3 && findingWords.has(word)).length;
-    if (score > bestScore) {
+  sentences.forEach((sentence, index) => {
+    if (/^(that|they|this|these|it|their|those)\b/i.test(sentence)) return;
+    const words = contentWords(sentence);
+    let score = 0;
+    for (const word of words) {
+      if (findingWords.has(word)) score += 1;
+    }
+    if (score > bestScore || (score === bestScore && index > 0)) {
       best = sentence;
       bestScore = score;
     }
-  }
+  });
   return best;
 }
 
