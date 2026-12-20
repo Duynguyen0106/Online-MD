@@ -889,16 +889,13 @@ Annotate where NMD, chaperones, and proteasomes intervene.`,
                       "con-cell-1b",
                       "Signal transduction essentials",
                       1,
-                      `## Receptor classes for clinical pharmacology
-1. **GPCR** → Gα (Gs/Gi/Gq) → adenylate cyclase / PLC → cAMP or IP3/DAG.
-2. **Receptor tyrosine kinase** → autophosphorylation → Ras–MAPK, PI3K–AKT.
-3. **Nuclear receptors** → ligand-dependent transcription (steroids, thyroid hormone).
+                      `## Apply the signaling lesson to a mutant protein
 
-### Amplification
-One occupied receptor can activate many G proteins; each effector enzyme generates many second messengers. Termination uses GTP hydrolysis, phosphodiesterases, phosphatases, and receptor desensitization (e.g., β-arrestin).
+The preceding signaling lesson named the three receptor classes and the steps that amplify and terminate a signal. This lesson asks what a mutation does to that machinery.
 
-### Pharmacology hook
-Beta-blockers block β-adrenergic GPCRs. Tyrosine kinase inhibitors block RTK signaling nodes. ACE inhibitors, taught later with cardiovascular pharmacology, reduce angiotensin II production.`,
+A change in a receptor, a G protein, or a downstream kinase can leave the pathway silent or constitutively active. Amplification still matters: one ligand-bound GPCR can activate many G proteins, and each effector can generate many second messengers. A mutation that blocks termination, or that locks a kinase on, produces a large response from a small molecular change.
+
+Beta-blockers act on β-adrenergic GPCRs. Tyrosine-kinase inhibitors act on RTK signaling nodes. Those drugs make sense only after the receptor class is known. The clinical question in this lesson remains: which step from gene to protein failed, and is the failed protein a receptor, an enzyme, a channel, or a structural molecule?`,
                     ),
                   ],
                 },
@@ -1035,13 +1032,11 @@ Atrial depolarization → P wave; ventricular depolarization → QRS; ventricula
                       "con-cv-1b",
                       "Pump mechanics",
                       1,
-                      `**Preload** ≈ end-diastolic fiber length (related to EDV/venous return).  
-**Afterload** ≈ wall stress during ejection (related to aortic pressure and ventricular geometry).  
-**Contractility** is load-independent inotropic state (sympathetic tone, inotropes).
+                      `Preload and afterload were defined in the hemodynamics lesson. Use those definitions here.
 
-Frank–Starling: ↑ venous return → ↑ SV (within limits). In decompensated HFrEF, the curve flattens; volume overload worsens congestion without proportional SV gain.
+Raising venous return increases end-diastolic stretch and, within physiologic limits, raises stroke volume. This is the Frank–Starling relation. Raising aortic pressure raises the wall stress the ventricle must overcome to eject, so stroke volume falls unless contractility rises. Contractility is the inotropic state, set by sympathetic tone and by drugs that change calcium handling.
 
-Pressure–volume loops integrate these concepts for valvular disease and cardiomyopathy.`,
+A pressure–volume loop shows the same facts. End-diastolic volume reflects preload. The loop width is stroke volume. Afterload and contractility determine how completely the ventricle empties. In decompensated heart failure with reduced ejection fraction, the Starling curve is flat: extra volume raises filling pressure and congestion more than it raises stroke volume. Later valve and cardiomyopathy lessons use this loop rather than a new definition of preload.`,
                     ),
                   ],
                 },

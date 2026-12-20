@@ -1042,10 +1042,17 @@ Slow progression: BP control, RAAS blockade when indicated, SGLT2i in modern dia
               "con-cv-7a",
               "Atherogenesis teaching arc",
               1,
-              `Endothelial injury (lipids, smoking, HTN, diabetes) → monocyte entry → foam cells → fatty streak → fibrous plaque.  
-Vulnerable plaque: thin cap, lipid-rich core → rupture/erosion → platelet activation + fibrin → ACS.
+              `## From endothelial injury to a fibrous plaque
 
-Prevention targets risk factors; acute care targets thrombosis and ischemia (see ACS lessons).`,
+Atherogenesis starts at the endothelium. Lipids, smoking, hypertension, and diabetes injure the arterial lining. Monocytes enter the intima, become macrophages, and take up lipid. Those lipid-laden macrophages are foam cells. Collections of foam cells form a fatty streak. Smooth-muscle cells and matrix then wall off a lipid core and produce a fibrous plaque.
+
+A stable plaque can narrow the lumen and cause demand angina when oxygen need rises. Narrowing alone is not the usual start of an acute coronary syndrome.
+
+## Vulnerable plaque and thrombosis
+
+The plaque that ruptures or erodes usually has a thin fibrous cap and a lipid-rich core. Disruption exposes thrombogenic material. Platelets adhere and activate. Fibrin stabilizes the platelet plug. The resulting thrombus can occlude the artery and produce unstable angina, NSTEMI, or STEMI.
+
+Prevention acts on the endothelial injury and the lipids. Acute care acts on the thrombus and the ischemic muscle. A patient can have only moderate angiographic stenosis and still present with sudden occlusion, because the event is plaque disruption plus thrombosis.`,
             ),
           ],
         },

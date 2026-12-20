@@ -5,6 +5,7 @@ import {
   seeAlsoMarkdown,
 } from "@/lib/curriculum/catalog/see-also";
 import { STUDENT_SOURCES_FOOTER } from "@/lib/copy/sanitize-student-content";
+import { SEED_LESSON_TEACHING } from "@/lib/curriculum/seed-lesson-teaching";
 
 const MIN_READING_CHARS = 4000;
 
@@ -172,6 +173,12 @@ function enhanceCellMolSeedLesson(lesson: Lesson): Lesson {
   const summaries = lesson.concepts
     .map((concept) => concept.summary)
     .filter(Boolean);
+  const teaching = SEED_LESSON_TEACHING[lesson.id];
+  const clinicalBody = teaching?.clinical
+    ?? `${summaries.map((summary) => `- ${summary}`).join("\n")}
+
+${prior}`;
+  const synthesisBody = teaching?.synthesis ?? summaries.join(" ");
   const chapterBlocks: ContentBlock[] = [
     {
       id: `blk-enh-${lesson.id}-ch1`,
@@ -203,7 +210,7 @@ ${prior || lesson.title}
       sequence: 3,
       bodyMd: `## Why it matters clinically — ${lesson.title}
 
-${summaries.map((summary) => `- ${summary}`).join("\n")}
+${clinicalBody}
 `,
     },
     {
@@ -214,7 +221,7 @@ ${summaries.map((summary) => `- ${summary}`).join("\n")}
       sequence: 4,
       bodyMd: `## Put it together — ${lesson.title}
 
-${summaries.join(" ")}
+${synthesisBody}
 
 ${seeAlsoMarkdown(SEED_SEE_ALSO[lesson.id] ?? [])}
 ${SOURCES_FOOTER}

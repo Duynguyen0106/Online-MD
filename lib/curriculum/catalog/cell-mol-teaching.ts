@@ -1067,15 +1067,15 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
   "y1-cell-dna-repair2": {
     points: {
       "XP NER sun":
-        "Xeroderma pigmentosum is defective nucleotide excision repair. Ultraviolet dimers persist, skin cancers appear early, and some patients also have neurologic disease.",
+        "The first repair lesson mapped xeroderma pigmentosum to nucleotide excision repair. In clinic, the child burns severely in ordinary sunlight and develops skin cancers on sun-exposed skin while still young. Some patients also have progressive neurologic disease. Sun protection reduces the ultraviolet trigger. The inherited defect is the missing repair of those dimers.",
       "Lynch MMR colorectal/endo":
-        "Lynch syndrome is defective mismatch repair. Microsatellites are unstable. Colorectal and endometrial cancers predominate, often at a younger age than sporadic cases.",
+        "The first repair lesson mapped Lynch syndrome to mismatch repair and microsatellite instability. In clinic, colorectal or endometrial cancer appears younger than expected, and several relatives may have the same cancers. The tumor microsatellite result is what confirms the pathway at the bedside. Counseling uses that mismatch-repair mechanism; this chapter is the cancer pattern that brings the patient to care.",
       "Ataxia-telangiectasia ATM":
-        "ATM senses double-strand breaks and activates the damage response. Ataxia-telangiectasia combines cerebellar ataxia, telangiectasias, immunodeficiency, radiation sensitivity, and cancer risk.",
+        "ATM senses double-strand breaks and starts the damage response. The clinic pattern is childhood cerebellar ataxia, conjunctival telangiectasias, immunodeficiency, sensitivity to ionizing radiation, and later cancer risk. Radiation sensitivity matters because imaging and radiotherapy add double-strand breaks that the cell cannot signal properly.",
       "Bloom/Fanconi":
-        "Bloom syndrome is a helicase defect with genomic instability and cancer risk. Fanconi anemia is failure of interstrand cross-link repair, with marrow failure, congenital anomalies, and cancer predisposition.",
+        "Bloom syndrome is genomic instability from a helicase defect, with growth restriction, sun-sensitive skin changes, and cancer risk. Fanconi anemia is failure to repair interstrand cross-links. The clinic pattern is marrow failure, congenital anomalies, and cancer predisposition. Cells from these patients are unusually sensitive to cross-linking agents.",
       "BRCA HR":
-        "BRCA1 and BRCA2 support homologous recombination. Germline loss raises breast and ovarian cancer risk. Tumors with this defect depend on other repair paths, which is the basis of synthetic-lethality therapy.",
+        "The first repair lesson placed BRCA1 and BRCA2 with homologous recombination. In clinic, a cluster of breast and ovarian cancers, often at a younger age, raises that germline defect. Tumors that cannot do homologous recombination depend on other repair routes. That dependence is the basis of synthetic-lethality therapy. Confirm current testing and treatment criteria in supervised care.",
     },
     clinical: {
       "XP NER sun":
@@ -1092,7 +1092,7 @@ export const CELL_MOL_TEACHING: Record<string, CellMolTeaching> = {
     vignette:
       "A 38-year-old has endometrial cancer and a family history of early colon cancer. The tumor is microsatellite unstable. The clinic pattern and the lab finding both point to mismatch-repair loss in Lynch syndrome.",
     summary:
-      "Repair syndromes map to pathways: xeroderma pigmentosum to nucleotide excision repair, Lynch syndrome to mismatch repair, ataxia-telangiectasia to ATM, Fanconi anemia to cross-link repair, and BRCA syndromes to homologous recombination.",
+      "Use the pathway map from the first repair lesson, then read the clinic. Sun cancers suggest xeroderma pigmentosum. Early colorectal or endometrial cancer with microsatellite instability suggests Lynch syndrome. Ataxia with radiation sensitivity suggests ATM loss. Marrow failure with cross-link sensitivity suggests Fanconi anemia. Breast and ovarian cancer clusters suggest homologous-recombination failure.",
     quiz: {
       stem: "Microsatellite instability in a young patient with colon cancer best supports which defect?",
       choices: [

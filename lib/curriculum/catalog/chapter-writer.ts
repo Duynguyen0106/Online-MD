@@ -15,6 +15,25 @@ function topicTeaching(topicKey: string) {
   return cellMolTeaching(topicKey) ?? cvTeaching(topicKey);
 }
 
+function firstSentence(text: string): string {
+  const trimmed = text.trim();
+  const match = trimmed.match(/^.*?[.!?](?=\s|$)/);
+  return (match?.[0] ?? trimmed).trim();
+}
+
+/** Measurable objective for a taught catalog point, using the mechanism sentence and the clinical finding. */
+export function objectiveForTaughtPoint(topic: CatalogTopic, point: string): string {
+  const teaching = topicTeaching(topic.key);
+  const mechanism = teaching?.points[point];
+  const finding = teaching?.clinical[point];
+  if (mechanism && finding) {
+    return `${firstSentence(mechanism)} Predict this finding: ${finding}`;
+  }
+  if (finding) return `Predict this finding: ${finding}`;
+  if (mechanism) return firstSentence(mechanism);
+  return `Explain ${point} and the finding that follows when it fails.`;
+}
+
 function yearLabel(year: 1 | 2 | 3 | 4): string {
   if (year === 1) return "Year 1 — Mechanisms & Foundations";
   if (year === 2) return "Year 2 — Organ-System Pathophysiology";
@@ -75,7 +94,7 @@ function chapterObjectives(topic: CatalogTopic): string {
   if (teaching) {
     return topic.points
       .slice(0, 4)
-      .map((point, index) => `${index + 1}. Explain ${point} and the finding that follows when it fails.`)
+      .map((point, index) => `${index + 1}. ${objectiveForTaughtPoint(topic, point)}`)
       .join("\n");
   }
   if (isClinical(topic.year)) {
@@ -166,6 +185,31 @@ export function buildChapterClinical(topic: CatalogTopic): string {
     )
     .join("\n");
 
+  if (teaching) {
+    const findings = topic.points
+      .slice(0, 3)
+      .map((point) => teaching.clinical[point])
+      .filter(Boolean)
+      .map((finding) => `- ${finding}`)
+      .join("\n");
+    return `## Why it matters clinically — ${topic.title}
+
+${teaching.summary}
+
+### Findings this chapter should predict
+
+${findings}
+
+### Correlation table
+
+| # | Mechanism anchor | Clinical prediction |
+| --- | --- | --- |
+${rows}
+
+**${teaching.quiz.explain}**
+`;
+  }
+
   if (clinical) {
     return `## Applied care — ${topic.title}
 
@@ -224,15 +268,16 @@ export function buildChapterSynthesis(topic: CatalogTopic): string {
     .join("\n");
   const seeAlso = seeAlsoMarkdown(seeAlsoForTopic(topic));
 
-  return `## Put it together
-
-### Summary
-
-${topicTeaching(topic.key)?.summary ?? `**${topic.title}** (${yearLabel(topic.year)}; ${topic.contentCategory}; ${topic.organSystem}): ${topic.points.join("; ")}. ${topic.quizExplain}`}
-
-### Common pitfalls
-
-1. Stopping at buzzwords without regulation or phenotype  
+  const teaching = topicTeaching(topic.key);
+  const pitfalls = teaching
+    ? topic.points
+        .slice(0, 3)
+        .map((point, index) => {
+          const finding = teaching.clinical[point];
+          return `${index + 1}. Naming **${point}** without this finding: ${finding}`;
+        })
+        .join("\n")
+    : `1. Stopping at buzzwords without regulation or phenotype  
 2. Treating each bullet as unrelated trivia instead of one pathway  
 3. Missing the look-alike diagnosis or mechanism  
 4. ${
@@ -240,7 +285,17 @@ ${topicTeaching(topic.key)?.summary ?? `**${topic.title}** (${yearLabel(topic.ye
       ? "Starting therapy without a reassessment clock"
       : "Stating a mechanism without a clinical consequence"
   }  
-5. Confusing recognition of the title with the ability to teach the chapter aloud  
+5. Confusing recognition of the title with the ability to teach the chapter aloud`;
+
+  return `## Put it together
+
+### Summary
+
+${teaching?.summary ?? `**${topic.title}** (${yearLabel(topic.year)}; ${topic.contentCategory}; ${topic.organSystem}): ${topic.points.join("; ")}. ${topic.quizExplain}`}
+
+### Common pitfalls
+
+${pitfalls}
 
 ### Self-check
 

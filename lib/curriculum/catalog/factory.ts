@@ -12,6 +12,7 @@ import {
   buildChapterSynthesis,
   buildChapterVignette,
 } from "@/lib/curriculum/catalog/chapter-writer";
+import { objectiveForTaughtPoint } from "@/lib/curriculum/catalog/chapter-writer";
 import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
 import { cvTeaching } from "@/lib/curriculum/catalog/cv-teaching";
 
@@ -77,6 +78,7 @@ export function buildCatalogBundle(topics: CatalogTopic[]): CatalogBundle {
       topic.quizExplain,
       correctText,
       topic.year >= 3,
+      topic.quizChoices.filter((_, index) => index !== topic.quizCorrect),
     );
 
     quizQuestions.push({
@@ -196,6 +198,7 @@ function enhanceCatalogExplanation(
   explain: string,
   correctText: string,
   clinical: boolean,
+  distractors: string[] = [],
 ): string {
   const trimmed = explain.trim();
   if (
@@ -204,9 +207,11 @@ function enhanceCatalogExplanation(
   ) {
     return trimmed;
   }
-  const whyNot = clinical
-    ? "Why not the others: they skip pretest probability, invent unsupported rules, or reverse the safe order of operations taught in this chapter."
-    : "Why not the others: they contradict the pathway regulation or phenotype emphasized in this chapter.";
+  const whyNot = distractors.length
+    ? `Why not the others: ${distractors.join("; ")}. Each names a different mechanism or a finding this chapter does not support.`
+    : clinical
+      ? "Why not the others: they skip pretest probability, invent unsupported rules, or reverse the safe order of operations taught in this chapter."
+      : "Why not the others: they contradict the pathway regulation or phenotype emphasized in this chapter.";
   if (trimmed.length >= 80) {
     return `Correct answer: ${correctText}\n\nWhy: ${trimmed}\n\n${whyNot}`;
   }
@@ -224,9 +229,7 @@ function measurableObjectivesForTopic(topic: CatalogTopic): string[] {
     ];
   }
   if (cellMolTeaching(topic.key) || cvTeaching(topic.key)) {
-    return points.map(
-      (p) => `Explain ${p} and the finding that follows when it fails.`,
-    );
+    return points.map((point) => objectiveForTaughtPoint(topic, point));
   }
   return points.map((p, i) => {
     if (clinical) {

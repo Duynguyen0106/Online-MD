@@ -1027,12 +1027,21 @@ Match class to edema, HTN, hyperkalemia risk, and sulfa/allergy caveats under su
         "con-cell-7a",
         "Inheritance frameworks",
         1,
-        `**Autosomal dominant**: the trait appears in successive generations. With full penetrance, each child of an affected parent has a 50% chance of inheriting the allele.  
-**Autosomal recessive**: parents are usually unaffected carriers. Each sibling has a 25% chance of being affected if both parents are carriers.  
-**X-linked**: there is no male-to-male transmission, because a father gives his Y chromosome to sons. An affected male transmits his X to all daughters.  
-**Mitochondrial**: mothers transmit mitochondrial DNA to all children. Fathers do not transmit mitochondrial DNA.
+        `## Read the pedigree before the gene
 
-Penetrance, variable expressivity, and de novo mutation change these risks in real pedigrees. State those assumptions before quoting a number.`,
+**Autosomal dominant.** The trait appears in successive generations. With full penetrance, each child of an affected parent has a 50% chance of inheriting the allele. Males and females are affected at similar rates, and male-to-male transmission can occur.
+
+**Autosomal recessive.** Parents are usually unaffected carriers. If both parents are carriers, each sibling has a 25% chance of being affected, a 50% chance of being a carrier, and a 25% chance of inheriting neither mutant allele. The trait often skips generations.
+
+**X-linked.** There is no male-to-male transmission, because a father gives his Y chromosome to his sons. An affected male transmits his X chromosome to all of his daughters. In X-linked recessive disease, males are affected more often because they have one X chromosome. In X-linked dominant disease, heterozygous females are affected, and an affected father transmits the trait to every daughter and to no son.
+
+**Mitochondrial.** Mothers transmit mitochondrial DNA to all children. Fathers do not transmit mitochondrial DNA. Severity varies with heteroplasmy, the mix of mutant and normal mitochondrial genomes in a tissue.
+
+## Assumptions behind the ratios
+
+Full penetrance means everyone who inherits the allele shows the trait. Reduced penetrance means some obligate carriers look unaffected, so a skipped generation does not by itself prove recessive inheritance. Variable expressivity means affected people in the same family show different severity. A de novo mutation can produce a dominant disorder with no affected parent.
+
+State penetrance, expressivity, and whether the mutation could be new before quoting a recurrence number. The pedigree pattern narrows the inheritance. It does not name the gene.`,
       ),
     ],
   );

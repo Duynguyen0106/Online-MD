@@ -49,9 +49,11 @@ export const CV_EXAM_QUESTION_IDS = [
   "qq-cat-y2-cv-cardiac-cycle",
   "qq-cv-1",
   "eq-cv-1",
+  "qq-cat-y2-cv-lipids-ath",
   "qq-cv-2",
   "qq-cv-7",
   "eq-cv-2",
+  "qq-cat-y2-cv-hf-mechanisms",
   "eq-cv-3",
   "qq-cv-6",
   "qq-cv-8",
@@ -59,8 +61,11 @@ export const CV_EXAM_QUESTION_IDS = [
   "qq-cat-y2-cv-htn-path",
   "qq-cat-y2-cv-vascular",
   "qq-cat-y2-cv-pulmonary-htn",
+  "qq-cat-y2-cv-congenital-leftouts",
   "qq-cv-5",
   "qq-cat-y2-cv-endocardium",
+  "qq-cat-y2-cv-devices",
+  "qq-cat-y2-cv-pregnancy",
 ] as const;
 
 /** Sort the cardiovascular module into teaching order and sample the exam across it. */

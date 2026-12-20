@@ -141,6 +141,49 @@ describe("cardiovascular teaching sequence", () => {
     assert.doesNotMatch(pregnancyBody, /stroke-clock|Hyperacute stroke/);
     assert.doesNotMatch(heartBody, /pathophys-insult|Insult → adaptation/);
 
+    const revascular = cv.lessons.find(
+      (lesson) => lesson.id === "les-cat-y2-cv-revascular",
+    );
+    const revascularBody = revascular ? lessonBody(revascular) : "";
+    assert.doesNotMatch(revascularBody, /shock-phenotypes|Shock phenotype fork/);
+    assert.doesNotMatch(hfBody, /shock-phenotypes|Shock phenotype fork/);
+    assert.doesNotMatch(hfBody, /Clinical threads/);
+    assert.doesNotMatch(hfBody, /Explain ↑CO|Explain Chromosomal/);
+
+    const venous = cv.lessons.find((lesson) => lesson.id === "les-cat-y2-cv-venous");
+    const venousBody = venous ? lessonBody(venous) : "";
+    assert.match(venousBody, /Virchow|stasis, endothelial injury/i);
+    assert.doesNotMatch(venousBody, /coagulation-fork|Primary vs secondary hemostasis/);
+
+    const shock = cv.lessons.find(
+      (lesson) => lesson.id === "les-cat-y2-cv-shock-micro",
+    );
+    const shockBody = shock ? lessonBody(shock) : "";
+    assert.match(shockBody, /shock-phenotypes/);
+
+    const valves = cv.lessons.find((lesson) => lesson.id === "les-cv-6");
+    const valvesBody = valves ? lessonBody(valves) : "";
+    assert.match(valvesBody, /74-year-old/);
+    assert.doesNotMatch(valvesBody, /Which valve lesion and what hemodynamic story/);
+    assert.match(valvesBody, /carotid upstroke is delayed/);
+
+    const pregnancyObjectives = pregnancy ? lessonBody(pregnancy) : "";
+    assert.doesNotMatch(pregnancyObjectives, /Explain ↑CO/);
+    assert.match(pregnancyObjectives, /Cardiac output rises/);
+
+    for (const id of [
+      "qq-cat-y2-cv-lipids-ath",
+      "qq-cat-y2-cv-hf-mechanisms",
+      "qq-cat-y2-cv-congenital-leftouts",
+      "qq-cat-y2-cv-devices",
+      "qq-cat-y2-cv-pregnancy",
+    ]) {
+      assert.ok(
+        (cv.exam?.questionIds as string[] | undefined)?.includes(id),
+        `exam missing ${id}`,
+      );
+    }
+
     const hfQuestion = questions["qq-cat-y2-cv-hf-mechanisms"];
     const hfCorrect = hfQuestion.choices.find(
       (choice) => choice.id === hfQuestion.correctChoiceId,
