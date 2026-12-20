@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { submitFormativeQuiz } from "@/actions/learning";
+import { MascotCompanion } from "@/components/shared/mascot";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 import { sanitizeStudentMarkdown } from "@/lib/copy/sanitize-student-content";
@@ -24,6 +25,10 @@ export function QuizRunner({
   );
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const [mascotReaction, setMascotReaction] = useState<
+    "idle" | "bounce" | "settle"
+  >("idle");
+  const [mascotKey, setMascotKey] = useState(0);
   const errorId = useId();
   const resultRef = useRef<HTMLParagraphElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -104,6 +109,7 @@ export function QuizRunner({
           </fieldset>
         );
       })}
+      <MascotCompanion reaction={mascotReaction} reactionKey={mascotKey} />
       <div className="flex flex-wrap items-center gap-4">
         <Button
           className="min-h-11"
@@ -114,7 +120,10 @@ export function QuizRunner({
               try {
                 const res = await submitFormativeQuiz({ lessonId, responses });
                 setResult({ score: res.score, passed: res.passed });
+                setMascotReaction(res.passed ? "bounce" : "settle");
+                setMascotKey((key) => key + 1);
               } catch (e) {
+                setMascotReaction("idle");
                 setError(
                   e instanceof Error
                     ? e.message
