@@ -6,6 +6,7 @@ import { markBlockViewed } from "@/actions/learning";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { LessonMarkdown } from "@/components/student/lesson-markdown";
+import { MascotCompanion } from "@/components/shared/mascot";
 import { formatBlockType } from "@/lib/copy/student";
 import type { ContentBlock, Lesson, LessonProgress } from "@/lib/types/domain";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,11 @@ export function LessonPlayer({
     blocks[firstUnseen >= 0 ? firstUnseen : 0]?.id ?? blocks[0]?.id,
   );
   const [pending, startTransition] = useTransition();
+  const [companionReaction, setCompanionReaction] = useState<"idle" | "bounce">(
+    "idle",
+  );
+  const [companionKey, setCompanionKey] = useState(0);
+  const [companionStatus, setCompanionStatus] = useState<string | null>(null);
   const active = blocks.find((b) => b.id === activeId) ?? blocks[0];
   const isVideo = active?.blockType === "video";
   const isDiagram = active?.blockType === "diagram";
@@ -201,6 +207,13 @@ export function LessonPlayer({
             This section has no readable body in the current catalog build.
           </p>
         ) : null}
+        <div className="mt-6">
+          <MascotCompanion
+            reaction={companionReaction}
+            reactionKey={companionKey}
+            status={companionStatus}
+          />
+        </div>
         <div className="mt-8 flex flex-wrap gap-3">
           {hasPrevSection ? (
             <Button
@@ -219,11 +232,20 @@ export function LessonPlayer({
             disabled={pending || !active}
             onClick={() => {
               if (!active) return;
+              const alreadyReviewed = viewed.has(active.id);
+              const watched = active.blockType === "video";
               startTransition(async () => {
                 await markBlockViewed({
                   lessonId: lesson.id,
                   blockId: active.id,
                 });
+                if (!alreadyReviewed) {
+                  setCompanionReaction("bounce");
+                  setCompanionKey((key) => key + 1);
+                  setCompanionStatus(
+                    watched ? "Section marked as watched." : "Section reviewed.",
+                  );
+                }
               });
             }}
           >
