@@ -715,26 +715,30 @@ Carcinoma in situ remains above an intact basement membrane. Invasion through th
               "con-cv-6a",
               "High-yield valves",
               1,
-              `## Aortic stenosis
-Fixed outflow obstruction → LV pressure overload → syncope/angina/dyspnea triad teaching. Systolic crescendo-decrescendo at RUSB → carotids.
+              `Time the murmur against S1 and S2, then name the load on the chamber behind the valve.
+
+## Aortic stenosis
+A narrowed aortic valve is fixed outflow obstruction. The left ventricle pressure-overloads and hypertrophies. Stroke volume may fail to rise during exertion, which is why syncope, angina, and dyspnea are the teaching symptoms. The murmur is systolic, crescendo-decrescendo, loudest at the right upper sternal border, and radiates to the carotids. The carotid upstroke is delayed and weakened because ejection is obstructed.
 
 ## Aortic regurgitation
-Diastolic reverse flow → wide pulse pressure; diastolic decrescendo.
+The aortic valve leaks in diastole. Blood returns to the left ventricle, so the ventricle volume-overloads. Pulse pressure widens because diastolic aortic pressure falls while stroke volume rises. The murmur is a diastolic decrescendo sound.
 
 ## Mitral stenosis
-Diastolic rumble; often rheumatic history teaching; left atrial pressure↑ → pulmonary congestion.
+A narrowed mitral valve obstructs left-atrial emptying. Left-atrial pressure rises and pulmonary congestion follows. The murmur is a diastolic rumble. Rheumatic scarring is the classic cause in teaching cases. Atrial fibrillation is common once the atrium dilates, and loss of atrial kick can worsen congestion.
 
 ## Mitral regurgitation
-Systolic regurgitant murmur; volume load on LA/LV.
+The mitral valve leaks in systole. The left atrium and left ventricle volume-overload. The murmur is systolic and often radiates toward the axilla. Unlike aortic stenosis, mitral regurgitation does not obstruct left-ventricular outflow, so the carotid upstroke is not delayed by a fixed aortic gradient.
 
-Learn physiology first; echo confirms severity in clinical care.`,
+Learn the physiology first. Echocardiography confirms severity in clinical care.`,
             ),
             vignette(
               "blk-cv-6a-x",
               "con-cv-6a",
               "Vignette: syncope + delayed carotid upstroke",
               2,
-              `Which valve lesion and what hemodynamic story?`,
+              `A 74-year-old man has fainted twice while climbing stairs. The carotid pulse rises slowly and peaks late. A crescendo-decrescendo systolic murmur is loudest at the right upper sternal border and radiates to both carotids. Blood pressure is 108/78 mm Hg.
+
+Name the valve lesion. Explain the pressure load on the left ventricle, why stroke volume may fail to rise during exertion, and why the carotid upstroke is delayed. State the finding that would instead suggest mitral regurgitation.`,
             ),
           ],
         },

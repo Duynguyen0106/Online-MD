@@ -836,16 +836,21 @@ Exact fluid/pressor protocols are institutional. Learn *why* a therapy matches p
                     "con-cv-5a",
                     "Triage the rhythm",
                     1,
-                    `## Three questions
-1. **Unstable?** Hypotension, shock, ischemic chest pain, acute heart failure, altered mentation → urgent electrical therapy pathway.
-2. **Wide vs narrow QRS?** Wide + unstable → treat as VT until proven otherwise.
-3. **Regular vs irregular?** Guides SVT differential (AVNRT/AVRT vs AF/flutter/MAT patterns).
+                    `## Three questions, in order
 
-## Teaching priority
-Do not chase exotic EP labels while perfusion is failing. Stabilize, then refine diagnosis with ECG review and faculty.
+**Is the patient unstable?** Hypotension, shock, ischemic chest pain, acute heart failure, or altered mentation means perfusion is already failing. The pathway is urgent electrical therapy. A long search for an uncommon mechanism name comes after perfusion is supported.
+
+**Is the QRS wide or narrow?** A wide-complex tachycardia in an unstable patient is treated as ventricular tachycardia until proved otherwise. Wide QRS means ventricular activation is slow or the impulse is traveling outside the normal His–Purkinje path. Do not assume sinus tachycardia because the patient “looks anxious.”
+
+**Is the rhythm regular or irregular?** In a stable patient this separates many supraventricular patterns: regular reentrant tachycardias versus atrial fibrillation, flutter with variable block, or multifocal atrial tachycardia. Regularity does not outrank instability.
 
 ## Stable narrow-complex sketch
-Vagal maneuvers → AV-nodal agents when appropriate → expert consultation for accessory pathway concerns.`,
+
+If perfusion is intact and the QRS is narrow, vagal maneuvers may slow atrioventricular nodal conduction and reveal or stop a reentrant rhythm. An atrioventricular-nodal agent is used only when the rhythm and the patient make that reasonable. Accessory-pathway concerns, especially an irregular wide-complex tachycardia that could be preexcited atrial fibrillation, need expert review before a nodal blocker. Drug doses and shock energy follow current resuscitation guidance, confirmed in supervised care.
+
+## What not to do
+
+Do not send an unstable patient for outpatient rhythm monitoring. Do not delay electrical therapy to perfect the label. Record the ECG when it does not delay treatment, because the tracing is what later separates ventricular tachycardia from a supraventricular rhythm with aberrancy.`,
                   ),
                   vignette(
                     "blk-cv-5a-x",

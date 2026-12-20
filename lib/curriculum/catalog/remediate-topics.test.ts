@@ -118,7 +118,15 @@ describe("cell-mol catalog remediation", () => {
     assert.equal(cell.lessons[0]?.id, "les-cat-y1-cell-dna-rep");
     assert.ok(
       cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-translate") <
+        cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-signaling"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-signaling") <
         cell.lessons.findIndex((l) => l.id === "les-cell-1"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cell-1") <
+        cell.lessons.findIndex((l) => l.id === "les-cat-y2-path-genetic-path"),
     );
     assert.ok(
       cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-cellcycle") <
@@ -131,6 +139,9 @@ describe("cell-mol catalog remediation", () => {
     assert.equal(pharm.lessons[0]?.id, "les-cell-8");
     assert.ok(cell.exam?.questionIds.includes("qq-cell-3"));
     assert.ok(cell.exam?.questionIds.includes("qq-cell-inflam"));
+    assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-signaling"));
+    assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-cellcycle"));
+    assert.ok(cell.exam?.questionIds.includes("qq-cat-y1-cell-wound"));
     assert.equal(cell.exam?.questionIds.includes("qq-cell-8"), false);
 
     const dna = cell.lessons.find((l) => l.id === "les-cat-y1-cell-dna-rep");
@@ -138,10 +149,13 @@ describe("cell-mol catalog remediation", () => {
     assert.match(dnaBody, /Helicase unwinds the duplex/);
     assert.doesNotMatch(dnaBody, /DNA replication & repair — textbook chapter\.\*\*\n\nFailure/);
     assert.doesNotMatch(dnaBody, /major control point/);
-    assert.match(dnaBody, /Explain Helicase\/pol\/ligase coordination/);
+    assert.match(dnaBody, /Helicase unwinds the duplex/);
+    assert.doesNotMatch(dnaBody, /Explain Chromosomal/);
+    assert.doesNotMatch(dnaBody, /Why not the others: they contradict the pathway/);
     const dnaObjectives = getObjectivesForLesson("les-cat-y1-cell-dna-rep");
     assert.ok(dnaObjectives.length >= 1);
-    assert.match(dnaObjectives[0].statement, /Helicase\/pol\/ligase coordination/);
+    assert.match(dnaObjectives[0].statement, /Helicase unwinds the duplex/);
+    assert.doesNotMatch(dnaObjectives[0].statement, /^Explain Helicase/);
     assert.doesNotMatch(
       dnaObjectives.map((o) => o.statement).join("\n"),
       /control point/,
@@ -157,6 +171,31 @@ describe("cell-mol catalog remediation", () => {
     const injuryBody = injury?.concepts.flatMap((c) => c.blocks).map((b) => b.bodyMd || "").join("\n") ?? "";
     assert.match(injuryBody, /Failed autophagy contributes to storage/);
     assert.doesNotMatch(injuryBody, /Multisystem organ frame/);
+
+    const mendelian = cell.lessons.find((l) => l.id === "les-cell-7");
+    const mendelianBody =
+      mendelian?.concepts.flatMap((c) => c.blocks).map((b) => b.bodyMd || "").join("\n") ?? "";
+    assert.match(mendelianBody, /X-linked dominant/);
+    assert.match(mendelianBody, /25 percent chance/);
+    assert.doesNotMatch(
+      mendelianBody,
+      /Why it matters clinically — Mendelian Inheritance Patterns\n\n- Pattern recognition/,
+    );
+
+    const genetic = cell.lessons.find((l) => l.id === "les-cat-y2-path-genetic-path");
+    const geneticBody =
+      genetic?.concepts.flatMap((c) => c.blocks).map((b) => b.bodyMd || "").join("\n") ?? "";
+    assert.doesNotMatch(geneticBody, /pathophys-insult|Insult → adaptation|Clinical threads/);
+    assert.match(geneticBody, /chromosomal disorders|Chromosomal disorders change chromosome number/i);
+
+    const repairClinic = cell.lessons.find((l) => l.id === "les-cat-y1-cell-dna-repair2");
+    const repairBody =
+      repairClinic?.concepts.flatMap((c) => c.blocks).map((b) => b.bodyMd || "").join("\n") ?? "";
+    assert.match(repairBody, /first repair lesson mapped Lynch syndrome/);
+    assert.doesNotMatch(
+      repairBody,
+      /Lynch syndrome is defective mismatch repair\. Microsatellites are unstable/,
+    );
   });
 
   it("runtime module no longer hosts relocated organ pathology lessons", async () => {

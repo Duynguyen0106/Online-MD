@@ -126,6 +126,7 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     title: "Shock phenotype fork",
     caption: "Name pump, pipe, or tank failure before fluids or pressors — the wrong first move worsens the other phenotypes.",
     test: /shock|septic shock|cardiogenic|hypovolemic|obstructive shock|microcirculation/i,
+    titleTest: /shock|microcirculation/i,
     categories: /pathophysiol|clinical|internal|advanced|surgery/i,
     svg: svgShell(640, 270, `
       ${title("Shock — match therapy to failure mode")}
@@ -235,7 +236,7 @@ export const CHAPTER_FIGURES: ChapterFigure[] = [
     title: "Primary vs secondary hemostasis",
     caption: "Platelet plug versus fibrin clot — mucocutaneous vs deep bleeding guides the first labs and therapies.",
     test: /gi bleed|variceal bleed|melena|hematemesis|\bvte\b|venous thrombo|pulmonary embol|\bpe workup\b|wells score|atrial fibril|anticoagulat|hemostasis pathology|primary vs secondary hemostasis/i,
-    titleTest: /bleed|vte|thrombo|embol|fibril|anticoag|hemostasis|coagulat|wells|platelet|warfarin|doac/i,
+    titleTest: /bleed|vte|embol|fibril|anticoag|hemostasis|coagulat|wells|platelet|warfarin|doac/i,
     categories: /clinical|internal|advanced|pathophysiol|surgery|family/i,
     svg: svgShell(640, 250, `
       ${title("Hemostasis fork")}
@@ -1542,10 +1543,11 @@ export function figuresForTopic(topic: CatalogTopic): ChapterFigure[] {
   const specific = hits.filter((f) => !framingIds.has(f.id));
   const framing = hits.filter((f) => framingIds.has(f.id));
   if (specific.length) return specific.slice(0, 2);
-  // Cardiovascular chapters teach the mechanism in the prose. The generic
-  // insult spine does not name pressure, valves, plaque, or filling.
+  // Taught organ-system and cell-biology chapters name the mechanism in the
+  // prose. The generic insult spine does not name the broken step.
   if (
     topic.moduleId === "mod-cv" ||
+    topic.moduleId === "mod-cell-mol" ||
     /cardiovascular/i.test(topic.organSystem ?? "")
   ) {
     return [];
@@ -1595,7 +1597,14 @@ export function auditTopicFigures(topic: CatalogTopic): {
       // still ok if points matched strongly
     }
   }
+  const framingSuppressed =
+    topic.moduleId === "mod-cv" ||
+    topic.moduleId === "mod-cell-mol" ||
+    /cardiovascular/i.test(topic.organSystem ?? "");
   const needsFigure = CHAPTER_FIGURES.some((f) => {
+    if (framingSuppressed && (f.id === "pathophys-insult" || f.id === "decision-spine")) {
+      return false;
+    }
     if (!f.test.test(blob)) return false;
     if (f.titleTest && !f.titleTest.test(topic.title)) return false;
     if (f.categories && !f.categories.test(topic.contentCategory) && !f.categories.test(blob)) {

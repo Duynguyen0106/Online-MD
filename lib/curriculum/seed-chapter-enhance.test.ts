@@ -43,6 +43,7 @@ describe("seed-chapter-enhance", () => {
     assert.doesNotMatch(body, /Multisystem organ frame/i);
     assert.doesNotMatch(body, /How to use this lesson/i);
     assert.doesNotMatch(body, /By the end of this lesson/i);
+    assert.match(body, /Phenotype follows the molecule/);
   });
 
   it("leaves catalog lessons untouched", () => {
@@ -91,6 +92,12 @@ describe("seed-chapter-enhance", () => {
             assert.doesNotMatch(body, /Acute stroke syndromes/i);
             assert.doesNotMatch(body, /Pathophysiology deep frame/i);
             assert.ok(readingChars(lesson) > 400, `${lesson.id} lost its teaching notes`);
+            if (lesson.id === "les-cell-7" || lesson.id === "les-cv-6" || lesson.id === "les-cv-7" || lesson.id === "les-cv-5") {
+              assert.ok(
+                readingChars(lesson) >= 2500,
+                `${lesson.id} is still a short bridge (${readingChars(lesson)})`,
+              );
+            }
             continue;
           }
           assert.ok(

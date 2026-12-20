@@ -91,7 +91,7 @@ export const CV_TEACHING: Record<string, CvTeaching> = {
   "y2-cv-excitation": {
     points: {
       "Phase 0–4 ventricular AP":
-        "Ventricular phase 0 is rapid sodium entry. Phase 1 is early potassium exit. Phase 2 is the plateau, with calcium entry balanced by potassium exit. Phase 3 is repolarization by potassium currents. Phase 4 is the resting potential, held by inward-rectifier potassium channels.",
+        "The previous lesson mapped ventricular phases 0 through 4 to sodium, calcium, and potassium currents, and linked phase 0 to the QRS and phase 3 to the T wave. Use that map here. Phase 0 sodium entry sets conduction speed, so slow or asynchronous ventricular depolarization widens the QRS. This chapter adds what the phase table alone does not explain: pacemaker currents, refractory periods, cell-to-cell coupling, and the drug classes that act on those currents.",
       "Pacemaker If funny current":
         "Sinoatrial and atrioventricular nodal cells lack a robust fast sodium upstroke. Their phase 0 is calcium-dependent. Pacemaker phase 4 slowly depolarizes, driven in part by the funny current If, until the calcium threshold is reached.",
       "Refractory periods":
