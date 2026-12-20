@@ -56,6 +56,14 @@ describe("cardiovascular teaching sequence", () => {
         cv.lessons.findIndex((lesson) => lesson.id === "les-cv-2"),
     );
     assert.ok(
+      cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-ecg-intervals") <
+        cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-arrhythmia-mech"),
+    );
+    assert.ok(
+      cv.lessons.findIndex((lesson) => lesson.id === "les-cv-5") <
+        cv.lessons.findIndex((lesson) => lesson.id === "les-cv-2"),
+    );
+    assert.ok(
       cv.lessons.findIndex((lesson) => lesson.id === "les-cat-y2-cv-lipids-ath") <
         cv.lessons.findIndex((lesson) => lesson.id === "les-cv-2"),
     );
@@ -99,7 +107,7 @@ describe("cardiovascular teaching sequence", () => {
 
     const seedHf = cv.lessons.find((lesson) => lesson.id === "les-cv-3");
     const seedHfBody = seedHf ? lessonBody(seedHf) : "";
-    assert.match(seedHfBody, /ejection fraction 40% or less/);
+    assert.match(seedHfBody, /ejection fraction of 40% or less/);
     assert.doesNotMatch(seedHfBody, /Acute stroke syndromes/);
     assert.doesNotMatch(seedHfBody, /OXPHOS/);
 

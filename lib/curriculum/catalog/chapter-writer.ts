@@ -15,10 +15,32 @@ function topicTeaching(topicKey: string) {
   return cellMolTeaching(topicKey) ?? cvTeaching(topicKey);
 }
 
-function firstSentence(text: string): string {
-  const trimmed = text.trim();
-  const match = trimmed.match(/^.*?[.!?](?=\s|$)/);
-  return (match?.[0] ?? trimmed).trim();
+function sentencesOf(text: string): string[] {
+  return text
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+}
+
+/** Prefer the mechanism sentence that actually explains the clinical finding. */
+function mechanismForFinding(mechanism: string, finding: string): string {
+  const sentences = sentencesOf(mechanism);
+  if (sentences.length === 0) return mechanism.trim();
+  const findingWords = new Set(
+    (finding.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((word) => word.length > 3),
+  );
+  let best = sentences[sentences.length - 1] ?? mechanism.trim();
+  let bestScore = -1;
+  for (const sentence of sentences) {
+    const words = sentence.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+    const score = words.filter((word) => word.length > 3 && findingWords.has(word)).length;
+    if (score > bestScore) {
+      best = sentence;
+      bestScore = score;
+    }
+  }
+  return best;
 }
 
 /** Measurable objective for a taught catalog point, using the mechanism sentence and the clinical finding. */
@@ -27,10 +49,10 @@ export function objectiveForTaughtPoint(topic: CatalogTopic, point: string): str
   const mechanism = teaching?.points[point];
   const finding = teaching?.clinical[point];
   if (mechanism && finding) {
-    return `Predict this finding: ${finding} The mechanism is: ${firstSentence(mechanism)}`;
+    return `Predict this finding: ${finding} The mechanism is: ${mechanismForFinding(mechanism, finding)}`;
   }
   if (finding) return `Predict this finding: ${finding}`;
-  if (mechanism) return firstSentence(mechanism);
+  if (mechanism) return sentencesOf(mechanism)[0] ?? mechanism.trim();
   return `Explain ${point} and the finding that follows when it fails.`;
 }
 
@@ -154,7 +176,6 @@ ${figuresBlock}
 
 ${sections}
 ${relatedClinical}
-${topic.quizExplain}
 `;
   }
 
@@ -166,7 +187,6 @@ ${topic.quizExplain}
 ${figuresBlock}
 ${sections}
 ${related}
-${topic.quizExplain}
 `;
 }
 
@@ -205,8 +225,6 @@ ${findings}
 | # | Mechanism anchor | Clinical prediction |
 | --- | --- | --- |
 ${rows}
-
-**${teaching.quiz.explain}**
 `;
   }
 
@@ -300,9 +318,7 @@ ${pitfalls}
 ### Self-check
 
 ${checklist}
-- [ ] I can teach the vignette in ≤2 minutes without notes.  
-- [ ] I can name one can’t-miss alternative.  
-- [ ] I can state the first action I would take if this appeared tonight.
+- [ ] I can name the finding that appears when this mechanism fails.
 
 ${seeAlso}
 Pass threshold ≥80%.
@@ -396,10 +412,6 @@ ${topic.quizExplain}
 ### Stem
 
 ${stem}
-
-${topic.points.map((p) => `- ${p}`).join("\n")}
-
-${topic.quizExplain}
 
 ### Pocket card
 

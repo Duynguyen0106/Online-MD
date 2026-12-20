@@ -147,8 +147,20 @@ describe("cell-mol catalog remediation", () => {
         cell.lessons.findIndex((l) => l.id === "les-cell-3"),
     );
     assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-wound") <
+        cell.lessons.findIndex((l) => l.id === "les-cat-y2-path-hemodynamic"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y2-path-thrombosis-path") <
+        cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-oncogenes"),
+    );
+    assert.ok(
       cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-oncogenes") <
         cell.lessons.findIndex((l) => l.id === "les-cat-y1-cell-ecm"),
+    );
+    assert.ok(
+      cell.lessons.findIndex((l) => l.id === "les-cat-y2-path-neoplasia-path") <
+        cell.lessons.findIndex((l) => l.id === "les-cell-6"),
     );
     assert.equal(cell.exam?.questionIds.includes("qq-cell-8"), false);
 
@@ -162,7 +174,7 @@ describe("cell-mol catalog remediation", () => {
     assert.doesNotMatch(dnaBody, /Why not the others: they contradict the pathway/);
     const dnaObjectives = getObjectivesForLesson("les-cat-y1-cell-dna-rep");
     assert.ok(dnaObjectives.length >= 1);
-    assert.match(dnaObjectives[0].statement, /Helicase unwinds the duplex/);
+    assert.match(dnaObjectives[0].statement, /fork stalls/);
     assert.match(dnaObjectives[0].statement, /Predict this finding/);
     assert.doesNotMatch(dnaObjectives[0].statement, /^Explain Helicase/);
     assert.doesNotMatch(

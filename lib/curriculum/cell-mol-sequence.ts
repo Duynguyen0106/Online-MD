@@ -31,18 +31,18 @@ export const CELL_MOL_LESSON_ORDER = [
   "les-cell-3",
   "les-cat-y2-path-inflammation-path",
   "les-cat-y1-cell-wound",
+  "les-cat-y2-path-hemodynamic",
+  "les-cat-y1-cell-edema-micro",
+  "les-cat-y2-path-thrombosis-path",
   "les-cat-y1-cell-oncogenes",
   "les-cat-y1-cell-tsg2",
   "les-cat-y1-cell-dna-repair2",
   "les-cat-y1-cell-oncogenes2",
+  "les-cat-y2-path-neoplasia-path",
+  "les-cat-y1-cell-inflam2",
   "les-cat-y1-cell-ecm",
   "les-cell-6",
   "les-cat-y1-cell-metastasis2",
-  "les-cat-y2-path-neoplasia-path",
-  "les-cat-y1-cell-inflam2",
-  "les-cat-y2-path-hemodynamic",
-  "les-cat-y1-cell-edema-micro",
-  "les-cat-y2-path-thrombosis-path",
 ] as const;
 
 /** Exam items sampled across the teaching sequence, after those topics are taught. */
