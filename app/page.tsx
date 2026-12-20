@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { BrandLockup } from "@/components/shared/brand-lockup";
+import { Mascot } from "@/components/shared/mascot";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { getPhases } from "@/lib/curriculum/accessors";
 import { moduleDescription } from "@/lib/copy/student";
@@ -22,12 +24,7 @@ export default async function HomePage() {
       </a>
       <header className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <Link
-            href="/"
-            className="font-[family-name:var(--font-display)] text-lg tracking-tight text-[var(--brand-strong)]"
-          >
-            Online MD
-          </Link>
+          <BrandLockup size="sm" />
           <div className="flex items-center gap-3 text-sm">
             <Link
               href="/login"
@@ -58,7 +55,8 @@ export default async function HomePage() {
               "linear-gradient(145deg, var(--hero-a) 0%, var(--hero-b) 55%, #0f766e 100%)",
           }}
         />
-        <div className="relative mx-auto max-w-6xl px-4 py-14 text-white sm:px-6 md:py-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 text-white sm:px-6 md:grid-cols-[minmax(0,1fr)_240px] md:py-20 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <div>
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.22em] text-white">
             Online MD
           </p>
@@ -147,6 +145,11 @@ export default async function HomePage() {
             </Link>
             .
           </p>
+          </div>
+          <Mascot
+            priority
+            className="order-first mx-auto h-52 w-auto drop-shadow-md md:order-none md:h-72 lg:h-80"
+          />
         </div>
       </section>
 

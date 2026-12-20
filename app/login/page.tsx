@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LoginForm } from "@/components/auth/login-form";
+import { BrandLockup } from "@/components/shared/brand-lockup";
 import { SiteFooter } from "@/components/shared/site-footer";
 
 export default function LoginPage() {
@@ -10,12 +11,7 @@ export default function LoginPage() {
       </a>
       <header className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-          <Link
-            href="/"
-            className="font-[family-name:var(--font-display)] text-lg text-[var(--brand-strong)]"
-          >
-            Online MD
-          </Link>
+          <BrandLockup size="sm" />
           <Link
             href="/signup"
             className="inline-flex min-h-11 items-center text-sm text-[var(--foreground)] underline hover:opacity-80"
