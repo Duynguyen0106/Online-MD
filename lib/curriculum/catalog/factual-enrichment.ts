@@ -95,7 +95,7 @@ Glucose is phosphorylated by **hexokinase** (most tissues; low Km; inhibited by 
   },
   {
     test: /shock|microcirculation|distributive|cardiogenic|obstructive|hypovolemic/i,
-    prose: `**Shock phenotypes.** Hypovolemic and distributive shocks are usually high-CO or preload-responsive early; cardiogenic is pump failure; obstructive includes tamponade/PE/tension pneumothorax. Lactate and mentation track tissue perfusion. Therapy must match phenotype—fluids help some shocks and harm others.`,
+    prose: `**Shock phenotypes.** Hypovolemic shock is low cardiac output from lost circulating volume. Early septic (distributive) shock is vasodilated and may become high-output after volume resuscitation. Cardiogenic shock is pump failure. Obstructive shock includes tamponade, massive pulmonary embolism, and tension pneumothorax. Lactate and mentation track tissue perfusion. Fluids help some shocks and harm others.`,
   },
   {
     test: /pericard|tamponade|constrictive|pulsus paradox/i,
@@ -519,14 +519,18 @@ const ORGAN_FALLBACK: { test: RegExp; prose: string }[] = [
   },
 ];
 
-export function factualEnrichment(text: string): string {
+export function factualEnrichmentSnippets(text: string): string[] {
   const hits: string[] = [];
   for (const snip of [...SNIPPETS, ...DEEP_SNIPPETS]) {
     if (snip.test.test(text) && !hits.includes(snip.prose)) {
       hits.push(snip.prose);
     }
   }
-  return hits.join("\n\n");
+  return hits;
+}
+
+export function factualEnrichment(text: string): string {
+  return factualEnrichmentSnippets(text).join("\n\n");
 }
 
 /**
@@ -538,10 +542,7 @@ export function factualEnrichmentAligned(
   topic: TopicLike,
   maxHits = 1,
 ): string {
-  const raw = factualEnrichment(text);
-  if (!raw) return "";
-  return raw
-    .split(/\n\n+/)
+  return factualEnrichmentSnippets(text)
     .filter((block) => proseOverlapsTopic(block, topic))
     .slice(0, maxHits)
     .join("\n\n");

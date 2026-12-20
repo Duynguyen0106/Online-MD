@@ -46,7 +46,16 @@ export default async function ModulePage({
   const mp = state.moduleProgress[moduleId];
   const relatedCases = getClinicalCases(moduleId);
   const progressPct = mp?.percentComplete ?? 0;
-  const moduleObjectives = getObjectivesForModule(moduleId);
+  const lessonRank = new Map(mod.lessons.map((lesson, index) => [lesson.id, index]));
+  const moduleObjectives = getObjectivesForModule(moduleId).sort((a, b) => {
+    const rank = (objective: (typeof a)) => {
+      const ranks = objective.lessonIds
+        .map((id) => lessonRank.get(id))
+        .filter((value): value is number => value !== undefined);
+      return ranks.length ? Math.min(...ranks) : 999;
+    };
+    return rank(a) - rank(b);
+  });
   const estimatedMinutes = mod.lessons.reduce(
     (sum, l) => sum + (l.estimatedMinutes || 0),
     0,

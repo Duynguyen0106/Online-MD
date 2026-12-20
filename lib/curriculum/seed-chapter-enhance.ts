@@ -160,6 +160,84 @@ export function ensureSourcesFooter(lesson: Lesson): Lesson {
   return { ...lesson, concepts };
 }
 
+/** Keep cell-mol seed lessons on their own mechanism, in reading order. */
+function enhanceCellMolSeedLesson(lesson: Lesson): Lesson {
+  const points = collectPoints(lesson);
+  const prior = existingReadingMarkdown(lesson);
+  const extras = nonReadingBlocks(lesson).map((b, i) => ({
+    ...b,
+    sequence: 5 + i,
+  }));
+  const conceptId = `con-enh-${lesson.id}`;
+  const summaries = lesson.concepts
+    .map((concept) => concept.summary)
+    .filter(Boolean);
+  const chapterBlocks: ContentBlock[] = [
+    {
+      id: `blk-enh-${lesson.id}-ch1`,
+      conceptId,
+      blockType: "reading",
+      title: "1. The basics",
+      sequence: 1,
+      bodyMd: `# ${lesson.title}
+
+${(points.length ? points : [lesson.title]).map((p, i) => `${i + 1}. ${p}`).join("\n")}
+`,
+    },
+    {
+      id: `blk-enh-${lesson.id}-ch2`,
+      conceptId,
+      blockType: "reading",
+      title: "2. How it works",
+      sequence: 2,
+      bodyMd: `## ${lesson.title}
+
+${prior || lesson.title}
+`,
+    },
+    {
+      id: `blk-enh-${lesson.id}-ch3`,
+      conceptId,
+      blockType: "reading",
+      title: "3. Why it matters clinically",
+      sequence: 3,
+      bodyMd: `## Why it matters clinically — ${lesson.title}
+
+${summaries.map((summary) => `- ${summary}`).join("\n")}
+`,
+    },
+    {
+      id: `blk-enh-${lesson.id}-ch4`,
+      conceptId,
+      blockType: "reading",
+      title: "4. Put it together",
+      sequence: 4,
+      bodyMd: `## Put it together — ${lesson.title}
+
+${summaries.join(" ")}
+
+${seeAlsoMarkdown(SEED_SEE_ALSO[lesson.id] ?? [])}
+${SOURCES_FOOTER}
+`,
+    },
+    ...extras,
+  ];
+
+  return ensureSourcesFooter({
+    ...lesson,
+    concepts: [
+      {
+        id: conceptId,
+        lessonId: lesson.id,
+        title: lesson.title,
+        sequence: 1,
+        summary: points[0] ?? lesson.title,
+        blocks: chapterBlocks,
+      },
+    ],
+  });
+}
+
 /**
  * Expand thin seed/expansion lessons into textbook-style chapter blocks
  * while preserving diagrams, videos, and vignettes.
@@ -169,6 +247,13 @@ export function enhanceThinSeedLesson(
   module: Module,
 ): Lesson {
   if (lesson.id.startsWith("les-cat-")) return lesson;
+  if (
+    lesson.id === "les-cell-8" ||
+    module.id === "mod-cell-mol" ||
+    lesson.moduleId === "mod-cell-mol"
+  ) {
+    return enhanceCellMolSeedLesson(lesson);
+  }
   if (readingChars(lesson) >= MIN_READING_CHARS) {
     return ensureSourcesFooter(lesson);
   }

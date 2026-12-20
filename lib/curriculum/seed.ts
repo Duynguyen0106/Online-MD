@@ -850,6 +850,9 @@ Medical genetics in the preclerkship curriculum connects **genotype** to **molec
 ### Clinical bridge
 Cystic fibrosis (CFTR folding/trafficking), sickle cell (HbS polymerization), and osteogenesis imperfecta (collagen glycine substitutions) illustrate how biophysical failure becomes disease.
 
+### Quality control after translation
+Chaperones help a new protein fold. Proteins that remain misfolded are tagged with polyubiquitin and degraded by the proteasome. When clearance fails, abnormal protein can accumulate and injure the cell.
+
 > Study tip: for each disease you meet later, ask *what molecule failed, and at which step (synthesis, folding, trafficking, function, clearance)?*`,
                     ),
                     video(
@@ -895,7 +898,7 @@ Annotate where NMD, chaperones, and proteasomes intervene.`,
 One occupied receptor can activate many G proteins; each effector enzyme generates many second messengers. Termination uses GTP hydrolysis, phosphodiesterases, phosphatases, and receptor desensitization (e.g., β-arrestin).
 
 ### Pharmacology hook
-Beta-blockers, ACE inhibitors (later CV module), and tyrosine kinase inhibitors all target nodes in these maps.`,
+Beta-blockers block β-adrenergic GPCRs. Tyrosine kinase inhibitors block RTK signaling nodes. ACE inhibitors, taught later with cardiovascular pharmacology, reduce angiotensin II production.`,
                     ),
                   ],
                 },
@@ -932,7 +935,7 @@ Unregulated death after severe injury (ischemia, toxins). Membrane rupture → i
 Programmed, energy-dependent. **Intrinsic** (mitochondrial cytochrome c → apoptosome → caspase-9) vs **extrinsic** (Fas/TNF → caspase-8). Minimal inflammation; apoptotic bodies cleared by macrophages.
 
 ## Autophagy
-Lysosomal recycling under stress; can be adaptive or, if excessive, contribute to death.
+Lysosomal recycling of organelles and proteins under nutrient stress. It is usually adaptive. Failed autophagy contributes to storage and degenerative phenotypes.
 
 ### Hypoxia pearl
 Reversible injury: cellular swelling, fatty change. Irreversible: membrane damage, mitochondrial permeability transition, calcium influx, enzyme leak (clinical biomarkers).`,

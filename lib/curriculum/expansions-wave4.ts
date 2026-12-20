@@ -624,20 +624,20 @@ export function applyWave4Expansions(program: Program): Program {
               "con-cell-5a",
               "Definitions that matter",
               1,
-              `**Hypertrophy**: bigger cells (e.g., myocytes under afterload).  
-**Hyperplasia**: more cells (e.g., glandular endometrium).  
-**Atrophy**: smaller size/number from disuse, denervation, ischemia, malnutrition.  
-**Metaplasia**: one differentiated type → another (bronchial squamous metaplasia in smokers) — reversible if stimulus removed, but may precede dysplasia.  
-**Dysplasia**: disordered growth + cytologic atypia — a precancerous warning, not yet invasive cancer.
+              `**Hypertrophy** is an increase in cell size, as in myocardium under pressure overload.  
+**Hyperplasia** is an increase in cell number, as in glandular endometrium under estrogen drive.  
+**Atrophy** is a decrease in cell size or number from disuse, denervation, ischemia, or malnutrition. Much of that shrinkage is reduced protein synthesis plus ubiquitin–proteasome breakdown. Apoptosis contributes when a survival signal is withdrawn.  
+**Metaplasia** is replacement of one differentiated cell type by another, such as bronchial squamous metaplasia in smokers. It can reverse if the stimulus is removed, and it can precede dysplasia.  
+**Dysplasia** is disordered growth with cytologic atypia. It is a precancerous warning and is not yet invasion through the basement membrane.
 
-Neoplasia is *clonal autonomous growth* — benign or malignant.`,
+Neoplasia is clonal autonomous growth and may be benign or malignant. Adaptation stays under physiologic control. Neoplasia does not.`,
             ),
             vignette(
               "blk-cell-5a-x",
               "con-cell-5a",
               "Vignette: Barrett esophagus",
               2,
-              `Name the adaptive process and why surveillance exists.`,
+              `Long-standing reflux replaces esophageal squamous epithelium with intestinal-type columnar epithelium. That change is metaplasia, specifically Barrett esophagus. Metaplasia can reverse if injury stops, but it can also progress through dysplasia to adenocarcinoma, which is why surveillance is used.`,
             ),
           ],
         },
@@ -672,13 +672,15 @@ Neoplasia is *clonal autonomous growth* — benign or malignant.`,
               "con-cell-6a",
               "Metastatic cascade (teaching map)",
               1,
-              `1. Loss of adhesion / epithelial–mesenchymal programs  
-2. Protease-mediated basement membrane invasion  
-3. Intravasation into vessels/lymphatics  
-4. Survival in circulation  
-5. Extravasation and colonization of a niche
+              `Metastasis is a sequence, and most cells fail at one of the steps.
 
-Carcinoma in situ has not invaded. Grade describes differentiation; stage describes anatomic extent — do not conflate them.`,
+1. Tumor cells loosen adhesion, often with epithelial–mesenchymal programs.  
+2. Proteases breach the basement membrane.  
+3. Cells enter vessels or lymphatics.  
+4. A few survive shear, immunity, and loss of anchorage in the circulation.  
+5. Survivors exit at a distant site and colonize a niche that supports growth.
+
+Carcinoma in situ remains above an intact basement membrane. Invasion through that membrane is the histologic step to invasive carcinoma. Grade describes how closely the tumor resembles its tissue of origin. Stage describes anatomic extent. For many carcinomas, stage is the stronger prognosticator, but grade dominates in some tumors, including many CNS tumors and prostate Grade Group.`,
             ),
           ],
         },

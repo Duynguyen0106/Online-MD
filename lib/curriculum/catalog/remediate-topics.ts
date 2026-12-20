@@ -1,4 +1,5 @@
 import type { CatalogTopic } from "@/lib/curriculum/catalog/types";
+import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
 
 /**
  * Catalog topic remediation for medical/curriculum audit findings.
@@ -198,7 +199,29 @@ export function remediateCatalogTopic(topic: CatalogTopic): CatalogTopic {
   }
 
   if (wasCellMol) {
-    next = { ...next, quizChoices: remediateQuizChoices(next) };
+    if (next.key === "y1-cell-apoptosis") {
+      next = {
+        ...next,
+        points: next.points.map((point) =>
+          point.startsWith("Too little apoptosis")
+            ? "Too little apoptosis favors cancer and autoimmunity; excess cell death contributes to tissue loss"
+            : point,
+        ),
+      };
+    }
+    const teaching = cellMolTeaching(next.key);
+    if (teaching) {
+      next = {
+        ...next,
+        quizStem: teaching.quiz.stem,
+        quizChoices: teaching.quiz.choices,
+        quizCorrect: teaching.quiz.correct,
+        quizExplain: teaching.quiz.explain,
+        vignette: teaching.vignette,
+      };
+    } else {
+      next = { ...next, quizChoices: remediateQuizChoices(next) };
+    }
     next = rotateQuizCorrect(next);
     next = enrichFlashcardText(next);
   }

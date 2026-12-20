@@ -12,6 +12,7 @@ import {
   buildChapterSynthesis,
   buildChapterVignette,
 } from "@/lib/curriculum/catalog/chapter-writer";
+import { cellMolTeaching } from "@/lib/curriculum/catalog/cell-mol-teaching";
 
 function reading(
   id: string,
@@ -220,6 +221,11 @@ function measurableObjectivesForTopic(topic: CatalogTopic): string[] {
         ? `Recognize presentations of ${topic.title} and select the first management priority.`
         : `Explain the core mechanism of ${topic.title} and predict one clinical consequence.`,
     ];
+  }
+  if (cellMolTeaching(topic.key)) {
+    return points.map(
+      (p) => `Explain ${p} and the finding that follows when it fails.`,
+    );
   }
   return points.map((p, i) => {
     if (clinical) {
