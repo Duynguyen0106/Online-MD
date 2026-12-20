@@ -48,7 +48,7 @@ describe("learnerFacingLessonSummary", () => {
 
 describe("formatLessonQuizTrackedState", () => {
   it("maps real score/pass data only", () => {
-    assert.equal(formatLessonQuizTrackedState(undefined, false), "Not started");
+    assert.equal(formatLessonQuizTrackedState(undefined, false), null);
     assert.equal(formatLessonQuizTrackedState(0.5, false), "Review needed");
     assert.equal(formatLessonQuizTrackedState(0.9, true), "Passed");
     assert.equal(

@@ -118,6 +118,17 @@ export function formatProgressState(state: ProgressState | string | undefined): 
 }
 
 /**
+ * Progress worth showing beside a lesson or module.
+ * The default "not started" state is omitted — the start action already says that.
+ */
+export function formatActiveProgressState(
+  state: ProgressState | string | undefined,
+): string | null {
+  if (!state || state === "not_started") return null;
+  return formatProgressState(state);
+}
+
+/**
  * CTA label for a lesson based on progress state.
  * Any real progress (in progress, viewed blocks, or percent > 0) → Resume — never "Start lesson".
  */
@@ -252,10 +263,10 @@ export const LESSON_QUIZ_FUNCTION_LABEL =
 export function formatLessonQuizTrackedState(
   score: number | undefined,
   passed: boolean,
-): "Not started" | "Passed" | "Review needed" {
+): "Passed" | "Review needed" | null {
   if (passed) return "Passed";
   if (score != null) return "Review needed";
-  return "Not started";
+  return null;
 }
 
 export function formatBlockType(blockType: string): string {

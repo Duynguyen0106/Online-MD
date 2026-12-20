@@ -9,8 +9,8 @@ import { Badge, ProgressBar } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   STUDENT_COPY,
+  formatActiveProgressState,
   formatModuleTotalDuration,
-  formatProgressState,
   learnerFacingLessonSummary,
   moduleDescription,
 } from "@/lib/copy/student";
@@ -46,6 +46,7 @@ export default async function ModulePage({
   const mp = state.moduleProgress[moduleId];
   const relatedCases = getClinicalCases(moduleId);
   const progressPct = mp?.percentComplete ?? 0;
+  const moduleProgressLabel = formatActiveProgressState(mp?.state);
   const moduleObjectives = getObjectivesForModule(moduleId);
   const estimatedMinutes = mod.lessons.reduce(
     (sum, l) => sum + (l.estimatedMinutes || 0),
@@ -120,7 +121,6 @@ export default async function ModulePage({
         quizPass: evalLesson.quizPass,
         allBlocksViewed: evalLesson.allBlocksViewed,
         viewedBlockIds: lp?.viewedBlockIds,
-        learnerLevel: meta.learnerLevel,
         educationalRole: meta.educationalRole,
       };
     }),
@@ -186,7 +186,9 @@ export default async function ModulePage({
           <div className="mt-3">
             <ProgressBar value={progressPct} label={`${mod.title} progress`} />
           </div>
-          <Badge className="mt-3">{formatProgressState(mp?.state)}</Badge>
+          {moduleProgressLabel ? (
+            <Badge className="mt-3">{moduleProgressLabel}</Badge>
+          ) : null}
           <p className="mt-3 text-xs text-[var(--muted)]">
             {STUDENT_COPY.moduleProgressHint}
           </p>
